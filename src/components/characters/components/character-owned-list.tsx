@@ -9,6 +9,7 @@ import {
 import { resolveCharacterPortrait } from "@/components/characters/utils/character-costume";
 import { matchesCharacterFilters } from "@/components/characters/utils/character-utils";
 import { CollectionEmptyState } from "@/components/shared/collection-empty-state";
+import { ENTITY_CARD_SIZE } from "@/components/shared/entity-card-constants";
 import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
 import { useAppStore } from "@/stores/app-store";
 
@@ -61,7 +62,7 @@ export const CharacterOwnedList = ({ filters }: CharacterOwnedListProps) => {
 			<div
 				className="mt-5 gap-y-10 gap-x-5 grid sm:flex sm:flex-wrap justify-center sm:justify-start"
 				style={{
-					gridTemplateColumns: "repeat(auto-fit, 125px)",
+					gridTemplateColumns: `repeat(auto-fit, ${ENTITY_CARD_SIZE}px)`,
 				}}
 			>
 				{enrichedCharacters.length > 0 &&
@@ -77,7 +78,6 @@ export const CharacterOwnedList = ({ filters }: CharacterOwnedListProps) => {
 							>
 								<CharacterCard
 									key={charOwned.id}
-									portraitSize={130}
 									iconSize={30}
 									portraitImage={resolveCharacterPortrait(
 										charOwned.info,

@@ -11,6 +11,7 @@ import {
 import { getEquippedCharacterUsage } from "@/components/loadouts/utils/equipped-character-usage";
 import { CollectionEmptyState } from "@/components/shared/collection-empty-state";
 import { CollectionExportMenu } from "@/components/shared/collection-export-menu";
+import { ENTITY_CARD_SIZE } from "@/components/shared/entity-card-constants";
 import { PageTitle } from "@/components/shared/page-title";
 import { ARTIFACTS_DATA } from "@/data/artifacts/ARTIFACTS_DATA";
 import { useAppStore } from "@/stores/app-store";
@@ -65,7 +66,7 @@ export const ArtifactsPage = () => {
 					collection="artifacts"
 					title="Artifacts"
 					count={cards.length}
-					itemWidth={120}
+					itemWidth={ENTITY_CARD_SIZE}
 					maxColumns={13}
 				>
 					{cards.map(({ instanceId, value, artifact }) => (
@@ -73,7 +74,6 @@ export const ArtifactsPage = () => {
 							key={instanceId}
 							artifact={artifact}
 							fusionLevel={value.fusion_level}
-							portraitSize={120}
 							imageClassName="p-1"
 						/>
 					))}
@@ -95,10 +95,16 @@ export const ArtifactsPage = () => {
 						}
 					/>
 				) : (
-					<div className="grid grid-cols-[repeat(auto-fill,120px)] gap-3">
+					<div
+						className="grid gap-3"
+						style={{
+							gridTemplateColumns: `repeat(auto-fill, ${ENTITY_CARD_SIZE}px)`,
+						}}
+					>
 						{cards.map(({ instanceId, value, artifact }) => (
 							<button
-								className="group w-[120px] text-left"
+								className="group text-left"
+								style={{ width: ENTITY_CARD_SIZE }}
 								key={instanceId}
 								type="button"
 								onClick={() => {
@@ -109,7 +115,6 @@ export const ArtifactsPage = () => {
 								<ArtifactCard
 									artifact={artifact}
 									fusionLevel={value.fusion_level}
-									portraitSize={120}
 									imageClassName="p-1"
 									equippedCharacters={
 										equippedCharacterUsage.artifacts[instanceId]

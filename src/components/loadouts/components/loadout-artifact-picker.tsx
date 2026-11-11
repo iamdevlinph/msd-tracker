@@ -1,6 +1,7 @@
 import { ArtifactCard } from "@/components/artifacts/components/artifact-card";
 import { ArtifactFilter } from "@/components/artifacts/components/artifact-filter";
 import type { ArtifactFilters } from "@/components/artifacts/utils/artifact-utils";
+import { ENTITY_CARD_SIZE } from "@/components/shared/entity-card-constants";
 import { ARTIFACTS_DATA } from "@/data/artifacts/ARTIFACTS_DATA";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +32,12 @@ export const LoadoutArtifactPicker = ({
 		<div className="mb-4">
 			<ArtifactFilter filters={filters} onChange={onFiltersChange} autoFocus />
 		</div>
-		<div className="grid grid-cols-[repeat(auto-fit,144px)] justify-center gap-3">
+		<div
+			className="grid justify-center gap-3"
+			style={{
+				gridTemplateColumns: `repeat(auto-fit, ${ENTITY_CARD_SIZE}px)`,
+			}}
+		>
 			{options.map(({ id, artifactId, fusionLevel }) => {
 				const artifact = ARTIFACTS_DATA[artifactId];
 				if (!artifact) return null;

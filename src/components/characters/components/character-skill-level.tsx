@@ -4,6 +4,7 @@ import {
 	getAwakeningBonus,
 	isMaxSkill,
 } from "@/components/characters/utils/character-utils";
+import { ENTITY_CARD_SIZE } from "@/components/shared/entity-card-constants";
 import {
 	IMAGE_MAPPING,
 	IMAGE_MAPPING_ID,
@@ -29,12 +30,10 @@ export const CharacterSkillLevel = (props: CharacterSkillLevelProps) => {
 
 	return (
 		<div
-			className={cn(
-				"bg-card rounded-b-lg py-1 place-items-center",
-				exportLayout && "w-[130px]",
-			)}
+			className="bg-card rounded-b-lg py-1 place-items-center"
 			style={{
 				display: "grid",
+				...(exportLayout ? { width: ENTITY_CARD_SIZE } : {}),
 				gridTemplateColumns: exportLayout
 					? "repeat(4, minmax(0, 1fr))"
 					: "1fr 1fr 1fr 1fr",
