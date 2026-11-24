@@ -241,9 +241,9 @@ describe("EVENTS_DATA", () => {
 				noticeUrl: `${NOVEMBER_25_NOTICE_URL}#:~:text=${encodeURIComponent(heading)}`,
 				startAt: "2026-11-25T00:00:00.000Z",
 				endAt: "2026-12-01T23:59:00.000Z",
-		});
-		if (event.recurrence === "daily")
-			expect(imported).not.toHaveProperty("recurrenceStartAt");
+			});
+			if (event.recurrence === "daily")
+				expect(imported).not.toHaveProperty("recurrenceStartAt");
 		}
 	});
 
