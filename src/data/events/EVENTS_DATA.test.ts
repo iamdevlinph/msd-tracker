@@ -18,6 +18,10 @@ const NOVEMBER_18_NOTICE_TITLE = "11/18 (Wed) Event Notice";
 const NOVEMBER_18_NOTICE_URL =
 	"https://forum.netmarble.com/stardive_gl/view/6/793";
 
+const NOVEMBER_25_NOTICE_TITLE = "11/25 (Wed) Event Notice";
+const NOVEMBER_25_NOTICE_URL =
+	"https://forum.netmarble.com/stardive_gl/view/6/809";
+
 const ASHEN_CRADLE_EVENTS = [
 	{
 		id: "637-unknown-conquest-mission",
@@ -28,7 +32,7 @@ const ASHEN_CRADLE_EVENTS = [
 
 describe("EVENTS_DATA", () => {
 	it("removes expired records and retains active records", () => {
-		expect(EVENTS_DATA).toHaveLength(10);
+		expect(EVENTS_DATA).toHaveLength(12);
 		const eventIds = EVENTS_DATA.map(({ id }) => id);
 		for (const expiredId of [
 			"637-nyanners-special-missions",
@@ -80,7 +84,7 @@ describe("EVENTS_DATA", () => {
 		for (const event of EVENTS_DATA)
 			if (event.endAt)
 				expect(Date.parse(event.endAt)).toBeGreaterThan(
-					Date.parse("2026-11-18T03:14:00.000Z"),
+					Date.parse("2026-11-24T11:53:00.000Z"),
 				);
 	});
 
@@ -213,6 +217,36 @@ describe("EVENTS_DATA", () => {
 		}
 	});
 
+	it("imports the November 25 two-times-reward and mission events", () => {
+		for (const event of [
+			{
+				id: "809-bonus-time-event",
+				title: "Bonus Time Event",
+				heading: "🌠 Event 1. Bonus Time Event",
+				recurrence: "daily",
+			},
+			{
+				id: "809-an-invitation-to-break-the-ice",
+				title: "An Invitation to Break the Ice",
+				heading: "🌠 Event 2. An Invitation to Break the Ice",
+				recurrence: "none",
+			},
+		] as const) {
+			const { heading, ...expected } = event;
+			const imported = EVENTS_DATA.find(({ id }) => id === event.id);
+			expect(imported).toMatchObject({
+				...expected,
+				kind: "event",
+				noticeTitle: NOVEMBER_25_NOTICE_TITLE,
+				noticeUrl: `${NOVEMBER_25_NOTICE_URL}#:~:text=${encodeURIComponent(heading)}`,
+				startAt: "2026-11-25T00:00:00.000Z",
+				endAt: "2026-12-01T23:59:00.000Z",
+		});
+		if (event.recurrence === "daily")
+			expect(imported).not.toHaveProperty("recurrenceStartAt");
+		}
+	});
+
 	it("uses default midnight resets for daily events", () => {
 		const dailyEvents = EVENTS_DATA.filter(
 			({ recurrence }) => recurrence === "daily",
@@ -221,6 +255,7 @@ describe("EVENTS_DATA", () => {
 			"770-mads-7-day-gifts",
 			"793-10-day-check-in-mission",
 			"793-anomaly-gulgak",
+			"809-bonus-time-event",
 		]);
 		for (const event of dailyEvents)
 			expect(event).not.toHaveProperty("recurrenceStartAt");

@@ -43,6 +43,10 @@ const NOVEMBER_18_NOTICE_TITLE = "11/18 (Wed) Event Notice";
 const NOVEMBER_18_NOTICE_URL =
 	"https://forum.netmarble.com/stardive_gl/view/6/793";
 
+const NOVEMBER_25_NOTICE_TITLE = "11/25 (Wed) Event Notice";
+const NOVEMBER_25_NOTICE_URL =
+	"https://forum.netmarble.com/stardive_gl/view/6/809";
+
 export const EVENTS_DATA: ChecklistEvent[] = [
 	// Fixed daily schedules reset at 00:00Z unless recurrenceStartAt is set.
 	{
@@ -150,5 +154,29 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		startAt: "2026-11-18T00:00:00.000Z",
 		endAt: "2026-12-01T23:59:00.000Z",
 		recurrence: CHECKLIST_RECURRENCES.DAILY,
+	},
+	{
+		id: "809-bonus-time-event",
+		title: "Bonus Time Event",
+		description:
+			"Five daily 2× reward attempts in the EXP Dungeon, Gold Dungeon, Breakthrough Material Dungeon, and Skill Path.",
+		noticeTitle: NOVEMBER_25_NOTICE_TITLE,
+		noticeUrl: `${NOVEMBER_25_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%201.%20Bonus%20Time%20Event`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: "2026-11-25T00:00:00.000Z",
+		endAt: "2026-12-01T23:59:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
+	},
+	{
+		id: "809-an-invitation-to-break-the-ice",
+		title: "An Invitation to Break the Ice",
+		description:
+			"Complete event missions for Compass of Memory, Starlight Crystal, and power-up materials.",
+		noticeTitle: NOVEMBER_25_NOTICE_TITLE,
+		noticeUrl: `${NOVEMBER_25_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%202.%20An%20Invitation%20to%20Break%20the%20Ice`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: "2026-11-25T00:00:00.000Z",
+		endAt: "2026-12-01T23:59:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 ];
