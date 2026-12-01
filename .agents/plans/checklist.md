@@ -2,7 +2,11 @@
 
 Read this plan for checklist behavior, permanent activities, limited events, player-created tasks/events, scheduling, completion, or checklist event imports. Do not load it for unrelated inventory, loadout, account, or site-experience work. Also read the account plan when durable checklist or Drive behavior changes.
 
+Before auditing official update notices, consult [the patch-note review ledger](../../docs/PATCH_NOTE_REVIEW_LOG.md). It records reviewed notice IDs, scope, outcomes, and unresolved follow-ups; skip unchanged reviewed notices only within their recorded scope.
+
 ## Chunk 1: Checklist and Event Tracking
+
+- [ ] Verify the Wednesday 00:00 UTC Legendary Conquest reset anchor and Race name correction; retain existing Race seasonal completion until future availability dates are published.
 
 - [x] Keep checklist orchestration, focused row and page components, task-form conversion, fixed-daily reset anchors at 00:00 UTC by default with published reset exceptions, and persisted normalization colocated under the checklist feature without changing rolling, weekly, interval, sync, completion, analytics, or accessibility behavior (verified with focused tests, repository checks, and a production build).
 - [x] Use single-check completion indicators, switch completed actions to undo, hide disabled category filters while keeping All available, and align toolbar controls with shared page button styling.
