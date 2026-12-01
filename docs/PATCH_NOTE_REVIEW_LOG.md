@@ -1,14 +1,14 @@
 # Official patch-note review ledger
 
-Scope: MSD Tracker checklist resets and availability, not a complete audit of game data. Times are UTC; Philippine time is UTC+8.
+Scope: game update discovery and MSD Tracker impact assessment. The historical entries below cover checklist resets and availability only, not a complete audit of game data. Times are UTC unless stated; Philippine time is UTC+8.
 
 ## Future audit workflow
 
 1. Read this ledger and the checklist plan before visiting the [official Update board](https://forum.netmarble.com/stardive_gl/list/8/1).
 2. Compare individual notice IDs (board + post ID), titles and any revision markers against the ledger. Skip only unchanged notices marked Reviewed for the requested scope. Reopen revised notices, partial reviews, and unresolved findings; do not use a date cutoff alone.
-3. Review new notices and amendments for checklist-relevant resets, season lengths, entry-ticket or claim windows, content availability and names. Distinguish recurring resets from season endings. Compare against the live default-branch dataset and scheduling tests.
+3. Summarize material new game content, balance and system changes; flag effects on tracker datasets (characters, Monsterlings, equipment, artifacts and other tracked content). Inspect only relevant feature plans and live data. Audit checklist resets, season lengths, entry-ticket or claim windows, content availability and names. Distinguish recurring resets from season endings; verify UTC anchors and compare against the live checklist dataset and scheduling tests, including any applicable open PR.
 4. Record each inspected notice, date, source URL, scope, finding and disposition, including no-change outcomes and inaccessible notices. Do not mark an inaccessible notice Reviewed. Keep historical entries even after events expire. Record confirmed changes with their implementation PR; never infer missing anchors.
-5. Use a single task-scoped PR for the audit and confirmed changes; preserve IDs and completion history. Follow the repository guidelines.
+5. Report new notices, key changes, tracker discrepancies, confirmed fixes, unresolved findings and coverage limits with official source links. Include a table of changed checklist items showing previous and new schedules (UTC and Philippine time when applicable); distinguish name-only changes from timer changes. If no schedule changed, state that explicitly. By default, record the review and apply verified checklist schedule corrections in one task-scoped PR or an appropriate existing open PR; other dataset changes are recommendations unless separately authorized. Honor explicit summary-only/read-only requests without writes. Preserve IDs and completion history. Follow the repository guidelines; do not merge or deploy without authorization.
 
 ## Review on 2026-12-02
 
@@ -23,6 +23,13 @@ Scope: MSD Tracker checklist resets and availability, not a complete audit of ga
 | 6/809 | 2026-11-25 | [Event notice](https://forum.netmarble.com/stardive_gl/view/6/809) | Pending — existing dataset source | Recheck daily bonus event if needed. |
 
 The update board returned no readable listing. Indexed individual notices supplied evidence; coverage is not exhaustive. Revisit the board and any December update when readable, including notices missing from this ledger. Related official announcement: [July 1 Developer Lounge](https://forum.netmarble.com/stardive_gl/view/2/429) confirms daily Dispatch at 00:00; [September 22 Developer Lounge](https://forum.netmarble.com/stardive_gl/view/4/631) describes the superseded Monday Legendary Conquest schedule.
+
+## Checklist changes in PR #28
+
+| Item | Previous tracker schedule (UTC / PHT) | New tracker schedule (UTC / PHT) | Change |
+| --- | --- | --- | --- |
+| Legendary Conquest | Monday 00:00 / Monday 08:00 | Wednesday 00:00 / Wednesday 08:00 | Weekly reset anchor corrected |
+| Monster Race → Race | Version-based; no fixed reset | Version-based; no fixed reset | Name only; future availability unverified |
 
 ## Applied and unresolved schedule decisions
 
