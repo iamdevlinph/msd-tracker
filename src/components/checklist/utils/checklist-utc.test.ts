@@ -167,6 +167,29 @@ describe("checklist UTC scheduling", () => {
 		);
 	});
 
+	it("uses an explicit Wednesday weekly anchor instead of Monday", () => {
+		const weekly = {
+			...weeklyEvent,
+			recurrenceStartAt: "2026-07-29T00:00:00.000Z",
+		};
+		const monday = getOccurrence(weekly, Date.parse("2026-08-03T00:00:00Z"));
+		const before = getOccurrence(
+			weekly,
+			Date.parse("2026-08-04T23:59:59.999Z"),
+		);
+		const atReset = getOccurrence(
+			weekly,
+			Date.parse("2026-08-05T00:00:00.000Z"),
+		);
+
+		expect(monday.startAt).toBe(before.startAt);
+		expect(before.nextResetAt).toBe(atReset.startAt);
+		expect(atReset.startAt).toBe(Date.parse("2026-08-05T00:00:00.000Z"));
+		expect(occurrenceKey(weekly, before.startAt)).not.toBe(
+			occurrenceKey(weekly, atReset.startAt),
+		);
+	});
+
 	it("keeps elapsed time and expiry independent of display timezone", () => {
 		expect(formatCountdown(8 * 60 * 60_000)).toBe("8h 0m");
 		for (const event of [dailyEvent, weeklyEvent, expiringEvent]) {
