@@ -34,6 +34,7 @@ describe("CHECKLIST_DATA", () => {
 		});
 		expect(permanentById["dimensional-rift"]).not.toHaveProperty("seasonal");
 		expect(permanentById["monster-race"]).not.toHaveProperty("recurrence");
+		expect(permanentById["monster-race"]).not.toHaveProperty("noticeUrl");
 		expect(PERMANENT_EVENTS.filter(({ seasonal }) => seasonal)).toEqual([
 			permanentById["monster-race"],
 		]);
@@ -46,8 +47,8 @@ describe("CHECKLIST_DATA", () => {
 		expect(legendaryConquest).toMatchObject({
 			recurrence: CHECKLIST_RECURRENCES.WEEKLY,
 			recurrenceStartAt: "2026-11-18T00:00:00.000Z",
-			noticeUrl: "https://forum.netmarble.com/stardive_gl/view/8/769",
 		});
+		expect(legendaryConquest).not.toHaveProperty("noticeUrl");
 	});
 
 	it("defines Elemental Sanctum weekly and daily schedules", () => {

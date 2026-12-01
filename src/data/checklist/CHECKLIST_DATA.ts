@@ -75,7 +75,6 @@ export const PERMANENT_EVENTS: ChecklistDefinition[] = [
 	{
 		id: "monster-race",
 		title: "Race",
-		noticeUrl: "https://forum.netmarble.com/stardive_gl/view/8/769",
 		kind: CHECKLIST_KINDS.PERMANENT,
 		startAt: "2026-07-29T01:30:00.000Z",
 		completionVersion: CURRENT_GAME_VERSION,
@@ -84,7 +83,6 @@ export const PERMANENT_EVENTS: ChecklistDefinition[] = [
 	{
 		id: "legendary-conquest",
 		title: "Legendary Conquest",
-		noticeUrl: "https://forum.netmarble.com/stardive_gl/view/8/769",
 		kind: CHECKLIST_KINDS.PERMANENT,
 		startAt: "2024-01-01T00:00:00.000Z",
 		recurrenceStartAt: "2026-11-18T00:00:00.000Z",
