@@ -199,8 +199,7 @@ describe("EVENTS_DATA", () => {
 				participation: "discord",
 			},
 			{
-				id:
-					"820-why-is-the-customer-breaking-out-in-a-cold-sweat-fill-in-the-blank-event",
+				id: "820-why-is-the-customer-breaking-out-in-a-cold-sweat-fill-in-the-blank-event",
 				title:
 					"Why is the Customer Breaking Out in a Cold Sweat? Fill-in-the-Blank Event!",
 				heading:
