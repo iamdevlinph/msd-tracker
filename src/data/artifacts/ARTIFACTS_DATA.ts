@@ -369,4 +369,12 @@ export const ARTIFACTS_DATA: Record<ArtifactId, Artifact> = {
 		CLASS_ID_BY_CLASS.ASSASSIN,
 		ELEMENT_ID_BY_ELEMENT.FIRE,
 	),
+	44: artifact(
+		44,
+		"The Glitch Blade",
+		"Roo",
+		TIER_ID_BY_TIER.PRIME_5,
+		CLASS_ID_BY_CLASS.SUPPORT,
+		ELEMENT_ID_BY_ELEMENT.LIGHTNING,
+	),
 };

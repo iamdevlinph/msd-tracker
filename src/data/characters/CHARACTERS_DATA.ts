@@ -201,7 +201,6 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Esde_Costume_01.webp",
-				is_hidden: true,
 			},
 		],
 	},
@@ -436,6 +435,15 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 		element_id: ELEMENT_ID_BY_ELEMENT.FIRE,
 		portraitImage: "/images/Character_Portrait/portrait_Mad_01.webp",
 		fullImage: "/images/Character_Full/Img_CharacterIllust_MAD.webp",
+		tier_id: TIER_ID_BY_TIER.PRIME_5,
+	},
+	29: {
+		id: 29,
+		name: "Rue",
+		class_id: CLASS_ID_BY_CLASS.SUPPORT,
+		element_id: ELEMENT_ID_BY_ELEMENT.LIGHTNING,
+		portraitImage: "/images/Character_Portrait/portrait_Roo_01.webp",
+		fullImage: "/images/Character_Full/Img_CharacterIllust_Roo.webp",
 		tier_id: TIER_ID_BY_TIER.PRIME_5,
 	},
 };

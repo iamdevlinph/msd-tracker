@@ -81,8 +81,8 @@ describe("artifacts data", () => {
 
 	it("contains all local artifact images with stable unique ids", () => {
 		const artifacts = Object.values(ARTIFACTS_DATA);
-		expect(artifacts).toHaveLength(43);
-		expect(new Set(artifacts.map((a) => a.id)).size).toBe(43);
+		expect(artifacts).toHaveLength(44);
+		expect(new Set(artifacts.map((a) => a.id)).size).toBe(44);
 		for (const artifact of artifacts) {
 			expect(TIERS_DATA[artifact.tier_id]).toBeDefined();
 			expect(CHARACTER_CLASS_DATA[artifact.class_id]).toBeDefined();
