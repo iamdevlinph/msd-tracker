@@ -8,6 +8,7 @@ import {
 	isCharacterVisible,
 	matchesCharacterFilters,
 } from "@/components/characters/utils/character-utils";
+import { EntityCardGrid } from "@/components/shared/entity-card-grid";
 import { TierPortrait } from "@/components/shared/tier-portrait";
 import { Button } from "@/components/ui/button";
 import {
@@ -117,12 +118,12 @@ export function AddCharacter() {
 				</DialogHeader>
 				<div className="">
 					{!hasSelectedChar && (
-						<div className="gap-2 flex flex-col">
+						<div className="flex flex-col gap-5">
 							{!noCharsToAdd && (
 								<CharacterFilter filters={filters} onChange={setFilters} />
 							)}
 
-							<div className="flex flex-wrap gap-5 mt-5">
+							<EntityCardGrid>
 								{noCharsToAdd && (
 									<p className="flex justify-center items-center w-full">
 										No characters to add
@@ -149,7 +150,7 @@ export function AddCharacter() {
 										/>
 									</button>
 								))}
-							</div>
+							</EntityCardGrid>
 						</div>
 					)}
 

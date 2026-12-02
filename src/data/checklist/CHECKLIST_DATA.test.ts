@@ -27,15 +27,28 @@ describe("CHECKLIST_DATA", () => {
 			recurrence: "weekly",
 		});
 		expect(permanentById["monster-race"]).toMatchObject({
+			title: "Race",
 			startAt: "2026-07-29T01:30:00.000Z",
 			completionVersion: CURRENT_GAME_VERSION,
 			seasonal: true,
 		});
 		expect(permanentById["dimensional-rift"]).not.toHaveProperty("seasonal");
 		expect(permanentById["monster-race"]).not.toHaveProperty("recurrence");
+		expect(permanentById["monster-race"]).not.toHaveProperty("noticeUrl");
 		expect(PERMANENT_EVENTS.filter(({ seasonal }) => seasonal)).toEqual([
 			permanentById["monster-race"],
 		]);
+	});
+
+	it("defines the Wednesday Legendary Conquest reset", () => {
+		const legendaryConquest = PERMANENT_EVENTS.find(
+			({ id }) => id === "legendary-conquest",
+		);
+		expect(legendaryConquest).toMatchObject({
+			recurrence: CHECKLIST_RECURRENCES.WEEKLY,
+			recurrenceStartAt: "2026-11-18T00:00:00.000Z",
+		});
+		expect(legendaryConquest).not.toHaveProperty("noticeUrl");
 	});
 
 	it("defines Elemental Sanctum weekly and daily schedules", () => {

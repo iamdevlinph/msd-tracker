@@ -30,10 +30,10 @@ export const CharacterSkillLevel = (props: CharacterSkillLevelProps) => {
 
 	return (
 		<div
-			className="bg-card rounded-b-lg py-1 place-items-center"
+			className={cn("bg-card w-full rounded-b-lg py-1 place-items-center")}
 			style={{
+				width: exportLayout ? ENTITY_CARD_SIZE : undefined,
 				display: "grid",
-				...(exportLayout ? { width: ENTITY_CARD_SIZE } : {}),
 				gridTemplateColumns: exportLayout
 					? "repeat(4, minmax(0, 1fr))"
 					: "1fr 1fr 1fr 1fr",

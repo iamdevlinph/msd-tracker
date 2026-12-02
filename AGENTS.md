@@ -33,6 +33,10 @@ Name custom hooks as `useThing`, higher-order components as `withThing`, local e
 
 Promote repeated closed-set domain strings used in production control flow to feature-owned readonly `as const` constants and derive their union types from those constants; keep incidental presentation, browser, protocol, route, environment, and test-contract strings inline.
 
+## Reusable Entity Cards
+
+Use `ENTITY_CARD_SIZE` from `src/components/shared/entity-card-constants.ts` for reusable CharacterCard and ArtifactCard 120×120 outer dimensions and MonsterlingCard 120px portrait/height. Monsterling full and compact widths remain 330px and 162px. Use the shared `EntityCardGrid` for applicable collection grids, add dialogs, and entity pickers; it keeps fixed card-width columns, 12px (`gap-3`) spacing, and left-aligned partial rows, with explicit `itemWidth` for full Monsterling cards. Character skill strips align to the 120px card width, including exports. Preserve badges, focus rings, and trait columns. Exclude specialized 112px saved-loadout/editor tiles, Codex and link-chain tiles, 50px dialog thumbnails, and equipment cards from this sizing contract.
+
 ## Agent Workflow
 
 Before planning, classify the requested work and required validation, then load only the matching project guidance. Reclassify when discovery expands the affected domains. Test changes, automated-regression work, or validation that requires tests must read `.agents/references/testing.md` and must not load UI guidance unless visible UI is also affected. Visible UI work must follow `.agents/skills/ui-style-preflight/SKILL.md` and must not load testing guidance unless tests or automated regression work are in scope. Visual-regression work loads both. Unrelated documentation or tooling loads neither. Load detailed release or deployment guidance only when that operation is requested or required.
@@ -48,6 +52,10 @@ Keep `AGENTS.md` focused on durable, always-applicable repository guidance. Add 
 Account for the complete root-to-working-directory instruction chain. Do not add nested `AGENTS.md` files merely to reduce root size; use them only for guidance that genuinely applies to that subtree. Keep each detailed rule in one authoritative document where practical, with concise root routing rather than duplicated procedures.
 
 `TEMPLATE_AGENTS.md` is a staged codex-kit reference, not active guidance. When it is refreshed or `codex-kit project status` requires reconciliation, use the global `$codex-kit-reconcile-agents` skill; preserve local rules, keep project-specific content out of the template, avoid managed markers, and mark applied only after validation. Updating `AGENTS.md` does not update the packaged template automatically.
+
+## Official Game Updates
+
+In MSD Tracker, requests such as "check for updates", "what's new in the updates", "check the latest patch notes", or equivalent wording refer to official game update notices on the [Netmarble Update board](https://forum.netmarble.com/stardive_gl/list/8/1), unless the user explicitly refers to software dependencies or another subject. Read [the patch-note review ledger](docs/PATCH_NOTE_REVIEW_LOG.md) first and follow its audit workflow. Review new, revised, incomplete, or relevant unresolved notices; summarize new game changes and their impact on tracked data, especially checklist resets, availability, and season boundaries. Record the audit and apply confirmed checklist schedule corrections in a task-scoped PR (reuse an appropriate open PR); report other dataset changes as recommendations unless separately authorized. Include a before/after schedule table for changed checklist items, with UTC and Philippine time where applicable. An explicit summary-only or read-only request overrides the default writes. Never merge or deploy without authorization.
 
 ## Planning
 

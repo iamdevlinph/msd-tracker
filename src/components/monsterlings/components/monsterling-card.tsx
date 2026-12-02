@@ -53,6 +53,7 @@ export const MonsterlingCard = ({
 				width,
 				minWidth: width,
 				maxWidth: width,
+				height: ENTITY_CARD_SIZE,
 				gridTemplateAreas: "'portrait stats'",
 				gridTemplateColumns:
 					display === "icons"

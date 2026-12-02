@@ -6,6 +6,7 @@ import { MONSTERLING_CARD_WIDTH } from "@/components/monsterlings/components/mon
 import { getMonsterlingLinkChainLevel } from "@/components/monsterlings/components/monsterling-link-chain-utils";
 import type { MonsterlingFilters } from "@/components/monsterlings/store/monsterlings-filter-store";
 import { CollectionEmptyState } from "@/components/shared/collection-empty-state";
+import { EntityCardGrid } from "@/components/shared/entity-card-grid";
 import { MONSTERLINGS_DATA } from "@/data/monsterlings/MONSTERLINGS_DATA";
 import { matchesSearchText } from "@/lib/search";
 import { useAppStore } from "@/stores/app-store";
@@ -60,19 +61,14 @@ export const MonsterlingsList = ({ filters }: MonsterlingsListProps) => {
 					}
 				/>
 			)}
-			<div
-				className="mt-5 gap-y-5 gap-x-5 grid md:flex md:flex-wrap justify-center md:justify-start "
-				style={{
-					gridTemplateColumns: `repeat(auto-fit, ${MONSTERLING_CARD_WIDTH}px)`,
-				}}
-			>
+			<EntityCardGrid itemWidth={MONSTERLING_CARD_WIDTH}>
 				{sortedMonsterlings.map(([key, monsterling]) => {
 					return (
 						// browser add text-center when for buttons
 						<button
 							key={key}
 							type="button"
-							className="group text-left cursor-pointer"
+							className="group rounded-md text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 							onClick={() => {
 								setOpen(true);
 								setMonsterlingToEdit(key);
@@ -91,7 +87,7 @@ export const MonsterlingsList = ({ filters }: MonsterlingsListProps) => {
 						</button>
 					);
 				})}
-			</div>
+			</EntityCardGrid>
 
 			<EditMonsterlingDialog
 				monsterlingToEdit={monsterlingToEdit}

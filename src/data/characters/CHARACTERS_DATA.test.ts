@@ -76,7 +76,6 @@ describe("CHARACTERS_DATA", () => {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Esde_Costume_01.webp",
-				is_hidden: true,
 			},
 		]);
 		expect(CHARACTERS_DATA[19].costumes).toEqual([
@@ -138,6 +137,6 @@ describe("CHARACTERS_DATA", () => {
 		expect(CHARACTERS_DATA[3].costumes?.[0]?.is_hidden).toBeUndefined();
 		expect(CHARACTERS_DATA[7].costumes?.[0]?.is_hidden).toBeUndefined();
 		expect(CHARACTERS_DATA[9].costumes?.[0]?.is_hidden).toBeUndefined();
-		expect(CHARACTERS_DATA[10].costumes?.[0]?.is_hidden).toBe(true);
+		expect(CHARACTERS_DATA[10].costumes?.[0]?.is_hidden).toBeUndefined();
 	});
 });

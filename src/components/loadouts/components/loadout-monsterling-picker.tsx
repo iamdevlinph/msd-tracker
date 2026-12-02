@@ -1,8 +1,10 @@
 import { MonsterlingCard } from "@/components/monsterlings/components/monsterling-card";
+import { MONSTERLING_CARD_WIDTH } from "@/components/monsterlings/components/monsterling-constants";
 import { MonsterlingFilter } from "@/components/monsterlings/components/monsterling-filter";
 import type { MonsterlingOwned } from "@/components/monsterlings/components/monsterling-form";
 import type { LinkChainLevel } from "@/components/monsterlings/components/monsterling-link-chain-utils";
 import type { MonsterlingFilters } from "@/components/monsterlings/store/monsterlings-filter-store";
+import { EntityCardGrid } from "@/components/shared/entity-card-grid";
 import type { MonsterCodexEntry } from "@/data/monsterlings/MONSTERLINGS_DATA";
 import { cn } from "@/lib/utils";
 
@@ -34,14 +36,17 @@ export const LoadoutMonsterlingPicker = ({
 	onSelect,
 }: LoadoutMonsterlingPickerProps) => (
 	<>
-		<div className="mb-4">
+		<div className="mb-5">
 			<MonsterlingFilter
 				filters={filters}
 				onChange={onFiltersChange}
 				autoFocus
 			/>
 		</div>
-		<div className="grid gap-2 overflow-x-auto [scrollbar-width:none] md:grid-cols-2 xl:grid-cols-3 [&::-webkit-scrollbar]:hidden">
+		<EntityCardGrid
+			itemWidth={MONSTERLING_CARD_WIDTH}
+			className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+		>
 			{options.map((monsterling) => {
 				const disabled =
 					currentId === monsterling.id ||
@@ -55,7 +60,7 @@ export const LoadoutMonsterlingPicker = ({
 						disabled={disabled}
 						onClick={() => onSelect(monsterling.id)}
 						className={cn(
-							"grid w-max justify-self-center rounded-md border p-2 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+							"grid w-max justify-self-start rounded-md text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
 							disabled && "cursor-not-allowed opacity-50",
 						)}
 					>
@@ -73,6 +78,6 @@ export const LoadoutMonsterlingPicker = ({
 					No owned monsterlings found.
 				</p>
 			)}
-		</div>
+		</EntityCardGrid>
 	</>
 );

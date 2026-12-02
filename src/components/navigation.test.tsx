@@ -16,6 +16,15 @@ vi.mock("@tanstack/react-router", () => ({
 	useLocation: () => ({ pathname: "/" }),
 }));
 
+vi.mock("@/data/characters/CHARACTERS_DATA", () => ({
+	CHARACTERS_DATA: {
+		1: {
+			name: "Test Character",
+			costumes: [{ name: "Costume 1", is_hidden: true }],
+		},
+	},
+}));
+
 describe("Nav", () => {
 	beforeEach(() => {
 		useAppStore.setState({
@@ -123,10 +132,13 @@ describe("Nav", () => {
 		});
 		expect(fireEvent.pointerDown(info, { pointerType: "mouse" })).toBe(false);
 		fireEvent.click(info);
-		expect(screen.queryByText("Costume: Esther — Costume 1")).toBeNull();
+		expect(
+			screen.queryByText("Costume: Test Character — Costume 1"),
+		).toBeNull();
 		fireEvent.pointerMove(info, { pointerType: "mouse" });
 		expect(
-			(await screen.findAllByText("Costume: Esther — Costume 1")).length,
+			(await screen.findAllByText("Costume: Test Character — Costume 1"))
+				.length,
 		).toBeGreaterThan(0);
 	});
 });

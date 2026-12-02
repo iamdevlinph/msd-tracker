@@ -47,14 +47,14 @@ export default function CharacterCard({
 	return (
 		<div
 			className={cn(
-				"max-w-max flex justify-center flex-col items-center rounded border hover:border-primary",
+				"flex shrink-0 justify-center flex-col items-center rounded border hover:border-primary",
 				"bg-card",
 				"cursor-pointer",
 				className,
 			)}
-			style={{ height: ENTITY_CARD_SIZE, width: ENTITY_CARD_SIZE }}
+			style={{ width: ENTITY_CARD_SIZE, height: ENTITY_CARD_SIZE }}
 		>
-			<PortraitWithName name={name}>
+			<PortraitWithName name={name} className="size-full">
 				{variant && (
 					<div
 						className={cn(
@@ -128,7 +128,7 @@ export default function CharacterCard({
 					portraitSize={ENTITY_CARD_SIZE}
 					tier={tier_id}
 					name={name}
-					portraitClassName={portraitClassName}
+					portraitClassName={cn("size-full", portraitClassName)}
 					hideTierBg={hideTierBg}
 				/>
 			</PortraitWithName>
