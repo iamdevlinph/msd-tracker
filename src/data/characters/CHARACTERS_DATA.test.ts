@@ -52,6 +52,7 @@ describe("CHARACTERS_DATA", () => {
 					name: "Costume 1",
 					portraitImage:
 						"/images/Character_Portrait/portrait_Chloe_Costume_01.webp",
+					fullImage: "/images/Icon_Costume/Costume_Chloe_01.webp",
 				},
 			],
 		});
@@ -76,6 +77,7 @@ describe("CHARACTERS_DATA", () => {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Esde_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Esde_01.webp",
 			},
 		]);
 		expect(CHARACTERS_DATA[19].costumes).toEqual([
@@ -84,6 +86,7 @@ describe("CHARACTERS_DATA", () => {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Sangun_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Sangun_01.webp",
 			},
 		]);
 	});
@@ -123,6 +126,12 @@ describe("CHARACTERS_DATA", () => {
 				true,
 			);
 			for (const costume of character.costumes ?? []) {
+				if (costume.fullImage) {
+					expect(costume.fullImage).toMatch(/^\/images\/.+\.webp$/);
+					expect(
+						existsSync(resolve("public", costume.fullImage.slice(1))),
+					).toBe(true);
+				}
 				expect(costume.name).toMatch(/^Costume \d+$/);
 				expect(costume.portraitImage).toMatch(/^\/images\/.+\.webp$/);
 				expect(

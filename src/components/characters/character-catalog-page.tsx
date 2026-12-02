@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import CharacterCard from "@/components/characters/components/character-card";
+import { CharacterCatalogCard } from "@/components/characters/components/character-catalog-card";
 import { CharacterFilter } from "@/components/characters/components/character-filter";
 import { emptyCharacterFilters } from "@/components/characters/store/characters-filter-store";
 import {
@@ -39,17 +39,7 @@ export const CharacterCatalogPage = () => {
 				{characters.length ? (
 					<EntityCardGrid>
 						{characters.map((character) => (
-							<CharacterCard
-								key={character.id}
-								className="cursor-default"
-								class_id={character.class_id}
-								element_id={character.element_id}
-								name={character.name}
-								portraitImage={character.portraitImage}
-								showAwakening={false}
-								tier_id={character.tier_id}
-								variant={character.variant}
-							/>
+							<CharacterCatalogCard key={character.id} character={character} />
 						))}
 					</EntityCardGrid>
 				) : (

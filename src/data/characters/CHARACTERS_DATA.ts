@@ -13,6 +13,7 @@ export type Costume = {
 	id: number;
 	name: string;
 	portraitImage: string;
+	fullImage?: string;
 	is_hidden?: boolean;
 };
 
@@ -75,6 +76,7 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Mina_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Mina_01.webp",
 			},
 		],
 	},
@@ -146,6 +148,7 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Ophelia_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Ophelia_01.webp",
 			},
 		],
 	},
@@ -180,6 +183,7 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Jiwon_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Jiwon_01.webp",
 			},
 		],
 	},
@@ -201,6 +205,7 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Esde_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Esde_01.webp",
 			},
 		],
 	},
@@ -337,6 +342,7 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Sangun_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Sangun_01.webp",
 			},
 		],
 	},
@@ -425,6 +431,7 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 				name: "Costume 1",
 				portraitImage:
 					"/images/Character_Portrait/portrait_Chloe_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Chloe_01.webp",
 			},
 		],
 	},

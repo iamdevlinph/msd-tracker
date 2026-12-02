@@ -14,6 +14,8 @@ Read this plan for public game-asset catalogs that are independent of player own
 
 ## Character Catalog: Available
 
+- [x] Open full character and costume artwork from catalog cards, with a portrait fallback when full costume artwork is unavailable.
+
 - [x] Add Chloe's first costume portrait and M.A.D as a Tier 5 Fire Assassin.
 - [x] Show every published character and standalone variant in a fixed-card, left-aligned catalog while keeping costumes as alternate portraits.
 - [x] Reuse character search, element, class, and Tier 4/5 filters; sort by name A–Z/Z–A or tier 4–5/5–4 with deterministic name and ID tie-breaking and name A–Z as the default.
