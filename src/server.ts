@@ -1,3 +1,9 @@
+import { APP_BUILD_ID, APP_UPDATE_PATH } from "@/lib/app-update/app-info";
+import {
+	createAppUpdateResponse,
+	prepareDocumentResponse,
+} from "@/lib/app-update/app-update-response.server";
+
 let cachedFetch:
 	| ((req: Request, env: unknown, ctx: unknown) => Promise<Response>)
 	| null = null;
@@ -21,7 +27,10 @@ if (import.meta.hot) {
 
 export default {
 	async fetch(request: Request, env: unknown, ctx: unknown) {
+		if (new URL(request.url).pathname === APP_UPDATE_PATH) {
+			return createAppUpdateResponse(request, APP_BUILD_ID);
+		}
 		const fn = await getFetch();
-		return await fn(request, env, ctx);
+		return prepareDocumentResponse(request, await fn(request, env, ctx));
 	},
 };

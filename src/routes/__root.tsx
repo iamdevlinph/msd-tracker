@@ -12,6 +12,8 @@ import { useState } from "react";
 import { Toaster } from "react-hot-toast";
 import { GoogleAnalytics } from "tanstack-router-ga4";
 import { useGoogleUnloadGuard } from "@/components/account/google/utils/use-google-unload-guard";
+import { AppUpdateBanner } from "@/components/shared/app-update-banner";
+import { AppVersionLabel } from "@/components/shared/app-version-label";
 import { SyncConflictDialog } from "@/components/sync/sync-alert-dialog";
 import { ThemeProvider } from "@/components/themes/theme-provider";
 import { GC_TIME, STALE_TIME } from "@/constants";
@@ -111,6 +113,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 									persistOptions={{ persister: asyncStoragePersister }}
 								>
 									<SyncConflictDialog />
+									<AppUpdateBanner />
 
 									<div className="flex h-screen bg-background overflow-hidden">
 										<Header
@@ -126,6 +129,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 														{/* {navigation.find((n) => n.id === activeTab)?.label} */}
 														Tracker
 													</p>
+													<AppVersionLabel />
 												</div>
 												<button
 													type="button"

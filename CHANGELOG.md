@@ -1,0 +1,8 @@
+# Changelog
+
+## 1.0.0 — 2026-12-09
+
+- Introduce application release versioning and show the version in desktop and mobile navigation.
+- Detect new deployed builds without caching; offer a manual refresh or five-minute reminder.
+- Protect active Google Drive sync and submissions from refresh.
+- Add the release skill for authorized production updates. Application versions are independent of the tracked game's version.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release"
+  short_description: "Version and merge authorized production updates"
+  default_prompt: "Use $release to prepare the version and merge the authorized MSD Tracker changes into main."
