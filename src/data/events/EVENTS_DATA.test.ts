@@ -6,11 +6,6 @@ const ASHEN_CRADLE_NOTICE_TITLE =
 const ASHEN_CRADLE_NOTICE_URL =
 	"https://forum.netmarble.com/stardive_gl/view/6/637";
 
-const NOVEMBER_10_NOTICE_TITLE =
-	"11/10 (Tue) 「Light From a Fallen Star」 Event Notice";
-const NOVEMBER_10_NOTICE_URL =
-	"https://forum.netmarble.com/stardive_gl/view/6/770";
-
 const DECEMBER_1_NOTICE_TITLE =
 	"12/1 (Tue)「The Heart Lights the Way Back」Event Notice";
 const DECEMBER_1_NOTICE_URL =
@@ -19,6 +14,10 @@ const DECEMBER_1_COMMUNITY_NOTICE_TITLE =
 	"12/1 (Tue) Update Celebration! 2 Community Events Notice";
 const DECEMBER_1_COMMUNITY_NOTICE_URL =
 	"https://forum.netmarble.com/stardive_gl/view/6/820";
+
+const DECEMBER_9_NOTICE_TITLE = "12/9 (Wed) Event Notice";
+const DECEMBER_9_NOTICE_URL =
+	"https://forum.netmarble.com/stardive_gl/view/6/835";
 
 const ASHEN_CRADLE_EVENTS = [
 	{
@@ -87,12 +86,15 @@ describe("EVENTS_DATA", () => {
 			"793-anomaly-gulgak",
 			"809-bonus-time-event",
 			"809-an-invitation-to-break-the-ice",
+			"770-a-flame-chasing-freedom-shop-story-missions",
+			"819-equipment-crafting-mission",
+			"820-rue-arrival-celebration-character-quiz-event",
 		])
 			expect(eventIds).not.toContain(expiredId);
 		for (const event of EVENTS_DATA)
 			if (event.endAt)
 				expect(Date.parse(event.endAt)).toBeGreaterThan(
-					Date.parse("2026-12-02T03:09:00.000Z"),
+					Date.parse("2026-12-09T01:56:00.000Z"),
 				);
 	});
 
@@ -112,22 +114,6 @@ describe("EVENTS_DATA", () => {
 		expect(
 			EVENTS_DATA.find(({ id }) => id === "637-unknown-conquest-mission"),
 		).not.toHaveProperty("endAt");
-	});
-
-	it("retains the November 10 shop, story, and missions window", () => {
-		expect(
-			EVENTS_DATA.find(
-				({ id }) => id === "770-a-flame-chasing-freedom-shop-story-missions",
-			),
-		).toMatchObject({
-			title: "A Flame Chasing Freedom — Shop/Story/Missions",
-			noticeTitle: NOVEMBER_10_NOTICE_TITLE,
-			noticeUrl: `${NOVEMBER_10_NOTICE_URL}#:~:text=${encodeURIComponent("🌠 Event 1. A Flame Chasing Freedom")}`,
-			kind: "event",
-			startAt: "2026-11-11T03:00:00.000Z",
-			endAt: "2026-12-08T23:59:00.000Z",
-			recurrence: "none",
-		});
 	});
 
 	it("imports the December 1 in-game event windows", () => {
@@ -168,13 +154,6 @@ describe("EVENTS_DATA", () => {
 				endAt: "2026-12-22T23:59:00.000Z",
 				recurrence: "none",
 			},
-			{
-				id: "819-equipment-crafting-mission",
-				title: "Equipment Crafting Mission",
-				heading: "🌠 Event 5. Equipment Crafting Mission",
-				endAt: "2026-12-08T23:59:00.000Z",
-				recurrence: "none",
-			},
 		] as const) {
 			const { heading, ...expected } = event;
 			expect(EVENTS_DATA.find(({ id }) => id === event.id)).toMatchObject({
@@ -187,17 +166,8 @@ describe("EVENTS_DATA", () => {
 		}
 	});
 
-	it("imports the December 1 community contests with distinct deadlines", () => {
+	it("retains the December 1 X community contest", () => {
 		for (const event of [
-			{
-				id: "820-rue-arrival-celebration-character-quiz-event",
-				title: "New Character [Rue] Arrival Celebration! Character Quiz Event",
-				heading:
-					"🌠 Event 1. New Character [Rue] Arrival Celebration! Character Quiz Event",
-				endAt: "2026-12-09T01:00:00.000Z",
-				recurrence: "none",
-				participation: "discord",
-			},
 			{
 				id: "820-why-is-the-customer-breaking-out-in-a-cold-sweat-fill-in-the-blank-event",
 				title:
@@ -220,11 +190,50 @@ describe("EVENTS_DATA", () => {
 		}
 	});
 
+	it("imports the December 9 combining, check-in, and anomaly events", () => {
+		for (const event of [
+			{
+				id: "835-monsterling-combining-missions",
+				title: "Monsterling Combining Missions",
+				heading: "🌠 Event 1. Monsterling Combining Missions",
+				endAt: "2026-12-15T23:59:00.000Z",
+				recurrence: "none",
+			},
+			{
+				id: "835-10-day-check-in-mission",
+				title: "10-Day Check-In Mission",
+				heading: "🌠 Event 2. 10-Day Check-In Mission",
+				endAt: "2026-12-22T23:59:00.000Z",
+				recurrence: "daily",
+			},
+			{
+				id: "835-anomaly-blue-shadow",
+				title: "Anomaly: Blue Shadow",
+				heading: "🌠 Event 3. Anomaly: Blue Shadow",
+				endAt: "2026-12-22T23:59:00.000Z",
+				recurrence: "daily",
+			},
+		] as const) {
+			const { heading, ...expected } = event;
+			expect(EVENTS_DATA.find(({ id }) => id === event.id)).toMatchObject({
+				...expected,
+				noticeTitle: DECEMBER_9_NOTICE_TITLE,
+				noticeUrl: `${DECEMBER_9_NOTICE_URL}#:~:text=${encodeURIComponent(heading)}`,
+				kind: "event",
+				startAt: "2026-12-09T00:00:00.000Z",
+			});
+		}
+	});
+
 	it("uses default midnight resets for daily events", () => {
 		const dailyEvents = EVENTS_DATA.filter(
 			({ recurrence }) => recurrence === "daily",
 		);
-		expect(dailyEvents.map(({ id }) => id)).toEqual(["819-rues-7-day-gifts"]);
+		expect(dailyEvents.map(({ id }) => id)).toEqual([
+			"819-rues-7-day-gifts",
+			"835-10-day-check-in-mission",
+			"835-anomaly-blue-shadow",
+		]);
 		for (const event of dailyEvents)
 			expect(event).not.toHaveProperty("recurrenceStartAt");
 	});
