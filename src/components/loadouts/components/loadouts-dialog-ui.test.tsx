@@ -5,6 +5,7 @@ import {
 	render as rtlRender,
 	screen,
 	waitFor,
+	within,
 } from "@testing-library/react";
 import { Tooltip } from "radix-ui";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -420,6 +421,48 @@ describe("LoadoutsDialog character picker", () => {
 			slot_type: "character",
 			character_slot: 0,
 		});
+	});
+
+	it("shows saved and draft Monsterling equipment usage in both editor views", () => {
+		setMonsterlingSwapFixture();
+		useAppStore.setState((state) => ({
+			loadouts: {
+				...state.loadouts,
+				otherTeam: {
+					...teamLoadout,
+					id: "otherTeam",
+					characters: [
+						teamLoadout.characters[0],
+						{
+							...teamLoadout.characters[1],
+							monsterlingIds: ["first", null, null],
+						},
+						teamLoadout.characters[2],
+					],
+				},
+			},
+		}));
+		render(<LoadoutsDialog open setOpen={vi.fn()} loadoutToEdit="team" />);
+
+		const equippedByBoth = "Equipped by Angel, Benjamin";
+		const selectedBadge = screen.getByRole("img", { name: equippedByBoth });
+		const selectedButton = selectedBadge.closest("button") as HTMLButtonElement;
+		const monsterlingName = selectedButton.getAttribute("aria-label") ?? "";
+		fireEvent.click(selectedButton);
+
+		const pickerBadge = screen.getByRole("img", { name: equippedByBoth });
+		expect((pickerBadge.closest("button") as HTMLButtonElement).disabled).toBe(true);
+		fireEvent.click(screen.getByRole("button", { name: "Back to loadout" }));
+		fireEvent.click(screen.getAllByRole("button", { name: "Clear monsterling" })[0]);
+		fireEvent.click(screen.getByRole("button", { name: "Link Chain" }));
+
+		const option = screen.getByText(monsterlingName).closest("button") as HTMLButtonElement;
+		expect(within(option).getByRole("img", { name: "Equipped by Benjamin" })).toBeTruthy();
+		expect(within(option).queryByRole("img", { name: equippedByBoth })).toBeNull();
+		fireEvent.click(option);
+
+		expect(screen.getByRole("img", { name: equippedByBoth })).toBeTruthy();
+		expect(useAppStore.getState().loadouts.team.characters[0].monsterlingIds[0]).toBe("first");
 	});
 
 	it("swaps regular monsterlings within a character", () => {

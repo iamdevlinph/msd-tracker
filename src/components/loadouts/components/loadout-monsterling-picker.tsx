@@ -1,3 +1,4 @@
+import type { EquippedCharacterUsage } from "@/components/loadouts/utils/equipped-character-usage";
 import { MonsterlingCard } from "@/components/monsterlings/components/monsterling-card";
 import { MONSTERLING_CARD_WIDTH } from "@/components/monsterlings/components/monsterling-constants";
 import { MonsterlingFilter } from "@/components/monsterlings/components/monsterling-filter";
@@ -18,6 +19,7 @@ type LoadoutMonsterlingPickerProps = {
 	filters: MonsterlingFilters;
 	onFiltersChange: (filters: MonsterlingFilters) => void;
 	options: LoadoutMonsterlingOption[];
+	equippedMonsterlingCharacters: EquippedCharacterUsage["monsterlings"];
 	selectedRegularIds: Set<string>;
 	currentCharacterRegularIds: Set<string>;
 	currentId: string | null;
@@ -29,6 +31,7 @@ export const LoadoutMonsterlingPicker = ({
 	filters,
 	onFiltersChange,
 	options,
+	equippedMonsterlingCharacters,
 	selectedRegularIds,
 	currentCharacterRegularIds,
 	currentId,
@@ -69,6 +72,7 @@ export const LoadoutMonsterlingPicker = ({
 							tier_id={monsterling.tier_id}
 							linkChainLevel={monsterling.linkChainLevel}
 							traits={monsterling.traits}
+							equippedCharacters={equippedMonsterlingCharacters[monsterling.id]}
 						/>
 					</button>
 				);

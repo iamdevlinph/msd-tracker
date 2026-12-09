@@ -1,14 +1,17 @@
 import { Trash2Icon } from "lucide-react";
+import type { EquippedCharacter } from "@/components/loadouts/utils/equipped-character-usage";
 import { PortraitWithName } from "@/components/shared/portrait-with-name";
 import { TierPortrait } from "@/components/shared/tier-portrait";
 import { Button } from "@/components/ui/button";
 import type { MonsterCodexEntry } from "@/data/monsterlings/MONSTERLINGS_DATA";
 import type { TierId } from "@/data/tiers/TIERS_DATA";
+import { EquippedCharacterBadge } from "./equipped-character-badge";
 
 type LoadoutEditorMonsterlingSelectorProps = {
 	info: MonsterCodexEntry | null;
 	tier: TierId | null;
 	id: string | null;
+	equippedCharacters?: EquippedCharacter[];
 	monsterIndex: number | "legendary";
 	onOpen: () => void;
 	onClear: () => void;
@@ -18,6 +21,7 @@ export const LoadoutEditorMonsterlingSelector = ({
 	info,
 	tier,
 	id,
+	equippedCharacters,
 	monsterIndex,
 	onOpen,
 	onClear,
@@ -44,6 +48,10 @@ export const LoadoutEditorMonsterlingSelector = ({
 						name={info.name}
 						className="size-28 overflow-hidden rounded-sm"
 					>
+						<EquippedCharacterBadge
+							characters={equippedCharacters}
+							className="right-auto left-1"
+						/>
 						<TierPortrait
 							tier={tier}
 							portraitImg={info.image}
