@@ -71,6 +71,8 @@ GA4 page views are automatic. For meaningful user actions, add a normalized name
 
 ## Commit & Pull Request Guidelines
 
+For every authorized production update to `main` (including routine checklist/data releases and explicitly requested direct commits), follow `.agents/skills/release/SKILL.md` for semantic versioning, changelog, safe branch updates, and deployment verification. Do not bump application versions for unmerged work or conflate them with `CURRENT_GAME_VERSION`. No separate development branch or manual deployment is required.
+
 Use short imperative commits. Reference issues with `Close #<number>` or `(#<number>)`. PRs should explain changes, link issues, list verification, and include evidence for visible UI work.
 
 ## Security & Agent Workflow

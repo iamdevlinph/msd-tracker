@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useGoogleAuth } from "@/components/account/google/utils/use-google-auth";
 import { Nav } from "@/components/navigation";
+import { AppVersionLabel } from "@/components/shared/app-version-label";
 import type { Sidebar } from "@/routes/__root";
 
 export default function Header({ sidebarOpen, setSidebarOpen }: Sidebar) {
@@ -26,6 +27,7 @@ export default function Header({ sidebarOpen, setSidebarOpen }: Sidebar) {
 					<Link to="/">
 						<div className="text-lg font-semibold">Mongil: Star Dive</div>
 						<p className="text-xs text-muted-foreground mt-0.5">Tracker</p>
+						<AppVersionLabel />
 					</Link>
 					{/* <button
 						type="button"

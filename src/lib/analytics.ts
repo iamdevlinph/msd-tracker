@@ -1,4 +1,6 @@
 export const ANALYTICS_EVENTS = {
+	APP_UPDATE_REFRESH: "app_update_refresh",
+	APP_UPDATE_LATER: "app_update_later",
 	CHARACTER_CREATE: "character_create",
 	CHARACTER_UPDATE: "character_update",
 	CHARACTER_DELETE: "character_delete",

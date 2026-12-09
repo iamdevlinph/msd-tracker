@@ -26,6 +26,7 @@ Read this plan for Home, SEO, navigation-wide presentation, or Shared UI behavio
 
 ## Shared UI: Available
 
+- [ ] Verify the implemented application update banner and release version label in a deployed build, including desktop/mobile visibility, five-minute snooze, stable build confirmation, explicit refresh, and protection of active Drive sync/submissions. Keep application versioning independent of game versioning and use the main-branch release skill.
 - [x] Ignore punctuation, symbols, spacing, and letter case consistently across user-facing searches while preserving Unicode letters and numbers.
 - [x] Provide clear buttons and Escape-to-clear behavior for standalone search inputs.
 - [x] Use reusable `FilterButtonGroup` and `FilterToggleButton` controls for selectable collection dimensions, with labelled plain button groups for sort and standalone Clear actions.
