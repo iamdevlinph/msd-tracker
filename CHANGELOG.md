@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-09
+
+- Show equipped character badges on Monsterling picker cards and assigned loadout editor slots, including unsaved draft assignments.
+
 ## 1.0.1 — 2026-12-09
 
 - Version-only production release to test the application update notification and refresh flow.
