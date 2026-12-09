@@ -22,6 +22,7 @@ import type { LoadoutCharacterOption } from "@/components/loadouts/components/lo
 import type { LoadoutMonsterlingOption } from "@/components/loadouts/components/loadout-monsterling-picker";
 import { nextLoadoutName } from "@/components/loadouts/components/loadout-utils";
 import { LOADOUT_TARGET_TYPES } from "@/components/loadouts/loadout-constants";
+import { getEquippedCharacterUsage } from "@/components/loadouts/utils/equipped-character-usage";
 import { getMonsterlingLinkChainLevel } from "@/components/monsterlings/components/monsterling-link-chain-utils";
 import {
 	emptyMonsterlingFilters,
@@ -136,6 +137,11 @@ export function useLoadoutDialogController(
 		setActiveTab("0");
 		nameManuallyEdited.current = false;
 	}, [loadoutToEdit, loadouts, open]);
+	const equippedMonsterlingCharacters = getEquippedCharacterUsage(
+		{ ...loadouts, [loadoutToEdit ?? ""]: draft },
+		undefined,
+		{ monsterlingInstanceIds: Object.keys(monsterlingsOwned), charactersOwned },
+	).monsterlings;
 	const selectedCharacterIds = new Set(
 		draft.characters.map((s) => s.characterId),
 	);
@@ -584,6 +590,7 @@ export function useLoadoutDialogController(
 		selectedEquipmentIds,
 		characterPickerOptions,
 		monsterlingPickerOptions,
+		equippedMonsterlingCharacters,
 		artifactPickerOptions,
 		equipmentPickerOptions,
 		monsterlingsOwned,

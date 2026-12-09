@@ -113,6 +113,9 @@ export const LoadoutsDialog = ({
 							filters={controller.monsterlingFilters}
 							onFiltersChange={controller.setMonsterlingFilters}
 							options={controller.monsterlingPickerOptions}
+							equippedMonsterlingCharacters={
+								controller.equippedMonsterlingCharacters
+							}
 							selectedRegularIds={controller.selectedRegularMonsterlingIds}
 							currentCharacterRegularIds={
 								controller.currentCharacterRegularMonsterlingIds
@@ -159,6 +162,9 @@ export const LoadoutsDialog = ({
 							draft={controller.draft}
 							activeTab={controller.activeTab}
 							monsterlingsOwned={controller.monsterlingsOwned}
+							equippedMonsterlingCharacters={
+								controller.equippedMonsterlingCharacters
+							}
 							charactersOwned={charactersOwned}
 							artifactsOwned={controller.artifactsOwned}
 							onNameChange={controller.setName}

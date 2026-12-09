@@ -1,6 +1,7 @@
 import { isArtifactVisible } from "@/components/artifacts/utils/artifact-utils";
 import { resolveCharacterPortrait } from "@/components/characters/utils/character-costume";
 import { isCharacterVisible } from "@/components/characters/utils/character-utils";
+import type { EquippedCharacterUsage } from "@/components/loadouts/utils/equipped-character-usage";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,6 +30,7 @@ type LoadoutEditorProps = {
 	draft: Omit<LoadoutOwned, "id">;
 	activeTab: string;
 	monsterlingsOwned: StoreState["monsterlingsOwned"];
+	equippedMonsterlingCharacters: EquippedCharacterUsage["monsterlings"];
 	charactersOwned: StoreState["charactersOwned"];
 	artifactsOwned: StoreState["artifactsOwned"];
 	onNameChange: (name: string) => void;
@@ -55,6 +57,7 @@ export const LoadoutEditor = ({
 	draft,
 	activeTab,
 	monsterlingsOwned,
+	equippedMonsterlingCharacters,
 	charactersOwned,
 	artifactsOwned,
 	onNameChange,
@@ -227,6 +230,9 @@ export const LoadoutEditor = ({
 										info={info}
 										tier={owned?.tier_id ?? null}
 										id={id}
+										equippedCharacters={
+											id ? equippedMonsterlingCharacters[id] : undefined
+										}
 										monsterIndex={monsterIndex}
 										onOpen={() =>
 											onOpenMonsterlingPicker(

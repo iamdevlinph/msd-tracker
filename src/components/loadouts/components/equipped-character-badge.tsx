@@ -159,7 +159,7 @@ export const EquippedCharacterBadge = ({
 						ref={tooltipRef}
 						id={tooltipId}
 						role="tooltip"
-						className="fixed z-50 w-max max-w-[calc(100vw-1rem)] overflow-y-auto rounded-md border bg-popover p-2 text-popover-foreground shadow-lg"
+						className="pointer-events-auto fixed z-50 w-max max-w-[calc(100vw-1rem)] overflow-y-auto rounded-md border bg-popover p-2 text-popover-foreground shadow-lg"
 						onMouseEnter={() => {
 							if (hoverCloseTimerRef.current)
 								clearTimeout(hoverCloseTimerRef.current);
