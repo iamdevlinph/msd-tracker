@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 — 2026-12-09
+
+- Restore the original loadout Monsterling clear-button position and portrait dimensions while preserving the standard top-right equipped-character badges.
+
 ## 1.0.3 — 2026-12-09
 
 - Align loadout Monsterling character badges with inventory cards and keep the clear button inside each portrait.
