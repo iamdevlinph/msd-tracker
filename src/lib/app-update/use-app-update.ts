@@ -36,11 +36,7 @@ export const useAppUpdate = () => {
 			try {
 				const deployedBuild = await checkAppUpdate(APP_BUILD_ID);
 				if (stopped) return;
-				observation = observeAppUpdate(
-					observation,
-					deployedBuild,
-					Date.now(),
-				);
+				observation = observeAppUpdate(observation, deployedBuild, Date.now());
 				setAvailableBuildId(observation.availableBuildId);
 				if (observation.candidate) {
 					const remaining =

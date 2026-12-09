@@ -11,7 +11,10 @@ export const observeAppUpdate = (
 	deployedBuild: string | null | undefined,
 	now: number,
 ): AppUpdateObservation => {
-	if (deployedBuild === undefined || deployedBuild === current.availableBuildId) {
+	if (
+		deployedBuild === undefined ||
+		deployedBuild === current.availableBuildId
+	) {
 		return { availableBuildId: current.availableBuildId, candidate: null };
 	}
 	if (!current.candidate || current.candidate.buildId !== deployedBuild) {

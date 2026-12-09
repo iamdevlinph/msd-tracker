@@ -18,10 +18,8 @@ describe("application update responses", () => {
 		);
 		expect(await head.text()).toBe("");
 		expect(
-			createAppUpdateResponse(
-				new Request(url, { method: "POST" }),
-				"new-build",
-			).status,
+			createAppUpdateResponse(new Request(url, { method: "POST" }), "new-build")
+				.status,
 		).toBe(405);
 	});
 

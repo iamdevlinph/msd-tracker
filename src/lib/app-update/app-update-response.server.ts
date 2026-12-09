@@ -15,7 +15,10 @@ export const createAppUpdateResponse = (request: Request, buildId: string) => {
 };
 
 // Refresh the HTML document without invalidating immutable assets or API data.
-export const prepareDocumentResponse = (request: Request, response: Response) => {
+export const prepareDocumentResponse = (
+	request: Request,
+	response: Response,
+) => {
 	if (
 		(request.method !== "GET" && request.method !== "HEAD") ||
 		!response.headers.get("Content-Type")?.includes("text/html")

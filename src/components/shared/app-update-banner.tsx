@@ -65,9 +65,7 @@ export const AppUpdateBanner = () => {
 					<span className="block text-sm font-semibold">
 						Application update available
 					</span>
-					<span className="block text-xs text-muted-foreground">
-						{message}
-					</span>
+					<span className="block text-xs text-muted-foreground">{message}</span>
 				</output>
 				<div className="ml-auto flex shrink-0 items-center gap-2">
 					<Button

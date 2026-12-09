@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+	act,
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { APP_UPDATE_SNOOZE_MS, APP_VERSION } from "@/lib/app-update/app-info";
@@ -101,6 +107,8 @@ describe("AppUpdateBanner", () => {
 		mocks.sync.syncInProgress = false;
 		fireEvent.click(refresh);
 		expect(mocks.reloadApp).toHaveBeenCalledTimes(1);
-		expect(mocks.event).toHaveBeenCalledWith(ANALYTICS_EVENTS.APP_UPDATE_REFRESH);
+		expect(mocks.event).toHaveBeenCalledWith(
+			ANALYTICS_EVENTS.APP_UPDATE_REFRESH,
+		);
 	});
 });

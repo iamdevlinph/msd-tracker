@@ -25,7 +25,8 @@ describe("checkAppUpdate", () => {
 	it("treats invalid or unavailable responses as unknown, not a new release", async () => {
 		vi.stubGlobal(
 			"fetch",
-			vi.fn()
+			vi
+				.fn()
 				.mockResolvedValueOnce(Response.json({ buildId: "invalid" }))
 				.mockResolvedValueOnce(new Response("<html>error</html>"))
 				.mockRejectedValueOnce(new Error("offline")),
