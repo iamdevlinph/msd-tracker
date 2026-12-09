@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 — 2026-12-09
+
+- Align loadout Monsterling character badges with inventory cards and keep the clear button inside each portrait.
+
 ## 1.0.2 — 2026-12-09
 
 - Show equipped character badges on Monsterling picker cards and assigned loadout editor slots, including unsaved draft assignments.

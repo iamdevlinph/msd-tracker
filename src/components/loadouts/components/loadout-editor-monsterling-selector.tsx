@@ -41,7 +41,7 @@ export const LoadoutEditorMonsterlingSelector = ({
 								: `Monsterling ${Number(monsterIndex) + 1}`
 				}
 				onClick={onOpen}
-				className="grid size-full place-items-center overflow-hidden rounded-md border border-dashed p-1 text-center text-[10px] text-muted-foreground hover:bg-accent"
+				className="grid size-full grid-cols-1 place-items-center overflow-hidden rounded-md border border-dashed p-1 text-center text-[10px] text-muted-foreground hover:bg-accent"
 			>
 				{info && tier ? (
 					<PortraitWithName
@@ -66,7 +66,7 @@ export const LoadoutEditorMonsterlingSelector = ({
 				)}
 			</button>
 			{id && (
-				<div className="pointer-events-none absolute inset-0 grid place-items-center border border-transparent p-1">
+				<div className="pointer-events-none absolute inset-0 grid grid-cols-1 place-items-center border border-transparent p-1">
 					<div className="relative aspect-square w-full max-w-28">
 						<Button
 							type="button"
