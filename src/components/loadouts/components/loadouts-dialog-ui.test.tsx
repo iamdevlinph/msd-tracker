@@ -451,18 +451,30 @@ describe("LoadoutsDialog character picker", () => {
 		fireEvent.click(selectedButton);
 
 		const pickerBadge = screen.getByRole("img", { name: equippedByBoth });
-		expect((pickerBadge.closest("button") as HTMLButtonElement).disabled).toBe(true);
+		expect((pickerBadge.closest("button") as HTMLButtonElement).disabled).toBe(
+			true,
+		);
 		fireEvent.click(screen.getByRole("button", { name: "Back to loadout" }));
-		fireEvent.click(screen.getAllByRole("button", { name: "Clear monsterling" })[0]);
+		fireEvent.click(
+			screen.getAllByRole("button", { name: "Clear monsterling" })[0],
+		);
 		fireEvent.click(screen.getByRole("button", { name: "Link Chain" }));
 
-		const option = screen.getByText(monsterlingName).closest("button") as HTMLButtonElement;
-		expect(within(option).getByRole("img", { name: "Equipped by Benjamin" })).toBeTruthy();
-		expect(within(option).queryByRole("img", { name: equippedByBoth })).toBeNull();
+		const option = screen
+			.getByText(monsterlingName)
+			.closest("button") as HTMLButtonElement;
+		expect(
+			within(option).getByRole("img", { name: "Equipped by Benjamin" }),
+		).toBeTruthy();
+		expect(
+			within(option).queryByRole("img", { name: equippedByBoth }),
+		).toBeNull();
 		fireEvent.click(option);
 
 		expect(screen.getByRole("img", { name: equippedByBoth })).toBeTruthy();
-		expect(useAppStore.getState().loadouts.team.characters[0].monsterlingIds[0]).toBe("first");
+		expect(
+			useAppStore.getState().loadouts.team.characters[0].monsterlingIds[0],
+		).toBe("first");
 	});
 
 	it("swaps regular monsterlings within a character", () => {

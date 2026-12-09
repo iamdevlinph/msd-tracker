@@ -230,7 +230,9 @@ export const LoadoutEditor = ({
 										info={info}
 										tier={owned?.tier_id ?? null}
 										id={id}
-										equippedCharacters={id ? equippedMonsterlingCharacters[id] : undefined}
+										equippedCharacters={
+											id ? equippedMonsterlingCharacters[id] : undefined
+										}
 										monsterIndex={monsterIndex}
 										onOpen={() =>
 											onOpenMonsterlingPicker(
