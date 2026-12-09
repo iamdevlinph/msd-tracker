@@ -46,7 +46,7 @@ export const LoadoutEditorMonsterlingSelector = ({
 				{info && tier ? (
 					<PortraitWithName
 						name={info.name}
-						className="size-28 overflow-hidden rounded-sm"
+						className="aspect-square w-full max-w-28 overflow-hidden rounded-sm"
 					>
 						<EquippedCharacterBadge characters={equippedCharacters} />
 						<TierPortrait
@@ -66,16 +66,20 @@ export const LoadoutEditorMonsterlingSelector = ({
 				)}
 			</button>
 			{id && (
-				<Button
-					type="button"
-					size="icon-sm"
-					variant="destructive"
-					className="absolute -left-1 -top-1 z-30 size-6"
-					aria-label="Clear monsterling"
-					onClick={onClear}
-				>
-					<Trash2Icon />
-				</Button>
+				<div className="pointer-events-none absolute inset-0 grid place-items-center border border-transparent p-1">
+					<div className="relative aspect-square w-full max-w-28">
+						<Button
+							type="button"
+							size="icon-sm"
+							variant="destructive"
+							className="pointer-events-auto absolute top-1 left-1 z-30 size-6"
+							aria-label="Clear monsterling"
+							onClick={onClear}
+						>
+							<Trash2Icon />
+						</Button>
+					</div>
+				</div>
 			)}
 		</div>
 	);
