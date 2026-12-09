@@ -48,10 +48,7 @@ export const LoadoutEditorMonsterlingSelector = ({
 						name={info.name}
 						className="size-28 overflow-hidden rounded-sm"
 					>
-						<EquippedCharacterBadge
-							characters={equippedCharacters}
-							className="right-auto left-1"
-						/>
+						<EquippedCharacterBadge characters={equippedCharacters} />
 						<TierPortrait
 							tier={tier}
 							portraitImg={info.image}
@@ -73,7 +70,7 @@ export const LoadoutEditorMonsterlingSelector = ({
 					type="button"
 					size="icon-sm"
 					variant="destructive"
-					className="absolute -right-1 -top-1 size-6"
+					className="absolute -left-1 -top-1 z-30 size-6"
 					aria-label="Clear monsterling"
 					onClick={onClear}
 				>
