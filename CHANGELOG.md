@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-09
+
+- Version-only production release to test the application update notification and refresh flow.
+
 ## 1.0.0 — 2026-12-09
 
 - Introduce application release versioning and show the version in desktop and mobile navigation.
