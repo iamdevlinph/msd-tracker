@@ -45,7 +45,9 @@ const getInterval = (recurrence: ChecklistRecurrence, intervalDays = 1) => {
 	return DAY;
 };
 
-export const isWeekendChecklistDefinition = (definition: ChecklistDefinition) => {
+export const isWeekendChecklistDefinition = (
+	definition: ChecklistDefinition,
+) => {
 	const window = definition.weeklyAvailability;
 	if (definition.recurrence !== CHECKLIST_RECURRENCES.WEEKLY || !window)
 		return false;

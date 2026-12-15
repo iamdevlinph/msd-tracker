@@ -261,12 +261,12 @@ export const ChecklistItemRow = ({
 				countdown={
 					status === CHECKLIST_STATUSES.COMPLETED
 						? countdown
-						: availabilityCountdown ?? countdown
+						: (availabilityCountdown ?? countdown)
 				}
 				countdownLabel={
 					status === CHECKLIST_STATUSES.COMPLETED
 						? countdownLabel
-						: availabilityCountdown ?? countdownLabel
+						: (availabilityCountdown ?? countdownLabel)
 				}
 				fullyCompleted={fullyCompleted}
 				status={status}
