@@ -1,4 +1,4 @@
-import { CalendarDays, Check, CheckCheck, Lock, RotateCcw } from "lucide-react";
+import { CalendarDays, Check, CheckCheck, RotateCcw } from "lucide-react";
 import { CHECKLIST_STATUSES } from "@/components/checklist/utils/checklist";
 import type { ChecklistRenderableStatus } from "@/components/checklist/utils/checklist-view";
 import { cn } from "@/lib/utils";
@@ -49,9 +49,7 @@ export const ChecklistStatusDisplay = ({
 		>
 			<span className="sr-only">{countdownLabel}</span>
 			<span aria-hidden="true" className="inline-flex items-center">
-				{status === CHECKLIST_STATUSES.UNAVAILABLE ? (
-					<Lock className="mr-1 size-4" />
-				) : status === CHECKLIST_STATUSES.OVERDUE ? (
+				{status === CHECKLIST_STATUSES.OVERDUE ? (
 					<RotateCcw className="mr-1 size-4" />
 				) : fullyCompleted ? (
 					<CheckCheck className="mr-1 size-4" />

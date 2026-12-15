@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 — 2026-12-15
+
+- Use the existing calendar countdown icon for unavailable weekend activities instead of a lock icon.
+
 ## 1.1.1 — 2026-12-15
 
 - Keep weekend activities in the regular checklist order, remove the redundant weekend schedule subtitle, and use compact opening countdowns.
