@@ -175,9 +175,7 @@ describe("ChecklistPage", () => {
 					name: `Mark ${weekend.title} incomplete`,
 				}),
 			).toBeTruthy();
-			expect(
-				within(weekendRow).getByTitle("Resets in 1d 0h"),
-			).toBeTruthy();
+			expect(within(weekendRow).getByTitle("Resets in 1d 0h")).toBeTruthy();
 			saturdayPage.unmount();
 
 			vi.spyOn(Date, "now").mockReturnValue(
@@ -200,8 +198,8 @@ describe("ChecklistPage", () => {
 				}),
 			).toBeTruthy();
 			expect(
-				Object.keys(useAppStore.getState().checklistCompletions).filter(
-					(key) => key.startsWith(`${weekend.id}:`),
+				Object.keys(useAppStore.getState().checklistCompletions).filter((key) =>
+					key.startsWith(`${weekend.id}:`),
 				),
 			).toHaveLength(2);
 		} finally {
