@@ -53,7 +53,7 @@ export type ChecklistDefinition = {
 	 * overrides that anchor when a schedule needs a different reset boundary.
 	 */
 	recurrenceStartAt?: string;
-	/** Availability within a fixed weekly UTC cycle; offsets are measured from its reset anchor. */
+	/** Availability within a Monday-anchored UTC week, independent of completion resets. */
 	weeklyAvailability?: { startOffsetDays: number; durationDays: number };
 	endAt?: string;
 	recurrence?: ChecklistRecurrence;
@@ -96,9 +96,8 @@ export const PERMANENT_EVENTS: ChecklistDefinition[] = [
 		noticeUrl: "https://forum.netmarble.com/stardive_gl/view/8/635",
 		kind: CHECKLIST_KINDS.PERMANENT,
 		startAt: "2026-09-30T03:30:00.000Z",
-		recurrenceStartAt: "2026-09-28T00:00:00.000Z",
 		weeklyAvailability: { startOffsetDays: 5, durationDays: 2 },
-		recurrence: CHECKLIST_RECURRENCES.WEEKLY,
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
 	},
 	{
 		id: "conquest-daily",

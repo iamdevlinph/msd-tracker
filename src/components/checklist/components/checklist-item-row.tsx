@@ -4,6 +4,7 @@ import { ChecklistCompletionControls } from "@/components/checklist/components/c
 import { ChecklistStatusDisplay } from "@/components/checklist/components/checklist-status";
 import {
 	CHECKLIST_STATUSES,
+	type ChecklistOccurrence,
 	formatCountdown,
 	isChecklistTask,
 } from "@/components/checklist/utils/checklist";
@@ -38,14 +39,34 @@ type ChecklistItemRowProps = {
 	onEditPermanentNote: (definition: ChecklistDefinition) => void;
 };
 
+const getAvailabilityCountdown = (
+	occurrence: ChecklistOccurrence,
+	now: number,
+	isUnavailable: boolean,
+) => {
+	const { availability, nextResetAt } = occurrence;
+	if (!availability) return undefined;
+	if (isUnavailable) {
+		const remaining = formatCountdown(availability.nextOpensAt - now);
+		return { label: `Opens in ${remaining}`, text: `in ${remaining}` };
+	}
+	const resetsBeforeClose =
+		nextResetAt !== undefined && nextResetAt < availability.closesAt;
+	const boundary = resetsBeforeClose ? nextResetAt : availability.closesAt;
+	const remaining = formatCountdown(boundary - now);
+	return {
+		label: `${resetsBeforeClose ? "Resets" : "Closes"} in ${remaining}`,
+		text: remaining,
+	};
+};
+
 const getCompletedCountdown = (
 	item: ChecklistViewItem,
 	now: number,
 ): { label: string; text: string } | undefined => {
 	const { definition, occurrence } = item;
 	if (occurrence.availability && occurrence.availability.closesAt > now) {
-		const text = formatCountdown(occurrence.availability.closesAt - now);
-		return { label: `Closes in ${text}`, text };
+		return getAvailabilityCountdown(occurrence, now, false);
 	}
 	if (item.fullyCompleted && occurrence.endAt) {
 		if (occurrence.endAt <= now) return undefined;
@@ -113,11 +134,11 @@ export const ChecklistItemRow = ({
 			occurrence.nextResetAt < occurrence.endAt)
 			? occurrence.nextResetAt
 			: undefined;
-	const availabilityCountdown = occurrence.availability
-		? status === CHECKLIST_STATUSES.UNAVAILABLE
-			? `Opens in ${formatCountdown(occurrence.availability.nextOpensAt - now)}`
-			: `Closes in ${formatCountdown(occurrence.availability.closesAt - now)}`
-		: undefined;
+	const availabilityCountdown = getAvailabilityCountdown(
+		occurrence,
+		now,
+		status === CHECKLIST_STATUSES.UNAVAILABLE,
+	);
 	const countdownLabel = fullyCompleted
 		? "Fully completed"
 		: status === CHECKLIST_STATUSES.COMPLETED
@@ -253,16 +274,14 @@ export const ChecklistItemRow = ({
 			<ChecklistStatusDisplay
 				completedCountdown={completedCountdown}
 				countdown={
-					status === CHECKLIST_STATUSES.UNAVAILABLE && occurrence.availability
-						? `in ${formatCountdown(occurrence.availability.nextOpensAt - now)}`
-						: status === CHECKLIST_STATUSES.COMPLETED
-							? countdown
-							: (availabilityCountdown ?? countdown)
+					status === CHECKLIST_STATUSES.COMPLETED
+						? countdown
+						: (availabilityCountdown?.text ?? countdown)
 				}
 				countdownLabel={
 					status === CHECKLIST_STATUSES.COMPLETED
 						? countdownLabel
-						: (availabilityCountdown ?? countdownLabel)
+						: (availabilityCountdown?.label ?? countdownLabel)
 				}
 				fullyCompleted={fullyCompleted}
 				status={status}

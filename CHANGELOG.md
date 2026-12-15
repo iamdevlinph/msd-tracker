@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4 — 2026-12-15
+
+- Correct Elemental Sanctum to allow separate daily clears on Saturday and Sunday, with an independent weekly availability window and countdown to the next reset or closure.
+
 ## 1.1.3 — 2026-12-15
 
 - Match unavailable weekend countdown colors and row opacity to the existing upcoming checklist style.

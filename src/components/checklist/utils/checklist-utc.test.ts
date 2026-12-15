@@ -91,6 +91,48 @@ describe("checklist UTC scheduling", () => {
 		);
 	});
 
+	it("supports independent daily clears within a UTC weekend window", () => {
+		const weekend = {
+			id: "fixture-daily-weekend",
+			title: "Fixture daily weekend",
+			kind: "permanent",
+			startAt: "2026-07-29T03:30:00.000Z",
+			recurrence: "daily",
+			weeklyAvailability: { startOffsetDays: 5, durationDays: 2 },
+		} satisfies ChecklistDefinition;
+		const opening = Date.parse("2026-08-01T00:00:00.000Z");
+		const sundayReset = opening + DAY;
+		const closing = sundayReset + DAY;
+		const friday = getOccurrence(weekend, opening - 1);
+		const saturday = getOccurrence(weekend, opening);
+		const sunday = getOccurrence(weekend, sundayReset);
+		const monday = getOccurrence(weekend, closing);
+
+		expect(isWeekendChecklistDefinition(weekend)).toBe(true);
+		expect(friday.availability?.nextOpensAt).toBe(opening);
+		expect(getChecklistStatus(weekend, friday, opening - 1)).toBe(
+			"unavailable",
+		);
+		expect(saturday.nextResetAt).toBe(sundayReset);
+		expect(saturday.availability?.closesAt).toBe(closing);
+		expect(sunday.availability?.opensAt).toBe(opening);
+		expect(sunday.nextResetAt).toBe(closing);
+		expect(occurrenceKey(weekend, saturday.startAt)).not.toBe(
+			occurrenceKey(weekend, sunday.startAt),
+		);
+		expect(getChecklistStatus(weekend, saturday, opening, true)).toBe(
+			"completed",
+		);
+		expect(getChecklistStatus(weekend, sunday, sundayReset)).toBe(
+			"ending-soon",
+		);
+		expect(getChecklistStatus(weekend, sunday, sundayReset, true)).toBe(
+			"completed",
+		);
+		expect(getChecklistStatus(weekend, monday, closing)).toBe("unavailable");
+		expect(monday.availability?.nextOpensAt).toBe(opening + 7 * DAY);
+	});
+
 	it("refreshes daily completion keys at 00:00 UTC", () => {
 		const start = Date.parse(dailyEvent.startAt);
 		const before = getOccurrence(dailyEvent, start + DAY - 60_000);

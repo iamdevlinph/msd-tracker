@@ -136,7 +136,7 @@ describe("ChecklistPage", () => {
 			title: "Fixture Weekend Activity",
 			kind: "permanent",
 			startAt: "2026-07-27T00:00:00.000Z",
-			recurrence: "weekly",
+			recurrence: "daily",
 			weeklyAvailability: { startOffsetDays: 5, durationDays: 2 },
 		} satisfies ChecklistDefinition;
 		(permanentEvents as ChecklistDefinition[]).push(weekend);
@@ -160,7 +160,7 @@ describe("ChecklistPage", () => {
 			vi.spyOn(Date, "now").mockReturnValue(
 				Date.parse("2026-08-01T00:00:00.000Z"),
 			);
-			render(<ChecklistPage />);
+			const saturdayPage = render(<ChecklistPage />);
 			const weekendRow = screen
 				.getByText(weekend.title)
 				.closest("li") as HTMLElement;
@@ -168,13 +168,42 @@ describe("ChecklistPage", () => {
 				name: `Mark ${weekend.title} complete`,
 			});
 			expect(completeButton.hasAttribute("disabled")).toBe(false);
-			expect(within(weekendRow).getByTitle("Closes in 2d 0h")).toBeTruthy();
+			expect(within(weekendRow).getByTitle("Resets in 1d 0h")).toBeTruthy();
 			fireEvent.click(completeButton);
 			expect(
 				screen.getByRole("button", {
 					name: `Mark ${weekend.title} incomplete`,
 				}),
 			).toBeTruthy();
+			expect(
+				within(weekendRow).getByTitle("Resets in 1d 0h"),
+			).toBeTruthy();
+			saturdayPage.unmount();
+
+			vi.spyOn(Date, "now").mockReturnValue(
+				Date.parse("2026-08-02T00:00:00.000Z"),
+			);
+			render(<ChecklistPage />);
+			const sundayRow = screen
+				.getByText(weekend.title)
+				.closest("li") as HTMLElement;
+			expect(within(sundayRow).getByText("Weekend")).toBeTruthy();
+			expect(within(sundayRow).getByTitle("Closes in 1d 0h")).toBeTruthy();
+			const sundayCompleteButton = within(sundayRow).getByRole("button", {
+				name: `Mark ${weekend.title} complete`,
+			});
+			expect(sundayCompleteButton.hasAttribute("disabled")).toBe(false);
+			fireEvent.click(sundayCompleteButton);
+			expect(
+				screen.getByRole("button", {
+					name: `Mark ${weekend.title} incomplete`,
+				}),
+			).toBeTruthy();
+			expect(
+				Object.keys(useAppStore.getState().checklistCompletions).filter(
+					(key) => key.startsWith(`${weekend.id}:`),
+				),
+			).toHaveLength(2);
 		} finally {
 			permanentEvents.pop();
 		}

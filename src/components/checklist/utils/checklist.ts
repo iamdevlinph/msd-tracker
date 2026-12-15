@@ -49,17 +49,24 @@ export const isWeekendChecklistDefinition = (
 	definition: ChecklistDefinition,
 ) => {
 	const window = definition.weeklyAvailability;
-	if (definition.recurrence !== CHECKLIST_RECURRENCES.WEEKLY || !window)
-		return false;
-	const anchor = Date.parse(definition.recurrenceStartAt ?? definition.startAt);
-	const opening = new Date(anchor + window.startOffsetDays * DAY);
-	return opening.getUTCDay() === 6 && window.durationDays === 2;
+	return (
+		(definition.recurrence === CHECKLIST_RECURRENCES.DAILY ||
+			definition.recurrence === CHECKLIST_RECURRENCES.WEEKLY) &&
+		window?.startOffsetDays === 5 &&
+		window.durationDays === 2
+	);
 };
 
 const getUtcMidnight = (timestamp: number) => {
 	const date = new Date(timestamp);
 	date.setUTCHours(0, 0, 0, 0);
 	return date.getTime();
+};
+
+const getUtcWeekStart = (timestamp: number) => {
+	const midnight = getUtcMidnight(timestamp);
+	const daysSinceMonday = (new Date(midnight).getUTCDay() + 6) % 7;
+	return midnight - daysSinceMonday * DAY;
 };
 
 export function occurrenceKey(
@@ -128,11 +135,11 @@ export function getOccurrence(
 	let availability: ChecklistOccurrence["availability"];
 	if (
 		window &&
-		recurrence === CHECKLIST_RECURRENCES.WEEKLY &&
+		(recurrence === CHECKLIST_RECURRENCES.DAILY ||
+			recurrence === CHECKLIST_RECURRENCES.WEEKLY) &&
 		definition.mode !== CHECKLIST_MODES.AFTER_COMPLETION
 	) {
-		const cycle = Math.floor((Math.max(now, start) - recurrenceStart) / WEEK);
-		const cycleStart = recurrenceStart + cycle * WEEK;
+		const cycleStart = getUtcWeekStart(Math.max(now, start));
 		const opensAt = cycleStart + window.startOffsetDays * DAY;
 		const closesAt = opensAt + window.durationDays * DAY;
 		availability = {
@@ -191,7 +198,11 @@ export function getChecklistStatus(
 		return CHECKLIST_STATUSES.ENDING_SOON;
 	}
 	if (availability) {
-		return availability.closesAt - now <= thresholdHours * 3_600_000
+		const nextBoundary = Math.min(
+			availability.closesAt,
+			occurrence.nextResetAt ?? availability.closesAt,
+		);
+		return nextBoundary - now <= thresholdHours * 3_600_000
 			? CHECKLIST_STATUSES.ENDING_SOON
 			: CHECKLIST_STATUSES.ACTIVE;
 	}
@@ -234,6 +245,12 @@ export function sortChecklistItems<
 		[CHECKLIST_RECURRENCES.NONE]: 2,
 		[CHECKLIST_RECURRENCES.INTERVAL_DAYS]: 2,
 	};
+	const getRecurrenceRank = (definition: ChecklistDefinition) =>
+		recurrenceRank[
+			isWeekendChecklistDefinition(definition)
+				? CHECKLIST_RECURRENCES.WEEKLY
+				: (definition.recurrence ?? CHECKLIST_RECURRENCES.NONE)
+		];
 	const eventTimingRank = (item: T) =>
 		item.status === CHECKLIST_STATUSES.UPCOMING
 			? 0
@@ -250,8 +267,7 @@ export function sortChecklistItems<
 		const kindOrder = kindRank[a.definition.kind] - kindRank[b.definition.kind];
 		if (kindOrder) return kindOrder;
 		const recurrenceOrder =
-			recurrenceRank[a.definition.recurrence ?? CHECKLIST_RECURRENCES.NONE] -
-			recurrenceRank[b.definition.recurrence ?? CHECKLIST_RECURRENCES.NONE];
+			getRecurrenceRank(a.definition) - getRecurrenceRank(b.definition);
 		if (recurrenceOrder) return recurrenceOrder;
 		if (
 			a.definition.kind === CHECKLIST_KINDS.EVENT &&
