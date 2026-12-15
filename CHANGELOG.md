@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 — 2026-12-15
+
+- Match unavailable weekend countdown colors to the existing upcoming checklist status.
+
 ## 1.1.2 — 2026-12-15
 
 - Use the existing calendar countdown icon for unavailable weekend activities instead of a lock icon.

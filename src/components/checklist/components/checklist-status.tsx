@@ -3,9 +3,11 @@ import { CHECKLIST_STATUSES } from "@/components/checklist/utils/checklist";
 import type { ChecklistRenderableStatus } from "@/components/checklist/utils/checklist-view";
 import { cn } from "@/lib/utils";
 
+const upcomingStatusPillStyle = "bg-sky-600 text-white";
+
 const statusPillStyles = {
-	[CHECKLIST_STATUSES.UPCOMING]: "bg-sky-600 text-white",
-	[CHECKLIST_STATUSES.UNAVAILABLE]: "bg-muted text-muted-foreground",
+	[CHECKLIST_STATUSES.UPCOMING]: upcomingStatusPillStyle,
+	[CHECKLIST_STATUSES.UNAVAILABLE]: upcomingStatusPillStyle,
 	[CHECKLIST_STATUSES.ACTIVE]: "bg-muted-foreground text-background",
 	[CHECKLIST_STATUSES.ENDING_SOON]: "bg-amber-500 text-amber-950",
 	[CHECKLIST_STATUSES.COMPLETED]: "bg-emerald-600 text-white",
