@@ -19,6 +19,10 @@ const DECEMBER_9_NOTICE_TITLE = "12/9 (Wed) Event Notice";
 const DECEMBER_9_NOTICE_URL =
 	"https://forum.netmarble.com/stardive_gl/view/6/835";
 
+const DECEMBER_16_NOTICE_TITLE = "12/16 (Wed) Event Notice";
+const DECEMBER_16_NOTICE_URL =
+	"https://forum.netmarble.com/stardive_gl/view/6/851";
+
 const ASHEN_CRADLE_EVENTS = [
 	{
 		id: "637-unknown-conquest-mission",
@@ -29,7 +33,7 @@ const ASHEN_CRADLE_EVENTS = [
 
 describe("EVENTS_DATA", () => {
 	it("removes expired records and retains active records", () => {
-		expect(EVENTS_DATA).toHaveLength(10);
+		expect(EVENTS_DATA).toHaveLength(12);
 		const eventIds = EVENTS_DATA.map(({ id }) => id);
 		for (const expiredId of [
 			"637-nyanners-special-missions",
@@ -94,7 +98,7 @@ describe("EVENTS_DATA", () => {
 		for (const event of EVENTS_DATA)
 			if (event.endAt)
 				expect(Date.parse(event.endAt)).toBeGreaterThan(
-					Date.parse("2026-12-09T01:56:00.000Z"),
+					Date.parse("2026-12-15T08:07:00.000Z"),
 				);
 	});
 
@@ -225,6 +229,33 @@ describe("EVENTS_DATA", () => {
 		}
 	});
 
+	it("imports the December 16 bonus and mission events", () => {
+		for (const event of [
+			{
+				id: "851-bonus-time-event",
+				title: "Bonus Time Event",
+				heading: "🌠 Event 1. Bonus Time Event",
+				recurrence: "daily",
+			},
+			{
+				id: "851-an-invitation-to-break-the-ice",
+				title: "An Invitation to Break the Ice",
+				heading: "🌠 Event 2. An Invitation to Break the Ice",
+				recurrence: "none",
+			},
+		] as const) {
+			const { heading, ...expected } = event;
+			expect(EVENTS_DATA.find(({ id }) => id === event.id)).toMatchObject({
+				...expected,
+				noticeTitle: DECEMBER_16_NOTICE_TITLE,
+				noticeUrl: `${DECEMBER_16_NOTICE_URL}#:~:text=${encodeURIComponent(heading)}`,
+				kind: "event",
+				startAt: "2026-12-16T00:00:00.000Z",
+				endAt: "2026-12-22T23:59:00.000Z",
+			});
+		}
+	});
+
 	it("uses default midnight resets for daily events", () => {
 		const dailyEvents = EVENTS_DATA.filter(
 			({ recurrence }) => recurrence === "daily",
@@ -233,6 +264,7 @@ describe("EVENTS_DATA", () => {
 			"819-rues-7-day-gifts",
 			"835-10-day-check-in-mission",
 			"835-anomaly-blue-shadow",
+			"851-bonus-time-event",
 		]);
 		for (const event of dailyEvents)
 			expect(event).not.toHaveProperty("recurrenceStartAt");
