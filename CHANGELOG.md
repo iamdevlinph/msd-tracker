@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 — 2026-12-15
+
+- Add the December 16 Bonus Time Event and An Invitation to Break the Ice to the checklist with their official UTC schedules and notice links.
+
 ## 1.0.4 — 2026-12-09
 
 - Restore the original loadout Monsterling clear-button position and portrait dimensions while preserving the standard top-right equipped-character badges.
