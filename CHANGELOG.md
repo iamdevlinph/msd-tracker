@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 2026-12-15
+
+- Keep weekend activities in the regular checklist order, remove the redundant weekend schedule subtitle, and use compact opening countdowns.
+
 ## 1.1.0 — 2026-12-15
 
 - Add weekly availability windows and a Weekend checklist group for Elemental Sanctum, with locked weekday completion and opening/closing countdowns while retaining existing completion keys.

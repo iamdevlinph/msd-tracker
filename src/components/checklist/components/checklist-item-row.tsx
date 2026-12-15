@@ -6,7 +6,6 @@ import {
 	CHECKLIST_STATUSES,
 	formatCountdown,
 	isChecklistTask,
-	isWeekendChecklistDefinition,
 } from "@/components/checklist/utils/checklist";
 import type { ChecklistTask } from "@/components/checklist/utils/checklist-task";
 import type { ChecklistViewItem } from "@/components/checklist/utils/checklist-view";
@@ -116,7 +115,7 @@ export const ChecklistItemRow = ({
 			: undefined;
 	const availabilityCountdown = occurrence.availability
 		? status === CHECKLIST_STATUSES.UNAVAILABLE
-			? `Unavailable · Opens in ${formatCountdown(occurrence.availability.nextOpensAt - now)}`
+			? `Opens in ${formatCountdown(occurrence.availability.nextOpensAt - now)}`
 			: `Closes in ${formatCountdown(occurrence.availability.closesAt - now)}`
 		: undefined;
 	const countdownLabel = fullyCompleted
@@ -213,11 +212,6 @@ export const ChecklistItemRow = ({
 								{definition.title}
 							</span>
 						)}
-						{isWeekendChecklistDefinition(definition) && (
-							<p className="mt-0.5 text-xs text-muted-foreground">
-								Saturday–Sunday (UTC)
-							</p>
-						)}
 						{item.notes && (
 							<p className="mt-0.5 line-clamp-2 break-words whitespace-pre-line text-xs font-normal text-muted-foreground">
 								{item.notes}
@@ -259,9 +253,11 @@ export const ChecklistItemRow = ({
 			<ChecklistStatusDisplay
 				completedCountdown={completedCountdown}
 				countdown={
-					status === CHECKLIST_STATUSES.COMPLETED
-						? countdown
-						: (availabilityCountdown ?? countdown)
+					status === CHECKLIST_STATUSES.UNAVAILABLE && occurrence.availability
+						? `in ${formatCountdown(occurrence.availability.nextOpensAt - now)}`
+						: status === CHECKLIST_STATUSES.COMPLETED
+							? countdown
+							: (availabilityCountdown ?? countdown)
 				}
 				countdownLabel={
 					status === CHECKLIST_STATUSES.COMPLETED

@@ -25,7 +25,7 @@ Before auditing official update notices, consult [the patch-note review ledger](
 - [x] Add editable 500-character notes to permanent checklist items, persisted locally and through Google Drive.
 - [x] Track Request Board as a permanent daily activity resetting at 00:00 UTC.
 - [x] Track Elemental Sanctum as a permanent weekly activity resetting Monday at 00:00 UTC, with an independent permanent daily bonus checklist item.
-- [ ] Verify weekend availability for Elemental Sanctum: Saturday 00:00 through Monday 00:00 UTC (assumed from player report), Weekend badge/group, locked weekday state, opening/closing countdowns, and unchanged Monday completion keys. Implementation added; confirm exact in-game opening hours and run regression checks.
+- [ ] Verify weekend availability for Elemental Sanctum: Saturday 00:00 through Monday 00:00 UTC (assumed from player report), inline Weekend badge without a separate group or schedule subtitle, locked weekday state with compact opening countdown, opening/closing countdowns, and unchanged Monday completion keys. Implementation added; confirm exact in-game opening hours and run regression checks.
 - [x] Keep single occurrence checks and grouped full-event checks, sort non-completed before completed and then by event > permanent > custom and weekly > daily > other, and show reset/End countdowns beside status.
 - [x] Sort same-group checklist events by upcoming start time, then active or ending-soon end time, before alphabetical fallback.
 - [x] Reuse the configurable ending-soon threshold and amber styling for incomplete fixed recurring checklist items nearing their next reset, with reset countdowns taking priority over later event expiry; retain existing expiry and completed-item behavior.

@@ -146,9 +146,10 @@ describe("ChecklistPage", () => {
 				.getByText(weekend.title)
 				.closest("li") as HTMLElement;
 			expect(within(weekdayRow).getByText("Weekend")).toBeTruthy();
-			expect(
-				within(weekdayRow).getByTitle(/Unavailable · Opens in/),
-			).toBeTruthy();
+			expect(screen.getAllByText("Weekend")).toHaveLength(1);
+			expect(screen.queryByText("Saturday–Sunday (UTC)")).toBeNull();
+			expect(within(weekdayRow).getByText("in 4d 23h")).toBeTruthy();
+			expect(within(weekdayRow).getByTitle("Opens in 4d 23h")).toBeTruthy();
 			expect(
 				within(weekdayRow)
 					.getByRole("button", { name: `Mark ${weekend.title} complete` })

@@ -1,9 +1,6 @@
 import { Fragment } from "react";
 import { ChecklistItemRow } from "@/components/checklist/components/checklist-item-row";
-import {
-	isChecklistCompletedSectionStatus,
-	isWeekendChecklistDefinition,
-} from "@/components/checklist/utils/checklist";
+import { isChecklistCompletedSectionStatus } from "@/components/checklist/utils/checklist";
 import type { ChecklistTask } from "@/components/checklist/utils/checklist-task";
 import type { ChecklistViewItem } from "@/components/checklist/utils/checklist-view";
 import { SeparatorText } from "@/components/shared/separator-text";
@@ -22,30 +19,15 @@ type ChecklistListProps = {
 };
 
 export const ChecklistList = ({ items, ...props }: ChecklistListProps) => {
-	const completedItems = items.filter((item) =>
+	const completedIndex = items.findIndex((item) =>
 		isChecklistCompletedSectionStatus(item.status),
 	);
-	const pendingItems = items.filter(
-		(item) => !isChecklistCompletedSectionStatus(item.status),
-	);
-	const weekendItems = pendingItems.filter((item) =>
-		isWeekendChecklistDefinition(item.definition),
-	);
-	const regularItems = pendingItems.filter(
-		(item) => !isWeekendChecklistDefinition(item.definition),
-	);
-	const orderedItems = [...regularItems, ...weekendItems, ...completedItems];
-	const completedIndex = regularItems.length + weekendItems.length;
+	const showDivider = completedIndex >= 0;
 	return (
 		<ul aria-label="Checklist items" className="grid gap-2">
-			{orderedItems.map((item, index) => (
+			{items.map((item, index) => (
 				<Fragment key={`${item.definition.id}-${item.occurrence.startAt}`}>
-					{weekendItems.length > 0 && index === regularItems.length && (
-						<li>
-							<SeparatorText>Weekend</SeparatorText>
-						</li>
-					)}
-					{completedItems.length > 0 && index === completedIndex && (
+					{showDivider && index === completedIndex && (
 						<li data-testid="checklist-completed-divider">
 							<SeparatorText>Completed</SeparatorText>
 						</li>
