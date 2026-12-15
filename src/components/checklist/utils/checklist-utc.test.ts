@@ -3,6 +3,7 @@ import {
 	formatCountdown,
 	getChecklistStatus,
 	getOccurrence,
+	isWeekendChecklistDefinition,
 	occurrenceKey,
 } from "@/components/checklist/utils/checklist";
 import type { ChecklistDefinition } from "@/data/checklist/CHECKLIST_DATA";
@@ -52,6 +53,44 @@ const expiringEvent = {
 } satisfies ChecklistDefinition;
 
 describe("checklist UTC scheduling", () => {
+	it("restricts weekly completion to the weekend while retaining Monday keys", () => {
+		const weekend = {
+			id: "fixture-weekend",
+			title: "Fixture weekend",
+			kind: "permanent",
+			startAt: "2026-07-27T00:00:00.000Z",
+			recurrence: "weekly",
+			weeklyAvailability: { startOffsetDays: 5, durationDays: 2 },
+		} satisfies ChecklistDefinition;
+		const opening = Date.parse("2026-08-01T00:00:00.000Z");
+		const closing = Date.parse("2026-08-03T00:00:00.000Z");
+		const weekday = getOccurrence(weekend, opening - 1);
+		const saturday = getOccurrence(weekend, opening);
+		const sunday = getOccurrence(weekend, closing - 1);
+		const monday = getOccurrence(weekend, closing);
+
+		expect(isWeekendChecklistDefinition(weekend)).toBe(true);
+		expect(weekday.availability?.nextOpensAt).toBe(opening);
+		expect(getChecklistStatus(weekend, weekday, opening - 1)).toBe(
+			"unavailable",
+		);
+		expect(getChecklistStatus(weekend, saturday, opening)).toBe("active");
+		expect(getChecklistStatus(weekend, sunday, closing - 1)).toBe(
+			"ending-soon",
+		);
+		expect(getChecklistStatus(weekend, sunday, closing - 1, true)).toBe(
+			"completed",
+		);
+		expect(getChecklistStatus(weekend, monday, closing)).toBe("unavailable");
+		expect(monday.availability?.nextOpensAt).toBe(opening + 7 * DAY);
+		expect(occurrenceKey(weekend, weekday.startAt)).toBe(
+			occurrenceKey(weekend, sunday.startAt),
+		);
+		expect(occurrenceKey(weekend, sunday.startAt)).not.toBe(
+			occurrenceKey(weekend, monday.startAt),
+		);
+	});
+
 	it("refreshes daily completion keys at 00:00 UTC", () => {
 		const start = Date.parse(dailyEvent.startAt);
 		const before = getOccurrence(dailyEvent, start + DAY - 60_000);

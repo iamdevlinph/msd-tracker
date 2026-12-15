@@ -9,6 +9,7 @@ import {
 
 export const CHECKLIST_STATUSES = {
 	UPCOMING: "upcoming",
+	UNAVAILABLE: "unavailable",
 	ACTIVE: "active",
 	ENDING_SOON: "ending-soon",
 	COMPLETED: "completed",
@@ -28,6 +29,7 @@ export type ChecklistOccurrence = {
 	startAt: number;
 	endAt?: number;
 	nextResetAt?: number;
+	availability?: { opensAt: number; closesAt: number; nextOpensAt: number };
 };
 
 const getCompletionVersion = (definition: ChecklistDefinition) =>
@@ -41,6 +43,15 @@ const getInterval = (recurrence: ChecklistRecurrence, intervalDays = 1) => {
 	if (recurrence === CHECKLIST_RECURRENCES.INTERVAL_DAYS)
 		return intervalDays * DAY;
 	return DAY;
+};
+
+export const isWeekendChecklistDefinition = (definition: ChecklistDefinition) => {
+	const window = definition.weeklyAvailability;
+	if (definition.recurrence !== CHECKLIST_RECURRENCES.WEEKLY || !window)
+		return false;
+	const anchor = Date.parse(definition.recurrenceStartAt ?? definition.startAt);
+	const opening = new Date(anchor + window.startOffsetDays * DAY);
+	return opening.getUTCDay() === 6 && window.durationDays === 2;
 };
 
 const getUtcMidnight = (timestamp: number) => {
@@ -80,7 +91,7 @@ export function getOccurrence(
 	definition: ChecklistDefinition,
 	now = Date.now(),
 	completedAt?: number,
-) {
+): ChecklistOccurrence {
 	const start = Date.parse(definition.startAt);
 	const recurrence = definition.recurrence ?? CHECKLIST_RECURRENCES.NONE;
 	if (recurrence === CHECKLIST_RECURRENCES.NONE) {
@@ -111,8 +122,27 @@ export function getOccurrence(
 		nextResetAt = recurrenceStart + (cycle + 1) * interval;
 	}
 
+	const window = definition.weeklyAvailability;
+	let availability: ChecklistOccurrence["availability"];
+	if (
+		window &&
+		recurrence === CHECKLIST_RECURRENCES.WEEKLY &&
+		definition.mode !== CHECKLIST_MODES.AFTER_COMPLETION
+	) {
+		const cycle = Math.floor((Math.max(now, start) - recurrenceStart) / WEEK);
+		const cycleStart = recurrenceStart + cycle * WEEK;
+		const opensAt = cycleStart + window.startOffsetDays * DAY;
+		const closesAt = opensAt + window.durationDays * DAY;
+		availability = {
+			opensAt: Math.max(start, opensAt),
+			closesAt,
+			nextOpensAt: now < opensAt ? opensAt : opensAt + WEEK,
+		};
+	}
+
 	return {
 		startAt: occurrenceStart,
+		...(availability && { availability }),
 		endAt:
 			definition.kind === CHECKLIST_KINDS.EVENT && definition.endAt
 				? Date.parse(definition.endAt)
@@ -137,6 +167,13 @@ export function getChecklistStatus(
 	) {
 		return CHECKLIST_STATUSES.EXPIRED;
 	}
+	const { availability } = occurrence;
+	if (
+		availability &&
+		(now < availability.opensAt || now >= availability.closesAt)
+	) {
+		return CHECKLIST_STATUSES.UNAVAILABLE;
+	}
 	if (completed) return CHECKLIST_STATUSES.COMPLETED;
 	if (now < occurrence.startAt) return CHECKLIST_STATUSES.UPCOMING;
 	if (occurrence.endAt !== undefined && now >= occurrence.endAt) {
@@ -150,6 +187,11 @@ export function getChecklistStatus(
 		occurrence.endAt - now <= thresholdHours * 3_600_000
 	) {
 		return CHECKLIST_STATUSES.ENDING_SOON;
+	}
+	if (availability) {
+		return availability.closesAt - now <= thresholdHours * 3_600_000
+			? CHECKLIST_STATUSES.ENDING_SOON
+			: CHECKLIST_STATUSES.ACTIVE;
 	}
 	if (
 		definition.mode !== CHECKLIST_MODES.AFTER_COMPLETION &&

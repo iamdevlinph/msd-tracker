@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 — 2026-12-15
+
+- Add weekly availability windows and a Weekend checklist group for Elemental Sanctum, with locked weekday completion and opening/closing countdowns while retaining existing completion keys.
+
 ## 1.0.5 — 2026-12-15
 
 - Add the December 16 Bonus Time Event and An Invitation to Break the Ice to the checklist with their official UTC schedules and notice links.

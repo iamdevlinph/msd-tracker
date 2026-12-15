@@ -32,7 +32,9 @@ export const ChecklistCompletionControls = ({
 		fullyCompleted,
 		status,
 	} = item;
-	const canComplete = status !== CHECKLIST_STATUSES.UPCOMING;
+	const canComplete =
+		status !== CHECKLIST_STATUSES.UPCOMING &&
+		status !== CHECKLIST_STATUSES.UNAVAILABLE;
 	const occurrenceIsCompleted =
 		definition.kind === CHECKLIST_KINDS.EVENT
 			? occurrenceCompleted

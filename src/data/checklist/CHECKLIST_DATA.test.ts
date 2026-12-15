@@ -66,6 +66,7 @@ describe("CHECKLIST_DATA", () => {
 			title: "Elemental Sanctum",
 			...sharedSchedule,
 			recurrenceStartAt: "2026-09-28T00:00:00.000Z",
+			weeklyAvailability: { startOffsetDays: 5, durationDays: 2 },
 			recurrence: CHECKLIST_RECURRENCES.WEEKLY,
 		});
 		expect(permanentById["elemental-sanctum-daily-bonus"]).toEqual({

@@ -130,6 +130,55 @@ describe("ChecklistPage", () => {
 		event.mockReset();
 	});
 
+	it("keeps weekend tasks visible and disables completion outside their window", () => {
+		const weekend = {
+			id: "fixture-weekend",
+			title: "Fixture Weekend Activity",
+			kind: "permanent",
+			startAt: "2026-07-27T00:00:00.000Z",
+			recurrence: "weekly",
+			weeklyAvailability: { startOffsetDays: 5, durationDays: 2 },
+		} satisfies ChecklistDefinition;
+		(permanentEvents as ChecklistDefinition[]).push(weekend);
+		try {
+			const weekdayPage = render(<ChecklistPage />);
+			const weekdayRow = screen
+				.getByText(weekend.title)
+				.closest("li") as HTMLElement;
+			expect(within(weekdayRow).getByText("Weekend")).toBeTruthy();
+			expect(
+				within(weekdayRow).getByTitle(/Unavailable · Opens in/),
+			).toBeTruthy();
+			expect(
+				within(weekdayRow)
+					.getByRole("button", { name: `Mark ${weekend.title} complete` })
+					.hasAttribute("disabled"),
+			).toBe(true);
+			weekdayPage.unmount();
+
+			vi.spyOn(Date, "now").mockReturnValue(
+				Date.parse("2026-08-01T00:00:00.000Z"),
+			);
+			render(<ChecklistPage />);
+			const weekendRow = screen
+				.getByText(weekend.title)
+				.closest("li") as HTMLElement;
+			const completeButton = within(weekendRow).getByRole("button", {
+				name: `Mark ${weekend.title} complete`,
+			});
+			expect(completeButton.hasAttribute("disabled")).toBe(false);
+			expect(within(weekendRow).getByTitle("Closes in 2d 0h")).toBeTruthy();
+			fireEvent.click(completeButton);
+			expect(
+				screen.getByRole("button", {
+					name: `Mark ${weekend.title} incomplete`,
+				}),
+			).toBeTruthy();
+		} finally {
+			permanentEvents.pop();
+		}
+	});
+
 	it("filters categories and toggles the current occurrence", () => {
 		render(<ChecklistPage />);
 

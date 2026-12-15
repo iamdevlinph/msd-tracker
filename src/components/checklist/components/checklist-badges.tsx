@@ -1,6 +1,9 @@
 import { SiDiscord } from "@icons-pack/react-simple-icons";
 import { readableColor } from "common-utils-pkg";
-import { isChecklistTask } from "@/components/checklist/utils/checklist";
+import {
+	isChecklistTask,
+	isWeekendChecklistDefinition,
+} from "@/components/checklist/utils/checklist";
 import {
 	CHECKLIST_KINDS,
 	CHECKLIST_RECURRENCES,
@@ -12,6 +15,7 @@ const SEASONAL_BADGE_COLOR = "#16a34a";
 const typeBadgeStyles = {
 	Daily: "bg-teal-700/70 text-white",
 	Weekly: "bg-violet-700/70 text-white",
+	Weekend: "bg-violet-700/70 text-white",
 	Event: "bg-fuchsia-700/80 text-white",
 	Custom: "bg-primary/70 text-primary-foreground",
 } as const;
@@ -22,7 +26,8 @@ export const ChecklistBadges = ({ definition }: ChecklistBadgesProps) => {
 	const customTask = isChecklistTask(definition);
 	const badges: Array<keyof typeof typeBadgeStyles> = [];
 	if (definition.kind === CHECKLIST_KINDS.EVENT) badges.push("Event");
-	if (definition.recurrence === CHECKLIST_RECURRENCES.WEEKLY)
+	if (isWeekendChecklistDefinition(definition)) badges.push("Weekend");
+	else if (definition.recurrence === CHECKLIST_RECURRENCES.WEEKLY)
 		badges.push("Weekly");
 	else if (definition.recurrence === CHECKLIST_RECURRENCES.DAILY)
 		badges.push("Daily");

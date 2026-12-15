@@ -6,6 +6,7 @@ import {
 	CHECKLIST_STATUSES,
 	formatCountdown,
 	isChecklistTask,
+	isWeekendChecklistDefinition,
 } from "@/components/checklist/utils/checklist";
 import type { ChecklistTask } from "@/components/checklist/utils/checklist-task";
 import type { ChecklistViewItem } from "@/components/checklist/utils/checklist-view";
@@ -43,6 +44,10 @@ const getCompletedCountdown = (
 	now: number,
 ): { label: string; text: string } | undefined => {
 	const { definition, occurrence } = item;
+	if (occurrence.availability && occurrence.availability.closesAt > now) {
+		const text = formatCountdown(occurrence.availability.closesAt - now);
+		return { label: `Closes in ${text}`, text };
+	}
 	if (item.fullyCompleted && occurrence.endAt) {
 		if (occurrence.endAt <= now) return undefined;
 		const text = formatCountdown(occurrence.endAt - now);
@@ -109,6 +114,11 @@ export const ChecklistItemRow = ({
 			occurrence.nextResetAt < occurrence.endAt)
 			? occurrence.nextResetAt
 			: undefined;
+	const availabilityCountdown = occurrence.availability
+		? status === CHECKLIST_STATUSES.UNAVAILABLE
+			? `Unavailable · Opens in ${formatCountdown(occurrence.availability.nextOpensAt - now)}`
+			: `Closes in ${formatCountdown(occurrence.availability.closesAt - now)}`
+		: undefined;
 	const countdownLabel = fullyCompleted
 		? "Fully completed"
 		: status === CHECKLIST_STATUSES.COMPLETED
@@ -156,6 +166,7 @@ export const ChecklistItemRow = ({
 				status === CHECKLIST_STATUSES.OVERDUE &&
 					"from-destructive/10 hover:border-destructive/40",
 				status === CHECKLIST_STATUSES.COMPLETED && "opacity-70",
+				status === CHECKLIST_STATUSES.UNAVAILABLE && "opacity-60",
 				status === CHECKLIST_STATUSES.UPCOMING &&
 					definition.kind === CHECKLIST_KINDS.EVENT &&
 					"opacity-40",
@@ -202,6 +213,11 @@ export const ChecklistItemRow = ({
 								{definition.title}
 							</span>
 						)}
+						{isWeekendChecklistDefinition(definition) && (
+							<p className="mt-0.5 text-xs text-muted-foreground">
+								Saturday–Sunday (UTC)
+							</p>
+						)}
 						{item.notes && (
 							<p className="mt-0.5 line-clamp-2 break-words whitespace-pre-line text-xs font-normal text-muted-foreground">
 								{item.notes}
@@ -242,8 +258,16 @@ export const ChecklistItemRow = ({
 			</div>
 			<ChecklistStatusDisplay
 				completedCountdown={completedCountdown}
-				countdown={countdown}
-				countdownLabel={countdownLabel}
+				countdown={
+					status === CHECKLIST_STATUSES.COMPLETED
+						? countdown
+						: availabilityCountdown ?? countdown
+				}
+				countdownLabel={
+					status === CHECKLIST_STATUSES.COMPLETED
+						? countdownLabel
+						: availabilityCountdown ?? countdownLabel
+				}
 				fullyCompleted={fullyCompleted}
 				status={status}
 			/>
