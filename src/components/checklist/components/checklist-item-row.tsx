@@ -165,9 +165,9 @@ export const ChecklistItemRow = ({
 				status === CHECKLIST_STATUSES.OVERDUE &&
 					"from-destructive/10 hover:border-destructive/40",
 				status === CHECKLIST_STATUSES.COMPLETED && "opacity-70",
-				status === CHECKLIST_STATUSES.UNAVAILABLE && "opacity-60",
-				status === CHECKLIST_STATUSES.UPCOMING &&
-					definition.kind === CHECKLIST_KINDS.EVENT &&
+				(status === CHECKLIST_STATUSES.UNAVAILABLE ||
+					(status === CHECKLIST_STATUSES.UPCOMING &&
+						definition.kind === CHECKLIST_KINDS.EVENT)) &&
 					"opacity-40",
 			)}
 		>

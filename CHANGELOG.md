@@ -2,7 +2,7 @@
 
 ## 1.1.3 — 2026-12-15
 
-- Match unavailable weekend countdown colors to the existing upcoming checklist status.
+- Match unavailable weekend countdown colors and row opacity to the existing upcoming checklist style.
 
 ## 1.1.2 — 2026-12-15
 
