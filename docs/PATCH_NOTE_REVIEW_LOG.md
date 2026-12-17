@@ -10,6 +10,19 @@ Scope: game update discovery and MSD Tracker impact assessment. The historical e
 4. Record each inspected notice, date, source URL, scope, finding and disposition, including no-change outcomes and inaccessible notices. Do not mark an inaccessible notice Reviewed. Keep historical entries even after events expire. Record confirmed changes with their implementation PR; never infer missing anchors.
 5. Report new notices, key changes, tracker discrepancies, confirmed fixes, unresolved findings and coverage limits with official source links. Include a table of changed checklist items showing previous and new schedules (UTC and Philippine time when applicable); distinguish name-only changes from timer changes. If no schedule changed, state that explicitly. By default, record the review and apply verified checklist schedule corrections in one task-scoped PR or an appropriate existing open PR; other dataset changes are recommendations unless separately authorized. Honor explicit summary-only/read-only requests without writes. Preserve IDs and completion history. Follow the repository guidelines; do not merge or deploy without authorization.
 
+## Limited event review on 2026-12-17
+
+Compare the Event and Update boards for limited events, including passes and free claims under New Products. A reviewed link can still have a pending checklist decision. Keep pending findings visible until resolved or expired.
+
+| Notice ID | Source | Status and scope | Findings and disposition (UTC, 2026) |
+| --- | --- | --- | --- |
+| 8/818 | [12/1 The Heart Lights the Way Back](https://forum.netmarble.com/stardive_gl/view/8/818) | Reviewed — check-in passes and free offers | Imported Holiday Eve Celebration! 7-Day Check-In Pass (Dec 16 00:00–Dec 22 23:59, daily). Reported The Glitch Check-In Pass (after maintenance through Dec 22 23:59) and free Conquest Entry Ticket ×2 (Dec 16 00:00–Dec 22 23:59, frequency unspecified). Both remain untracked. |
+| 2/817 | [12/1 maintenance, completed](https://forum.netmarble.com/stardive_gl/view/2/817) | Reviewed — update start | Maintenance ended Dec 2 at 02:00. |
+| 6/820 | [12/1 Update Celebration! 2 Community Events](https://forum.netmarble.com/stardive_gl/view/6/820) | Reviewed — community windows | Quiz and fill-in-the-blank closed Dec 9 and 16 respectively. No active entries. |
+| 6/835 | [12/9 Event Notice](https://forum.netmarble.com/stardive_gl/view/6/835) | Reviewed — limited events | Combining missions expired. 10-Day Check-In Mission and Anomaly: Blue Shadow already tracked. |
+| 6/851 | [12/16 Event Notice](https://forum.netmarble.com/stardive_gl/view/6/851) | Reviewed — limited events | Bonus Time Event and An Invitation to Break the Ice already tracked. |
+| 2/844 | [12/16 Developer Lounge Talk](https://forum.netmarble.com/stardive_gl/view/2/844) | Reviewed — broadcast time | Dec 16 10:00 broadcast already passed. |
+
 ## Review on 2026-12-02
 
 | Notice ID | Update date | Source | Status | Checklist findings / disposition |

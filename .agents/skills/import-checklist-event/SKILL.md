@@ -10,6 +10,7 @@ Convert official notices into validated `ChecklistEvent` records without inferri
 ## Gather evidence
 
 1. Read `AGENTS.md`, the root `PLANS.md` index, `.agents/plans/checklist.md`, `src/data/events/EVENTS_DATA.ts`, `src/data/checklist/CHECKLIST_DATA.ts`, and the focused dataset and UTC scheduling tests. Do not load unrelated feature plans; also read `.agents/plans/account.md` only when the import changes durable or Drive-backed checklist behavior.
+   Read [the notice review ledger](../../../docs/PATCH_NOTE_REVIEW_LOG.md) before searching. For discovery, compare board/post IDs, titles and revision markers. Skip unchanged notices reviewed for the same scope, including links with different text fragments. Reopen partial, revised or unresolved notices and explicit recheck requests. Use recorded evidence for pending imports only when it covers every required detail. Record each reviewed notice in the ledger with its link, date, scope, status, findings and disposition, including no-change outcomes. Keep history after expiry. For dry runs, report proposed ledger entries without writing them.
 2. Use pasted notice text directly. For an official URL, retrieve the official page with the web browser first. If the browser cannot read it, make at most one direct `curl -L <notice-url>` fallback using the existing narrow curl approval; do not probe forum JavaScript bundles or issue a chain of differently shaped curl commands. Ask for the pasted notice when that direct fetch is inaccessible or omits required details.
 3. Extract and keep distinct:
    - notice title;

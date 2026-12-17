@@ -171,4 +171,16 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		endAt: "2026-12-23T00:00:00.000Z",
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
+	{
+		id: "818-holiday-eve-celebration-7-day-check-in-pass",
+		title: "Holiday Eve Celebration! 7-Day Check-In Pass",
+		description: "Check in daily. Paid rewards unlock for 100 Gold.",
+		noticeTitle: "12/1 (Tue) 「The Heart Lights the Way Back」Update Notice",
+		noticeUrl:
+			"https://forum.netmarble.com/stardive_gl/view/8/818#:~:text=%E2%96%AA%20Holiday%20Eve%20Celebration!%207-Day%20Check-In%20Pass",
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: "2026-12-16T00:00:00.000Z",
+		endAt: "2026-12-22T23:59:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
+	},
 ];
