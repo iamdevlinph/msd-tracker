@@ -6,8 +6,12 @@ allowBuilds:
   sharp: false
   workerd: false
 overrides:
+  semver@6: 6.3.2
+  ws: 8.23.0
+  seroval: 1.9.4
+  postcss-selector-parser@6: 6.1.5
   js-yaml: 4.3.2
-  sharp: 0.35.4
-  undici: 7.29.1
+  sharp: 0.35.5
+  undici: 7.30.1
 minimumReleaseAgeExclude:
   - common-utils-pkg@4.3.2

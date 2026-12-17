@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.7 — 2026-12-17
+
+- Update TanStack Start, Vite, Zod and related dependencies to address security advisories.
+
 ## 1.1.6 — 2026-12-17
 
 - Add the Holiday Eve Celebration and The Glitch daily check-in passes and a reminder to claim two free Conquest Entry Tickets.
