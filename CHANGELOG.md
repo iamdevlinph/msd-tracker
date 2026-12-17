@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.6 — 2026-12-17
+
+- Add the Holiday Eve Celebration and The Glitch daily check-in passes and a reminder to claim two free Conquest Entry Tickets.
+
 ## 1.1.5 — 2026-12-17
 
 - Add Conquest: Urgent Call - Amon's Shadow to the event checklist and remove two expired events.
