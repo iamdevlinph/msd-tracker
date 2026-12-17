@@ -9,7 +9,7 @@ description: Use when asked to scan the MONGIL STAR DIVE forum for new or missed
 
 - For “what did I miss?” or “when was this added?”, report matches and record the review. For explicit read-only or dry-run requests, make no writes, including ledger edits.
 - For “find and add”, import verified missing events within the requested scope. If the user names one event to add and asks about others, import only that event and report the others.
-- Follow [repository guidance](../../../AGENTS.md). Use the existing patch audit for general game updates. Discovery does not authorize a release.
+- Follow [repository guidance](../../../AGENTS.md). Use the existing patch audit for general game updates. Discovery alone stops at the report. An import request includes the automatic release below unless the user requests a dry run, PR only, or no merge.
 
 ## Inspect official notices
 
@@ -25,7 +25,13 @@ Pass the verified excerpts and URLs together to [import-checklist-event](../impo
 
 Record each reviewed source once in the ledger with date, review scope, status, findings, remaining questions and PR link when available. Retain exact evidence needed for pending decisions. Report what was added, what remains untracked, and limitations. Give UTC and Philippine times for the requested windows.
 
+## Release the import automatically
+
+1. For an authorized import, compare the complete task diff against live main, including any earlier unmerged work from this import. Reuse its PR. If the user requests PR only, stop before versioning. A report, unchanged scan or ledger-only change does not trigger a release.
+2. When checklist definitions were added, corrected or retired, run focused tests and inspect the full PR for unrelated changes. Follow [release](../release/SKILL.md) in the same task without waiting for a separate merge prompt. Use one patch bump and changelog entry for the entire routine event batch. Let release handle prior failed deployments, version reuse and any broader version classification.
+3. Verify the candidate and required checks. Merge only the validated task PR into main with the expected head SHA. If main changes, reconcile and revalidate first. Respect branch protections and report blockers. Verify main and the automatic deployment separately. Report the PR, version, merge commit, tests and production status.
+
 ## Examples
 
 - “Check for missed events” returns a comparison without changing event data.
-- “Scan and import new check-ins” imports verified passes once, including those under New Products. A second unchanged scan skips reviewed links and creates no duplicate entries.
+- “Scan and import new check-ins” imports verified passes once, including those under New Products, then releases the batch once. A second unchanged scan skips reviewed links and creates no duplicate entries.
