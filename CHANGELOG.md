@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5 — 2026-12-17
+
+- Add Conquest: Urgent Call - Amon's Shadow to the event checklist and remove two expired events.
+
 ## 1.1.4 — 2026-12-15
 
 - Correct Elemental Sanctum to allow separate daily clears on Saturday and Sunday, with an independent weekly availability window and countdown to the next reset or closure.

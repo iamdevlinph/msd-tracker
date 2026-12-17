@@ -10,10 +10,6 @@ const DECEMBER_1_NOTICE_TITLE =
 	"12/1 (Tue)「The Heart Lights the Way Back」Event Notice";
 const DECEMBER_1_NOTICE_URL =
 	"https://forum.netmarble.com/stardive_gl/view/6/819";
-const DECEMBER_1_COMMUNITY_NOTICE_TITLE =
-	"12/1 (Tue) Update Celebration! 2 Community Events Notice";
-const DECEMBER_1_COMMUNITY_NOTICE_URL =
-	"https://forum.netmarble.com/stardive_gl/view/6/820";
 
 const DECEMBER_9_NOTICE_TITLE = "12/9 (Wed) Event Notice";
 const DECEMBER_9_NOTICE_URL =
@@ -33,7 +29,7 @@ const ASHEN_CRADLE_EVENTS = [
 
 describe("EVENTS_DATA", () => {
 	it("removes expired records and retains active records", () => {
-		expect(EVENTS_DATA).toHaveLength(12);
+		expect(EVENTS_DATA).toHaveLength(11);
 		const eventIds = EVENTS_DATA.map(({ id }) => id);
 		for (const expiredId of [
 			"637-nyanners-special-missions",
@@ -93,12 +89,14 @@ describe("EVENTS_DATA", () => {
 			"770-a-flame-chasing-freedom-shop-story-missions",
 			"819-equipment-crafting-mission",
 			"820-rue-arrival-celebration-character-quiz-event",
+			"820-why-is-the-customer-breaking-out-in-a-cold-sweat-fill-in-the-blank-event",
+			"835-monsterling-combining-missions",
 		])
 			expect(eventIds).not.toContain(expiredId);
 		for (const event of EVENTS_DATA)
 			if (event.endAt)
 				expect(Date.parse(event.endAt)).toBeGreaterThan(
-					Date.parse("2026-12-15T08:07:00.000Z"),
+					Date.parse("2026-12-17T00:51:00.000Z"),
 				);
 	});
 
@@ -170,39 +168,21 @@ describe("EVENTS_DATA", () => {
 		}
 	});
 
-	it("retains the December 1 X community contest", () => {
-		for (const event of [
-			{
-				id: "820-why-is-the-customer-breaking-out-in-a-cold-sweat-fill-in-the-blank-event",
-				title:
-					"Why is the Customer Breaking Out in a Cold Sweat? Fill-in-the-Blank Event!",
-				heading:
-					"🌠 Event 2. Why is the Customer Breaking Out in a Cold Sweat? Fill-in-the-Blank Event!",
-				endAt: "2026-12-16T01:00:00.000Z",
-				recurrence: "none",
-				participation: "x",
-			},
-		] as const) {
-			const { heading, ...expected } = event;
-			expect(EVENTS_DATA.find(({ id }) => id === event.id)).toMatchObject({
-				...expected,
-				noticeTitle: DECEMBER_1_COMMUNITY_NOTICE_TITLE,
-				noticeUrl: `${DECEMBER_1_COMMUNITY_NOTICE_URL}#:~:text=${encodeURIComponent(heading)}`,
-				kind: "event",
-				startAt: "2026-12-02T01:45:00.000Z",
-			});
-		}
+	it("tracks Amon's Shadow once until the December 23 reset", () => {
+		const event = EVENTS_DATA.find(
+			({ id }) => id === "conquest-urgent-call-amons-shadow",
+		);
+		expect(event).toMatchObject({
+			title: "Conquest: Urgent Call - Amon's Shadow",
+			kind: "event",
+			startAt: "2026-12-16T00:00:00.000Z",
+			endAt: "2026-12-23T00:00:00.000Z",
+			recurrence: "none",
+		});
 	});
 
-	it("imports the December 9 combining, check-in, and anomaly events", () => {
+	it("imports the December 9 check-in and anomaly events", () => {
 		for (const event of [
-			{
-				id: "835-monsterling-combining-missions",
-				title: "Monsterling Combining Missions",
-				heading: "🌠 Event 1. Monsterling Combining Missions",
-				endAt: "2026-12-15T23:59:00.000Z",
-				recurrence: "none",
-			},
 			{
 				id: "835-10-day-check-in-mission",
 				title: "10-Day Check-In Mission",

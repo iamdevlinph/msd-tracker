@@ -34,10 +34,6 @@ const DECEMBER_1_NOTICE_TITLE =
 	"12/1 (Tue)「The Heart Lights the Way Back」Event Notice";
 const DECEMBER_1_NOTICE_URL =
 	"https://forum.netmarble.com/stardive_gl/view/6/819";
-const DECEMBER_1_COMMUNITY_NOTICE_TITLE =
-	"12/1 (Tue) Update Celebration! 2 Community Events Notice";
-const DECEMBER_1_COMMUNITY_NOTICE_URL =
-	"https://forum.netmarble.com/stardive_gl/view/6/820";
 
 const DECEMBER_9_NOTICE_TITLE = "12/9 (Wed) Event Notice";
 const DECEMBER_9_NOTICE_URL =
@@ -120,32 +116,6 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
-		id: "820-why-is-the-customer-breaking-out-in-a-cold-sweat-fill-in-the-blank-event",
-		title:
-			"Why is the Customer Breaking Out in a Cold Sweat? Fill-in-the-Blank Event!",
-		description:
-			"Follow @Stardive_EN and post a menu name, Friend Code, #FILL_EVENT and #MONGILSTARDIVE on X for a chance to win.",
-		noticeTitle: DECEMBER_1_COMMUNITY_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_1_COMMUNITY_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%202.%20Why%20is%20the%20Customer%20Breaking%20Out%20in%20a%20Cold%20Sweat%3F%20Fill-in-the-Blank%20Event!`,
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-02T01:45:00.000Z",
-		endAt: "2026-12-16T01:00:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.NONE,
-		participation: "x",
-	},
-	{
-		id: "835-monsterling-combining-missions",
-		title: "Monsterling Combining Missions",
-		description:
-			"Combine Monsterlings 100, 200, 300, 400, 500, 600, and 700 times to earn milestone rewards, then claim the all-missions reward.",
-		noticeTitle: DECEMBER_9_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_9_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%201.%20Monsterling%20Combining%20Missions`,
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-09T00:00:00.000Z",
-		endAt: "2026-12-15T23:59:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.NONE,
-	},
-	{
 		id: "835-10-day-check-in-mission",
 		title: "10-Day Check-In Mission",
 		description:
@@ -191,6 +161,14 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: "2026-12-16T00:00:00.000Z",
 		endAt: "2026-12-22T23:59:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "conquest-urgent-call-amons-shadow",
+		title: "Conquest: Urgent Call - Amon's Shadow",
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: "2026-12-16T00:00:00.000Z",
+		endAt: "2026-12-23T00:00:00.000Z",
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 ];
