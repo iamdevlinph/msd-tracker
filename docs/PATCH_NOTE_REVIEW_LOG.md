@@ -16,7 +16,7 @@ Compare the Event and Update boards for limited events, including passes and fre
 
 | Notice ID | Source | Status and scope | Findings and disposition (UTC, 2026) |
 | --- | --- | --- | --- |
-| 8/818 | [12/1 The Heart Lights the Way Back](https://forum.netmarble.com/stardive_gl/view/8/818) | Reviewed — check-in passes and free offers | Imported Holiday Eve Celebration! 7-Day Check-In Pass (Dec 16 00:00–Dec 22 23:59, daily). Reported The Glitch Check-In Pass (after maintenance through Dec 22 23:59) and free Conquest Entry Ticket ×2 (Dec 16 00:00–Dec 22 23:59, frequency unspecified). Both remain untracked. |
+| 8/818 | [12/1 The Heart Lights the Way Back](https://forum.netmarble.com/stardive_gl/view/8/818) | Reviewed — check-in passes and free offers | [PR #35](https://github.com/iamdevlinph/msd-tracker/pull/35) adds Holiday Eve Celebration! 7-Day Check-In Pass (Dec 16 00:00–Dec 22 23:59, daily). Reported The Glitch Check-In Pass (Dec 2 02:00 after maintenance through Dec 22 23:59) and free Conquest Entry Ticket ×2 (Dec 16 00:00–Dec 22 23:59, frequency unspecified). Both remain untracked. |
 | 2/817 | [12/1 maintenance, completed](https://forum.netmarble.com/stardive_gl/view/2/817) | Reviewed — update start | Maintenance ended Dec 2 at 02:00. |
 | 6/820 | [12/1 Update Celebration! 2 Community Events](https://forum.netmarble.com/stardive_gl/view/6/820) | Reviewed — community windows | Quiz and fill-in-the-blank closed Dec 9 and 16 respectively. No active entries. |
 | 6/835 | [12/9 Event Notice](https://forum.netmarble.com/stardive_gl/view/6/835) | Reviewed — limited events | Combining missions expired. 10-Day Check-In Mission and Anomaly: Blue Shadow already tracked. |
