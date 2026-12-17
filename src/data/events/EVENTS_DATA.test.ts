@@ -29,7 +29,7 @@ const ASHEN_CRADLE_EVENTS = [
 
 describe("EVENTS_DATA", () => {
 	it("removes expired records and retains active records", () => {
-		expect(EVENTS_DATA).toHaveLength(12);
+		expect(EVENTS_DATA).toHaveLength(14);
 		const eventIds = EVENTS_DATA.map(({ id }) => id);
 		for (const expiredId of [
 			"637-nyanners-special-missions",
@@ -252,6 +252,31 @@ describe("EVENTS_DATA", () => {
 		});
 	});
 
+	it("distinguishes daily Glitch check-ins from the free ticket offer", () => {
+		for (const [id, heading, startAt, recurrence] of [
+			[
+				"818-the-glitch-check-in-pass",
+				"▪ The Glitch Check-In Pass",
+				"2026-12-02T02:00:00.000Z",
+				"daily",
+			],
+			[
+				"818-free-conquest-entry-tickets",
+				"▪ [Shop - Special Offers]",
+				"2026-12-16T00:00:00.000Z",
+				"none",
+			],
+		]) {
+			expect(EVENTS_DATA.find((event) => event.id === id)).toMatchObject({
+				kind: "event",
+				noticeUrl: `https://forum.netmarble.com/stardive_gl/view/8/818#:~:text=${encodeURIComponent(heading)}`,
+				startAt,
+				endAt: "2026-12-22T23:59:00.000Z",
+				recurrence,
+			});
+		}
+	});
+
 	it("uses default midnight resets for daily events", () => {
 		const dailyEvents = EVENTS_DATA.filter(
 			({ recurrence }) => recurrence === "daily",
@@ -262,6 +287,7 @@ describe("EVENTS_DATA", () => {
 			"835-anomaly-blue-shadow",
 			"851-bonus-time-event",
 			"818-holiday-eve-celebration-7-day-check-in-pass",
+			"818-the-glitch-check-in-pass",
 		]);
 		for (const event of dailyEvents)
 			expect(event).not.toHaveProperty("recurrenceStartAt");
