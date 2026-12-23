@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.9 — 2026-12-23
+
+- Show countdowns for events ending at maintenance. Use midnight UTC after the listed date until the schedule is published, and show the end time on the final daily reset.
+
 ## 1.1.8 — 2026-12-23
 
 - Add winter events, check-in passes, community deadlines and free reward reminders. Update Race availability and show published maintenance dates when closing times are pending.

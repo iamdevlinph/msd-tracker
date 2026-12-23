@@ -28,14 +28,6 @@ const WEEK = 7 * DAY;
 export const isEventOrSeason = (definition: ChecklistDefinition) =>
 	definition.kind === CHECKLIST_KINDS.EVENT || definition.seasonal === true;
 
-// A date alone lets us hide the entry after that UTC day, never start a countdown.
-const isPastMaintenanceDate = (
-	definition: ChecklistDefinition,
-	timestamp: number,
-) =>
-	definition.maintenanceDateUtc !== undefined &&
-	timestamp >= Date.parse(definition.maintenanceDateUtc) + DAY;
-
 export type ChecklistOccurrence = {
 	startAt: number;
 	endAt?: number;
@@ -160,7 +152,6 @@ export function getOccurrence(
 		};
 	}
 
-	nextResetAt ??= occurrenceStart + interval;
 	return {
 		startAt: occurrenceStart,
 		...(availability && { availability }),
@@ -170,9 +161,7 @@ export function getOccurrence(
 				: definition.dueDurationMinutes
 					? occurrenceStart + definition.dueDurationMinutes * 60_000
 					: undefined,
-		nextResetAt: isPastMaintenanceDate(definition, nextResetAt)
-			? undefined
-			: nextResetAt,
+		nextResetAt: nextResetAt ?? occurrenceStart + interval,
 	};
 }
 
@@ -184,10 +173,9 @@ export function getChecklistStatus(
 	thresholdHours = 24,
 ): ChecklistStatus {
 	if (
-		isPastMaintenanceDate(definition, now) ||
-		(isEventOrSeason(definition) &&
-			occurrence.endAt !== undefined &&
-			now >= occurrence.endAt)
+		isEventOrSeason(definition) &&
+		occurrence.endAt !== undefined &&
+		now >= occurrence.endAt
 	) {
 		return CHECKLIST_STATUSES.EXPIRED;
 	}
@@ -274,11 +262,7 @@ export function sortChecklistItems<
 			item.status !== CHECKLIST_STATUSES.ENDING_SOON
 		)
 			return undefined;
-		const maintenanceDate = item.definition.maintenanceDateUtc;
-		return (
-			item.occurrence.endAt ??
-			(maintenanceDate ? Date.parse(maintenanceDate) : undefined)
-		);
+		return item.occurrence.endAt;
 	};
 	return [...items].sort((a, b) => {
 		const completionOrder =

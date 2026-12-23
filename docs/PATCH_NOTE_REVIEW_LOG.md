@@ -25,7 +25,7 @@ Checked the global Events, Update and Notice boards against `main` at `9dc857f`.
 ### Event deadlines and eligibility
 
 - Dec 29 23:59 — Equipment Crafting Mission. The existing Machines Hoping for Happiness shop, story and missions share this deadline.
-- Jan 12 maintenance — Holiday Special Missions, the stages and photo minigame in Girls Embracing the Winter Light, Future Queen’s Cozy Gesture, Blooming Winter’s 7-Day Gifts (daily at 00:00 UTC) and Special Missions with Daisy. Wait for the published maintenance time before assigning an exact end.
+- Jan 12 maintenance — Holiday Special Missions, the stages and photo minigame in Girls Embracing the Winter Light, Future Queen’s Cozy Gesture, Blooming Winter’s 7-Day Gifts (daily at 00:00 UTC) and Special Missions with Daisy.
 - Jan 19 23:59 — Holiday Mew-Mew Gift Draw and the winter story, missions and shop. The Holiday Celebration pass supplies draw tokens.
 - Until further notice — Once Again, DIVE! applies to returning players after 14 or 42 days away, with at least 42 days since the previous activation. The separate free 10 Starlight Crystals offer in STAR DIVE Again! is visible for 21 days after a return from 42 or more days away.
 
@@ -39,7 +39,27 @@ Checked the global Events, Update and Notice boards against `main` at `9dc857f`.
 
 [Review #37](https://github.com/iamdevlinph/msd-tracker/pull/37) found two active and twelve expired limited entries. [Import #38](https://github.com/iamdevlinph/msd-tracker/pull/38) adds 21 entries, retains the two active ones and retires the twelve expired definitions. It updates the existing Race row to the corrected window and preserves its ID and stored history. The new start creates a separate occurrence. The game build identifier remains unchanged pending verification.
 
-Track the confirmed Battlefield of Unity window and one Season 7 reminder. Recheck future openings and the Voyage weekly reset before adding timers. Check-in reminders follow the published pass windows. The returning-player offers use a single reminder each because eligibility depends on the player. The tracker shows the published Jan 12 or Feb 2 maintenance date where the time is still unknown. Replace those dates with exact deadlines once announced. No purchase reminder was added for mileage or recruitment.
+Track the confirmed Battlefield of Unity window and one Season 7 reminder. Recheck future openings and the Voyage weekly reset before adding timers. Check-in reminders follow the published pass windows. The returning-player offers use a single reminder each because eligibility depends on the player. No purchase reminder was added for mileage or recruitment.
+
+### Maintenance windows reviewed on 2026-12-23
+
+The [Notice board](https://forum.netmarble.com/stardive_gl/list/2/1) lists the following six completed regular updates. These windows use the final published times, including the earlier Sep 9 finish. Temporary outages and payment maintenance are excluded.
+
+| Completed notice | Start (UTC, 2026) | Finish (UTC, 2026) | Philippine time |
+| --- | --- | --- | --- |
+| [2/861](https://forum.netmarble.com/stardive_gl/view/2/861) | Dec 22 23:30 | Dec 23 03:00 | Dec 23 07:30–11:00 |
+| [2/817](https://forum.netmarble.com/stardive_gl/view/2/817) | Dec 1 23:30 | Dec 2 02:00 | Dec 2 07:30–10:00 |
+| [2/768](https://forum.netmarble.com/stardive_gl/view/2/768) | Nov 10 23:00 | Nov 11 03:00 | Nov 11 07:00–11:00 |
+| [2/722](https://forum.netmarble.com/stardive_gl/view/2/722) | Oct 20 23:30 | Oct 21 02:00 | Oct 21 07:30–10:00 |
+| [2/634](https://forum.netmarble.com/stardive_gl/view/2/634) | Sep 29 23:30 | Sep 30 03:30 | Sep 30 07:30–11:30 |
+| [2/596](https://forum.netmarble.com/stardive_gl/view/2/596) | Sep 8 23:30 | Sep 9 01:30 | Sep 9 07:30–09:30 |
+
+**Pending recheck.** Version 1.1.9 uses the midnight following each named UTC date for the countdowns below. Recent maintenance started 30–60 minutes before that boundary. On the next event scan, check for the January and February maintenance notices even if the original event posts are unchanged. Replace each provisional cutoff with the scheduled start when published. Use confirmed completion for events opening after maintenance.
+
+| Affected entries | Previous subtitle | Provisional end (UTC, 2027) | Philippine time |
+| --- | --- | --- | --- |
+| Five winter events from 6/863, three check-ins and PAKUPAKU from 8/862 | Jan 12 maintenance (UTC) | Jan 13 00:00 | Jan 13 08:00 |
+| Happy New Year! 14-Day Check-In Pass from 8/862 | Feb 2 maintenance (UTC) | Feb 3 00:00 | Feb 3 08:00 |
 
 ## Limited event review on 2026-12-17
 
