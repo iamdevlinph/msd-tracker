@@ -25,6 +25,17 @@ export const isChecklistCompletedSectionStatus = (status: ChecklistStatus) =>
 const DAY = 86_400_000;
 const WEEK = 7 * DAY;
 
+export const isEventOrSeason = (definition: ChecklistDefinition) =>
+	definition.kind === CHECKLIST_KINDS.EVENT || definition.seasonal === true;
+
+// A date alone lets us hide the entry after that UTC day, never start a countdown.
+const isPastMaintenanceDate = (
+	definition: ChecklistDefinition,
+	timestamp: number,
+) =>
+	definition.maintenanceDateUtc !== undefined &&
+	timestamp >= Date.parse(definition.maintenanceDateUtc) + DAY;
+
 export type ChecklistOccurrence = {
 	startAt: number;
 	endAt?: number;
@@ -149,6 +160,7 @@ export function getOccurrence(
 		};
 	}
 
+	nextResetAt ??= occurrenceStart + interval;
 	return {
 		startAt: occurrenceStart,
 		...(availability && { availability }),
@@ -158,7 +170,9 @@ export function getOccurrence(
 				: definition.dueDurationMinutes
 					? occurrenceStart + definition.dueDurationMinutes * 60_000
 					: undefined,
-		nextResetAt: nextResetAt ?? occurrenceStart + interval,
+		nextResetAt: isPastMaintenanceDate(definition, nextResetAt)
+			? undefined
+			: nextResetAt,
 	};
 }
 
@@ -170,9 +184,10 @@ export function getChecklistStatus(
 	thresholdHours = 24,
 ): ChecklistStatus {
 	if (
-		definition.kind === CHECKLIST_KINDS.EVENT &&
-		occurrence.endAt !== undefined &&
-		now >= occurrence.endAt
+		isPastMaintenanceDate(definition, now) ||
+		(isEventOrSeason(definition) &&
+			occurrence.endAt !== undefined &&
+			now >= occurrence.endAt)
 	) {
 		return CHECKLIST_STATUSES.EXPIRED;
 	}
@@ -191,7 +206,7 @@ export function getChecklistStatus(
 			: CHECKLIST_STATUSES.EXPIRED;
 	}
 	if (
-		definition.kind === CHECKLIST_KINDS.EVENT &&
+		isEventOrSeason(definition) &&
 		occurrence.endAt !== undefined &&
 		occurrence.endAt - now <= thresholdHours * 3_600_000
 	) {
@@ -251,14 +266,20 @@ export function sortChecklistItems<
 				? CHECKLIST_RECURRENCES.WEEKLY
 				: (definition.recurrence ?? CHECKLIST_RECURRENCES.NONE)
 		];
-	const eventTimingRank = (item: T) =>
-		item.status === CHECKLIST_STATUSES.UPCOMING
-			? 0
-			: (item.status === CHECKLIST_STATUSES.ACTIVE ||
-						item.status === CHECKLIST_STATUSES.ENDING_SOON) &&
-					item.occurrence.endAt !== undefined
-				? 1
-				: 2;
+	const getEventSortTime = (item: T) => {
+		if (item.status === CHECKLIST_STATUSES.UPCOMING)
+			return item.occurrence.startAt;
+		if (
+			item.status !== CHECKLIST_STATUSES.ACTIVE &&
+			item.status !== CHECKLIST_STATUSES.ENDING_SOON
+		)
+			return undefined;
+		const maintenanceDate = item.definition.maintenanceDateUtc;
+		return (
+			item.occurrence.endAt ??
+			(maintenanceDate ? Date.parse(maintenanceDate) : undefined)
+		);
+	};
 	return [...items].sort((a, b) => {
 		const completionOrder =
 			Number(isChecklistCompletedSectionStatus(a.status)) -
@@ -273,22 +294,16 @@ export function sortChecklistItems<
 			a.definition.kind === CHECKLIST_KINDS.EVENT &&
 			b.definition.kind === CHECKLIST_KINDS.EVENT
 		) {
-			const statusOrder = eventTimingRank(a) - eventTimingRank(b);
-			if (statusOrder) return statusOrder;
-			if (a.status === CHECKLIST_STATUSES.UPCOMING) {
-				const startOrder = a.occurrence.startAt - b.occurrence.startAt;
-				if (startOrder) return startOrder;
-			}
-			if (
-				(a.status === CHECKLIST_STATUSES.ACTIVE ||
-					a.status === CHECKLIST_STATUSES.ENDING_SOON) &&
-				(b.status === CHECKLIST_STATUSES.ACTIVE ||
-					b.status === CHECKLIST_STATUSES.ENDING_SOON) &&
-				a.occurrence.endAt !== undefined &&
-				b.occurrence.endAt !== undefined
-			) {
-				const endOrder = a.occurrence.endAt - b.occurrence.endAt;
-				if (endOrder) return endOrder;
+			const upcomingOrder =
+				Number(b.status === CHECKLIST_STATUSES.UPCOMING) -
+				Number(a.status === CHECKLIST_STATUSES.UPCOMING);
+			if (upcomingOrder) return upcomingOrder;
+			const aTime = getEventSortTime(a);
+			const bTime = getEventSortTime(b);
+			if (aTime !== bTime) {
+				if (aTime === undefined) return 1;
+				if (bTime === undefined) return -1;
+				return aTime - bTime;
 			}
 		}
 		return a.definition.title.localeCompare(b.definition.title);

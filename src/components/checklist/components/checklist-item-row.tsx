@@ -7,6 +7,7 @@ import {
 	type ChecklistOccurrence,
 	formatCountdown,
 	isChecklistTask,
+	isEventOrSeason,
 } from "@/components/checklist/utils/checklist";
 import type { ChecklistTask } from "@/components/checklist/utils/checklist-task";
 import type { ChecklistViewItem } from "@/components/checklist/utils/checklist-view";
@@ -18,6 +19,12 @@ import {
 	type ChecklistDefinition,
 } from "@/data/checklist/CHECKLIST_DATA";
 import { cn } from "@/lib/utils";
+
+const MAINTENANCE_DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
+	month: "short",
+	day: "numeric",
+	timeZone: "UTC",
+});
 
 const eventRowStyles = {
 	[CHECKLIST_RECURRENCES.DAILY]: "from-teal-500/15 hover:border-teal-500/40",
@@ -68,8 +75,8 @@ const getCompletedCountdown = (
 	if (occurrence.availability && occurrence.availability.closesAt > now) {
 		return getAvailabilityCountdown(occurrence, now, false);
 	}
-	if (item.fullyCompleted && occurrence.endAt) {
-		if (occurrence.endAt <= now) return undefined;
+	if (item.fullyCompleted) {
+		if (!occurrence.endAt || occurrence.endAt <= now) return undefined;
 		const text = formatCountdown(occurrence.endAt - now);
 		return { label: `Ends in ${text}`, text };
 	}
@@ -85,11 +92,11 @@ const getCompletedCountdown = (
 		boundary = occurrence.nextResetAt;
 	} else if (occurrence.endAt) {
 		boundary = occurrence.endAt;
-		action = definition.kind === CHECKLIST_KINDS.EVENT ? "ends" : "due";
+		action = isEventOrSeason(definition) ? "ends" : "due";
 	}
 
 	if (
-		definition.kind === CHECKLIST_KINDS.EVENT &&
+		isEventOrSeason(definition) &&
 		occurrence.endAt &&
 		(!boundary || occurrence.endAt < boundary)
 	) {
@@ -123,6 +130,9 @@ export const ChecklistItemRow = ({
 }: ChecklistItemRowProps) => {
 	const { definition, occurrence, fullyCompleted, status } = item;
 	const customTask = isChecklistTask(definition);
+	const notes = definition.maintenanceDateUtc
+		? `${MAINTENANCE_DATE_FORMAT.format(Date.parse(definition.maintenanceDateUtc))} maintenance (UTC)`
+		: item.notes;
 	const completedCountdown =
 		status === CHECKLIST_STATUSES.COMPLETED
 			? getCompletedCountdown(item, now)
@@ -149,7 +159,7 @@ export const ChecklistItemRow = ({
 					? `Starts in ${formatCountdown(occurrence.startAt - now)}`
 					: resettingSoonAt !== undefined
 						? `Resets in ${formatCountdown(resettingSoonAt - now)}`
-						: definition.kind === CHECKLIST_KINDS.EVENT && occurrence.endAt
+						: isEventOrSeason(definition) && occurrence.endAt
 							? `Ends in ${formatCountdown(occurrence.endAt - now)}`
 							: customTask && occurrence.endAt
 								? `Due in ${formatCountdown(occurrence.endAt - now)}`
@@ -233,9 +243,9 @@ export const ChecklistItemRow = ({
 								{definition.title}
 							</span>
 						)}
-						{item.notes && (
+						{notes && (
 							<p className="mt-0.5 line-clamp-2 break-words whitespace-pre-line text-xs font-normal text-muted-foreground">
-								{item.notes}
+								{notes}
 							</p>
 						)}
 					</div>

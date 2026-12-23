@@ -6,14 +6,16 @@ Before auditing official update notices, consult [the patch-note review ledger](
 
 ## Chunk 1: Checklist and Event Tracking
 
-- [ ] Verify the Wednesday 00:00 UTC Legendary Conquest reset anchor and Race name correction; retain existing Race seasonal completion until future availability dates are published.
+- [x] Verify the Wednesday 00:00 UTC Legendary Conquest reset and keep one seasonal Race row with its existing ID and published availability window. Start a new occurrence when the next Race opens and hide it at the published close, including completed rows.
+- [x] Import and release verified entries on routine new or missed event checks. Respect explicit report-only, dry-run and PR-only requests. Reconcile active and upcoming notices with the dataset even after a review has been recorded.
+- [x] Show a published UTC maintenance date when the exact closing time is unknown. Sort it with dated events, keep known daily resets and hide it after that UTC day. Replace the date with an exact deadline once announced.
 
 - [x] Keep checklist orchestration, focused row and page components, task-form conversion, fixed-daily reset anchors at 00:00 UTC by default with published reset exceptions, and persisted normalization colocated under the checklist feature without changing rolling, weekly, interval, sync, completion, analytics, or accessibility behavior (verified with focused tests, repository checks, and a production build).
 - [x] Use single-check completion indicators, switch completed actions to undo, hide disabled category filters while keeping All available, and align toolbar controls with shared page button styling.
 
 - [x] Define typed official events with non-displayed notice-title metadata, UTC source timestamps, explicitly published open-ended periods, recurring reset schedules, expiry behavior for dated records, and player-created UTC Start/End times verified across daily and weekly UTC boundaries.
 - [x] Version completion keys independently from schedule changes, add the Monster Race permanent reset, preserve Discord participation and X screenshot-event channel metadata on official notice entries.
-- [x] Share the current game version between Dimensional Rift, seasonal activities, and rebuildable stat-option caches; increment it manually for official refreshes without adding seasonal recurrence or countdown behavior.
+- [x] Share the current game version between Dimensional Rift, seasonal activities, and rebuildable stat-option caches. Increment it manually for official refreshes. Only show a seasonal countdown for a published window.
 - [x] Default new player-created Task and Event starts to the current UTC date at 00:00 while preserving saved times when editing.
 - [x] Add the 100-Day Anniversary Check-In Pass and Bonus Time daily event schedules using their published UTC periods.
 - [x] Add the First Summer Dive event set and Cool Summer Vacation login reward using their published UTC periods and explicit daily-reset behavior.

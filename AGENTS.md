@@ -55,6 +55,8 @@ Account for the complete root-to-working-directory instruction chain. Do not add
 
 ## Official Game Updates
 
+When the user asks to check for new or missed events, follow [discover-checklist-events](.agents/skills/discover-checklist-events/SKILL.md) even if they mention a recent update. These requests authorize importing verified checklist events and releasing the batch to `main` by default. Honor any narrower scope or limits on writes or merging.
+
 In MSD Tracker, requests such as "check for updates", "what's new in the updates", "check the latest patch notes", or equivalent wording refer to official game update notices on the [Netmarble Update board](https://forum.netmarble.com/stardive_gl/list/8/1), unless the user explicitly refers to software dependencies or another subject. Read [the patch-note review ledger](docs/PATCH_NOTE_REVIEW_LOG.md) first and follow its audit workflow. Review new, revised, incomplete, or relevant unresolved notices; summarize new game changes and their impact on tracked data, especially checklist resets, availability, and season boundaries. Record the audit and apply confirmed checklist schedule corrections in a task-scoped PR (reuse an appropriate open PR); report other dataset changes as recommendations unless separately authorized. Include a before/after schedule table for changed checklist items, with UTC and Philippine time where applicable. An explicit summary-only or read-only request overrides the default writes. Never merge or deploy without authorization.
 
 ## Planning

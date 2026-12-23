@@ -326,6 +326,7 @@ describe("checklist schedule utilities", () => {
 			status: "upcoming" | "active" | "expired",
 			startAt: number,
 			endAt?: number,
+			maintenanceDateUtc?: ChecklistDefinition["maintenanceDateUtc"],
 		) => ({
 			status,
 			definition: {
@@ -333,6 +334,7 @@ describe("checklist schedule utilities", () => {
 				title,
 				kind: "event" as const,
 				recurrence: "none" as const,
+				maintenanceDateUtc,
 			},
 			occurrence: { startAt, endAt },
 		});
@@ -342,6 +344,8 @@ describe("checklist schedule utilities", () => {
 			event("Expired Alpha", "expired", 0, 20),
 			event("Active without end", "active", 3),
 			event("Active late", "active", 1, 300),
+			event("With maintenance", "active", 1, undefined, "2026-07-29"),
+			event("Later deadline", "active", 1, Date.parse("2026-08-01T00:00:00Z")),
 			event("Upcoming late", "upcoming", 200),
 			event("Active early", "active", 2, 100),
 			event("Upcoming Zebra", "upcoming", 50),
@@ -354,6 +358,8 @@ describe("checklist schedule utilities", () => {
 			"Upcoming late",
 			"Active early",
 			"Active late",
+			"With maintenance",
+			"Later deadline",
 			"Active without end",
 			"Expired Alpha",
 			"Expired Zebra",

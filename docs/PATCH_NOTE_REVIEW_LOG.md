@@ -37,7 +37,9 @@ Checked the global Events, Update and Notice boards against `main` at `9dc857f`.
 
 ### Tracker comparison
 
-Discovery only. No event definitions or completions changed. Two existing limited entries remain active and twelve expired. Race has a seasonal entry without a closing time. Apply the corrected window to that entry to avoid duplicates. Battlefield of Unity is missing. Race and Dimensional Rift still use the 1.5 game version for completion keys. Verify the new build identifier before updating them.
+[Review #37](https://github.com/iamdevlinph/msd-tracker/pull/37) found two active and twelve expired limited entries. [Import #38](https://github.com/iamdevlinph/msd-tracker/pull/38) adds 21 entries, retains the two active ones and retires the twelve expired definitions. It updates the existing Race row to the corrected window and preserves its ID and stored history. The new start creates a separate occurrence. The game build identifier remains unchanged pending verification.
+
+Track the confirmed Battlefield of Unity window and one Season 7 reminder. Recheck future openings and the Voyage weekly reset before adding timers. Check-in reminders follow the published pass windows. The returning-player offers use a single reminder each because eligibility depends on the player. The tracker shows the published Jan 12 or Feb 2 maintenance date where the time is still unknown. Replace those dates with exact deadlines once announced. No purchase reminder was added for mileage or recruitment.
 
 ## Limited event review on 2026-12-17
 
