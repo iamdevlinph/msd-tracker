@@ -37,7 +37,7 @@ Checked the global Events, Update and Notice boards against `main` at `9dc857f`.
 
 ### Tracker comparison
 
-[Review #37](https://github.com/iamdevlinph/msd-tracker/pull/37) found two active and twelve expired limited entries. The follow-up import adds 21 entries, retains the two active ones and retires the twelve expired definitions. It updates the existing Race row to the corrected window and preserves its ID and stored history. The new start creates a separate occurrence. The game build identifier remains unchanged pending verification.
+[Review #37](https://github.com/iamdevlinph/msd-tracker/pull/37) found two active and twelve expired limited entries. [Import #38](https://github.com/iamdevlinph/msd-tracker/pull/38) adds 21 entries, retains the two active ones and retires the twelve expired definitions. It updates the existing Race row to the corrected window and preserves its ID and stored history. The new start creates a separate occurrence. The game build identifier remains unchanged pending verification.
 
 Track the confirmed Battlefield of Unity window and one Season 7 reminder. Recheck future openings and the Voyage weekly reset before adding timers. Check-in reminders follow the published pass windows. The returning-player offers use a single reminder each because eligibility depends on the player. The tracker shows the published Jan 12 or Feb 2 maintenance date where the time is still unknown. Replace those dates with exact deadlines once announced. No purchase reminder was added for mileage or recruitment.
 
