@@ -73,4 +73,8 @@ Keep changes focused, follow the existing feature-owned structure, and add focus
 
 ## License
 
-Application source code is released under the [ISC License](LICENSE). Third-party game names, artwork, and other assets remain the property of their respective owners and are used for this fan project.
+Copyright © 2026 Devlin Pajaron.
+
+MSD Tracker's application code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). If you host a modified version, prominently offer everyone who interacts with it over a network free access to the corresponding source for that version.
+
+Third-party game names, artwork, and other assets remain the property of their respective owners and are used for this fan project.
