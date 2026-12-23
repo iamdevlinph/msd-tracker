@@ -1,4 +1,5 @@
 import { SiGoogledrive } from "@icons-pack/react-simple-icons";
+import { Link } from "@tanstack/react-router";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
 import {
 	keepLocalBackup,
@@ -36,8 +37,14 @@ export const GoogleSection = () => {
 					Google Drive
 				</CardTitle>
 				<CardDescription>
-					Login with Google to sync data to Google Drive. This app can only
-					access the data created by this app.
+					Sign in to sync your progress and notes. MSD Tracker can only access
+					its own app data in Google Drive.{" "}
+					<Link
+						to="/privacy"
+						className="text-foreground underline underline-offset-2"
+					>
+						Privacy Policy
+					</Link>
 				</CardDescription>
 			</CardHeader>
 			<CardContent>

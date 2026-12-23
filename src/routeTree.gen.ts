@@ -9,82 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as MonsterlingsRouteImport } from './routes/monsterlings'
-import { Route as MonsterCodexRouteImport } from './routes/monster-codex'
-import { Route as LoadoutsRouteImport } from './routes/loadouts'
-import { Route as LoadoutSnapshotsRouteImport } from './routes/loadout-snapshots'
-import { Route as LinkChainsRouteImport } from './routes/link-chains'
-import { Route as EquipmentsRouteImport } from './routes/equipments'
-import { Route as ChecklistRouteImport } from './routes/checklist'
-import { Route as CharactersRouteImport } from './routes/characters'
-import { Route as CharacterCatalogRouteImport } from './routes/character-catalog'
-import { Route as ArtifactsRouteImport } from './routes/artifacts'
-import { Route as ArtifactCatalogRouteImport } from './routes/artifact-catalog'
-import { Route as AccountRouteImport } from './routes/account'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiAuthGoogleSessionRouteImport } from './routes/api/auth/google-session'
-import { Route as ApiAuthGoogleLogoutRouteImport } from './routes/api/auth/google-logout'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as ArtifactCatalogRouteImport } from './routes/artifact-catalog'
+import { Route as ArtifactsRouteImport } from './routes/artifacts'
+import { Route as CharacterCatalogRouteImport } from './routes/character-catalog'
+import { Route as CharactersRouteImport } from './routes/characters'
+import { Route as ChecklistRouteImport } from './routes/checklist'
+import { Route as EquipmentsRouteImport } from './routes/equipments'
+import { Route as LinkChainsRouteImport } from './routes/link-chains'
+import { Route as LoadoutSnapshotsRouteImport } from './routes/loadout-snapshots'
+import { Route as LoadoutsRouteImport } from './routes/loadouts'
+import { Route as MonsterCodexRouteImport } from './routes/monster-codex'
+import { Route as MonsterlingsRouteImport } from './routes/monsterlings'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ApiAuthGoogleRouteImport } from './routes/api/auth/google'
+import { Route as ApiAuthGoogleLogoutRouteImport } from './routes/api/auth/google-logout'
+import { Route as ApiAuthGoogleSessionRouteImport } from './routes/api/auth/google-session'
 
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MonsterlingsRoute = MonsterlingsRouteImport.update({
-  id: '/monsterlings',
-  path: '/monsterlings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MonsterCodexRoute = MonsterCodexRouteImport.update({
-  id: '/monster-codex',
-  path: '/monster-codex',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoadoutsRoute = LoadoutsRouteImport.update({
-  id: '/loadouts',
-  path: '/loadouts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoadoutSnapshotsRoute = LoadoutSnapshotsRouteImport.update({
-  id: '/loadout-snapshots',
-  path: '/loadout-snapshots',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LinkChainsRoute = LinkChainsRouteImport.update({
-  id: '/link-chains',
-  path: '/link-chains',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EquipmentsRoute = EquipmentsRouteImport.update({
-  id: '/equipments',
-  path: '/equipments',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChecklistRoute = ChecklistRouteImport.update({
-  id: '/checklist',
-  path: '/checklist',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CharactersRoute = CharactersRouteImport.update({
-  id: '/characters',
-  path: '/characters',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CharacterCatalogRoute = CharacterCatalogRouteImport.update({
-  id: '/character-catalog',
-  path: '/character-catalog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArtifactsRoute = ArtifactsRouteImport.update({
-  id: '/artifacts',
-  path: '/artifacts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArtifactCatalogRoute = ArtifactCatalogRouteImport.update({
-  id: '/artifact-catalog',
-  path: '/artifact-catalog',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountRoute = AccountRouteImport.update({
@@ -92,14 +38,74 @@ const AccountRoute = AccountRouteImport.update({
   path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ArtifactCatalogRoute = ArtifactCatalogRouteImport.update({
+  id: '/artifact-catalog',
+  path: '/artifact-catalog',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthGoogleSessionRoute = ApiAuthGoogleSessionRouteImport.update({
-  id: '/api/auth/google-session',
-  path: '/api/auth/google-session',
+const ArtifactsRoute = ArtifactsRouteImport.update({
+  id: '/artifacts',
+  path: '/artifacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CharacterCatalogRoute = CharacterCatalogRouteImport.update({
+  id: '/character-catalog',
+  path: '/character-catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CharactersRoute = CharactersRouteImport.update({
+  id: '/characters',
+  path: '/characters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChecklistRoute = ChecklistRouteImport.update({
+  id: '/checklist',
+  path: '/checklist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EquipmentsRoute = EquipmentsRouteImport.update({
+  id: '/equipments',
+  path: '/equipments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LinkChainsRoute = LinkChainsRouteImport.update({
+  id: '/link-chains',
+  path: '/link-chains',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoadoutSnapshotsRoute = LoadoutSnapshotsRouteImport.update({
+  id: '/loadout-snapshots',
+  path: '/loadout-snapshots',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoadoutsRoute = LoadoutsRouteImport.update({
+  id: '/loadouts',
+  path: '/loadouts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MonsterCodexRoute = MonsterCodexRouteImport.update({
+  id: '/monster-codex',
+  path: '/monster-codex',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MonsterlingsRoute = MonsterlingsRouteImport.update({
+  id: '/monsterlings',
+  path: '/monsterlings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthGoogleRoute = ApiAuthGoogleRouteImport.update({
+  id: '/api/auth/google',
+  path: '/api/auth/google',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthGoogleLogoutRoute = ApiAuthGoogleLogoutRouteImport.update({
@@ -107,9 +113,9 @@ const ApiAuthGoogleLogoutRoute = ApiAuthGoogleLogoutRouteImport.update({
   path: '/api/auth/google-logout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthGoogleRoute = ApiAuthGoogleRouteImport.update({
-  id: '/api/auth/google',
-  path: '/api/auth/google',
+const ApiAuthGoogleSessionRoute = ApiAuthGoogleSessionRouteImport.update({
+  id: '/api/auth/google-session',
+  path: '/api/auth/google-session',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/loadouts': typeof LoadoutsRoute
   '/monster-codex': typeof MonsterCodexRoute
   '/monsterlings': typeof MonsterlingsRoute
+  '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
   '/api/auth/google': typeof ApiAuthGoogleRoute
   '/api/auth/google-logout': typeof ApiAuthGoogleLogoutRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/loadouts': typeof LoadoutsRoute
   '/monster-codex': typeof MonsterCodexRoute
   '/monsterlings': typeof MonsterlingsRoute
+  '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
   '/api/auth/google': typeof ApiAuthGoogleRoute
   '/api/auth/google-logout': typeof ApiAuthGoogleLogoutRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/loadouts': typeof LoadoutsRoute
   '/monster-codex': typeof MonsterCodexRoute
   '/monsterlings': typeof MonsterlingsRoute
+  '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
   '/api/auth/google': typeof ApiAuthGoogleRoute
   '/api/auth/google-logout': typeof ApiAuthGoogleLogoutRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/loadouts'
     | '/monster-codex'
     | '/monsterlings'
+    | '/privacy'
     | '/settings'
     | '/api/auth/google'
     | '/api/auth/google-logout'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/loadouts'
     | '/monster-codex'
     | '/monsterlings'
+    | '/privacy'
     | '/settings'
     | '/api/auth/google'
     | '/api/auth/google-logout'
@@ -225,6 +236,7 @@ export interface FileRouteTypes {
     | '/loadouts'
     | '/monster-codex'
     | '/monsterlings'
+    | '/privacy'
     | '/settings'
     | '/api/auth/google'
     | '/api/auth/google-logout'
@@ -245,6 +257,7 @@ export interface RootRouteChildren {
   LoadoutsRoute: typeof LoadoutsRoute
   MonsterCodexRoute: typeof MonsterCodexRoute
   MonsterlingsRoute: typeof MonsterlingsRoute
+  PrivacyRoute: typeof PrivacyRoute
   SettingsRoute: typeof SettingsRoute
   ApiAuthGoogleRoute: typeof ApiAuthGoogleRoute
   ApiAuthGoogleLogoutRoute: typeof ApiAuthGoogleLogoutRoute
@@ -253,88 +266,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/monsterlings': {
-      id: '/monsterlings'
-      path: '/monsterlings'
-      fullPath: '/monsterlings'
-      preLoaderRoute: typeof MonsterlingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/monster-codex': {
-      id: '/monster-codex'
-      path: '/monster-codex'
-      fullPath: '/monster-codex'
-      preLoaderRoute: typeof MonsterCodexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/loadouts': {
-      id: '/loadouts'
-      path: '/loadouts'
-      fullPath: '/loadouts'
-      preLoaderRoute: typeof LoadoutsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/loadout-snapshots': {
-      id: '/loadout-snapshots'
-      path: '/loadout-snapshots'
-      fullPath: '/loadout-snapshots'
-      preLoaderRoute: typeof LoadoutSnapshotsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/link-chains': {
-      id: '/link-chains'
-      path: '/link-chains'
-      fullPath: '/link-chains'
-      preLoaderRoute: typeof LinkChainsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/equipments': {
-      id: '/equipments'
-      path: '/equipments'
-      fullPath: '/equipments'
-      preLoaderRoute: typeof EquipmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checklist': {
-      id: '/checklist'
-      path: '/checklist'
-      fullPath: '/checklist'
-      preLoaderRoute: typeof ChecklistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/characters': {
-      id: '/characters'
-      path: '/characters'
-      fullPath: '/characters'
-      preLoaderRoute: typeof CharactersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/character-catalog': {
-      id: '/character-catalog'
-      path: '/character-catalog'
-      fullPath: '/character-catalog'
-      preLoaderRoute: typeof CharacterCatalogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/artifacts': {
-      id: '/artifacts'
-      path: '/artifacts'
-      fullPath: '/artifacts'
-      preLoaderRoute: typeof ArtifactsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/artifact-catalog': {
-      id: '/artifact-catalog'
-      path: '/artifact-catalog'
-      fullPath: '/artifact-catalog'
-      preLoaderRoute: typeof ArtifactCatalogRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account': {
@@ -344,18 +280,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/artifact-catalog': {
+      id: '/artifact-catalog'
+      path: '/artifact-catalog'
+      fullPath: '/artifact-catalog'
+      preLoaderRoute: typeof ArtifactCatalogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/google-session': {
-      id: '/api/auth/google-session'
-      path: '/api/auth/google-session'
-      fullPath: '/api/auth/google-session'
-      preLoaderRoute: typeof ApiAuthGoogleSessionRouteImport
+    '/artifacts': {
+      id: '/artifacts'
+      path: '/artifacts'
+      fullPath: '/artifacts'
+      preLoaderRoute: typeof ArtifactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/character-catalog': {
+      id: '/character-catalog'
+      path: '/character-catalog'
+      fullPath: '/character-catalog'
+      preLoaderRoute: typeof CharacterCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/characters': {
+      id: '/characters'
+      path: '/characters'
+      fullPath: '/characters'
+      preLoaderRoute: typeof CharactersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checklist': {
+      id: '/checklist'
+      path: '/checklist'
+      fullPath: '/checklist'
+      preLoaderRoute: typeof ChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/equipments': {
+      id: '/equipments'
+      path: '/equipments'
+      fullPath: '/equipments'
+      preLoaderRoute: typeof EquipmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/link-chains': {
+      id: '/link-chains'
+      path: '/link-chains'
+      fullPath: '/link-chains'
+      preLoaderRoute: typeof LinkChainsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loadout-snapshots': {
+      id: '/loadout-snapshots'
+      path: '/loadout-snapshots'
+      fullPath: '/loadout-snapshots'
+      preLoaderRoute: typeof LoadoutSnapshotsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loadouts': {
+      id: '/loadouts'
+      path: '/loadouts'
+      fullPath: '/loadouts'
+      preLoaderRoute: typeof LoadoutsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monster-codex': {
+      id: '/monster-codex'
+      path: '/monster-codex'
+      fullPath: '/monster-codex'
+      preLoaderRoute: typeof MonsterCodexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monsterlings': {
+      id: '/monsterlings'
+      path: '/monsterlings'
+      fullPath: '/monsterlings'
+      preLoaderRoute: typeof MonsterlingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/google': {
+      id: '/api/auth/google'
+      path: '/api/auth/google'
+      fullPath: '/api/auth/google'
+      preLoaderRoute: typeof ApiAuthGoogleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/google-logout': {
@@ -365,11 +385,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthGoogleLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/google': {
-      id: '/api/auth/google'
-      path: '/api/auth/google'
-      fullPath: '/api/auth/google'
-      preLoaderRoute: typeof ApiAuthGoogleRouteImport
+    '/api/auth/google-session': {
+      id: '/api/auth/google-session'
+      path: '/api/auth/google-session'
+      fullPath: '/api/auth/google-session'
+      preLoaderRoute: typeof ApiAuthGoogleSessionRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -389,6 +409,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoadoutsRoute: LoadoutsRoute,
   MonsterCodexRoute: MonsterCodexRoute,
   MonsterlingsRoute: MonsterlingsRoute,
+  PrivacyRoute: PrivacyRoute,
   SettingsRoute: SettingsRoute,
   ApiAuthGoogleRoute: ApiAuthGoogleRoute,
   ApiAuthGoogleLogoutRoute: ApiAuthGoogleLogoutRoute,

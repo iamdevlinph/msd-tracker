@@ -10,8 +10,8 @@ import { Menu } from "lucide-react";
 import { Tooltip } from "radix-ui";
 import { useState } from "react";
 import { Toaster } from "react-hot-toast";
-import { GoogleAnalytics } from "tanstack-router-ga4";
 import { useGoogleUnloadGuard } from "@/components/account/google/utils/use-google-unload-guard";
+import { AnalyticsConsent } from "@/components/privacy/components/analytics-consent";
 import { AppUpdateBanner } from "@/components/shared/app-update-banner";
 import { AppVersionLabel } from "@/components/shared/app-version-label";
 import { SyncConflictDialog } from "@/components/sync/sync-alert-dialog";
@@ -58,24 +58,6 @@ export const Route = createRootRoute({
 				href: appCss,
 			},
 		],
-		scripts: [
-			// {
-			// 	src: "",
-			// },
-			// {
-			// 	async: true,
-			// 	src: "https://www.googletagmanager.com/gtag/js?id=G-H85H79E0G5",
-			// },
-			// {
-			// 	children: `
-			//     window.dataLayer = window.dataLayer || [];
-			//     function gtag(){dataLayer.push(arguments);}
-			//     window.gtag = gtag;
-			//     gtag('js', new Date());
-			//     gtag('config', 'G-H85H79E0G5');
-			//   `,
-			// },
-		],
 	}),
 	shellComponent: RootDocument,
 });
@@ -100,8 +82,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<HeadContent />
 			</head>
 			<body className="font-sans antialiased wrap-anywhere selection:bg-[rgba(79,184,178,0.24)] min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors">
-				<GoogleAnalytics measurementId="G-H85H79E0G5" />
-
 				<Tooltip.Provider delayDuration={200}>
 					<ThemeProvider defaultTheme="dark" storageKey="theme">
 						<AppProvider>
@@ -115,33 +95,39 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 									<SyncConflictDialog />
 									<AppUpdateBanner />
 
-									<div className="flex h-screen bg-background overflow-hidden">
+									<div className="flex h-dvh bg-background overflow-hidden">
 										<Header
 											sidebarOpen={sidebarOpen}
 											setSidebarOpen={setSidebarOpen}
 										/>
 
-										<main className="flex-1 overflow-y-auto bg-background w-full">
-											<div className="lg:hidden sticky top-0 z-30 bg-card border-b border-border px-4 py-3 flex items-center justify-between">
-												<div>
-													<div className="font-semibold">Mongil: Star Dive</div>
-													<p className="text-xs text-muted-foreground">
-														{/* {navigation.find((n) => n.id === activeTab)?.label} */}
-														Tracker
-													</p>
-													<AppVersionLabel />
+										<div className="flex min-w-0 flex-1 flex-col">
+											<AnalyticsConsent />
+											<main className="flex-1 overflow-y-auto bg-background w-full">
+												<div className="lg:hidden sticky top-0 z-30 bg-card border-b border-border px-4 py-3 flex items-center justify-between">
+													<div>
+														<div className="font-semibold">
+															Mongil: Star Dive
+														</div>
+														<p className="text-xs text-muted-foreground">
+															{/* {navigation.find((n) => n.id === activeTab)?.label} */}
+															Tracker
+														</p>
+														<AppVersionLabel />
+													</div>
+													<button
+														type="button"
+														onClick={() => setSidebarOpen(true)}
+														aria-label="Open sidebar"
+														className="text-muted-foreground hover:text-foreground p-2"
+													>
+														<Menu className="size-6" />
+													</button>
 												</div>
-												<button
-													type="button"
-													onClick={() => setSidebarOpen(true)}
-													className="text-muted-foreground hover:text-foreground p-2"
-												>
-													<Menu className="size-6" />
-												</button>
-											</div>
 
-											<div className="my-5 mx-5 mb-30">{children}</div>
-										</main>
+												<div className="my-5 mx-5 mb-30">{children}</div>
+											</main>
+										</div>
 									</div>
 
 									<Toaster position="bottom-right" />

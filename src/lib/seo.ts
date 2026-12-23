@@ -13,6 +13,7 @@ export const PUBLIC_PAGE_TITLES = {
 	ARTIFACT_CATALOG: `Artifact Catalog - ${SITE_NAME}`,
 	CHARACTER_CATALOG: `Character Catalog - ${SITE_NAME}`,
 	EQUIPMENT: `Equipment - ${SITE_NAME}`,
+	PRIVACY: `Privacy Policy - ${SITE_NAME}`,
 };
 
 export type SeoPage = {

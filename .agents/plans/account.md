@@ -4,6 +4,7 @@ Read this plan for account, authentication, Google Drive backup, sync, conflict,
 
 ## Account
 
+- [x] Link the privacy policy beside Google Drive sign-in and explain the tracker’s private app folder, local storage, backup removal and the separate analytics choice.
 - [x] Serialize Google Drive uploads with latest-state-wins queuing, bounded retry, recoverable failure status, monotonic local revisions, unload protection, and generation-safe conflict handling.
 - [x] Renew expired Google access tokens for Drive requests, replay one unauthorized request, refresh before manual Retry Sync, harden invalid session responses, and expose the Cloudflare diagnostic marker in Account failure state (verified with focused sync/auth tests and repository checks).
 - [x] Isolate MSD Google Drive backups under `msd-tracker-state.json`, migrate legacy `state.json` files in place, prefer the canonical file, and surface safe Drive operation/status failures in Account.

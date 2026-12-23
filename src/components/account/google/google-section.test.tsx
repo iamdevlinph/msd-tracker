@@ -6,6 +6,7 @@ import {
 	screen,
 	waitFor,
 } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GoogleSection } from "./google-section";
 
@@ -16,6 +17,11 @@ const { event, keepLocalBackup } = vi.hoisted(() => ({
 
 vi.mock("@icons-pack/react-simple-icons", () => ({
 	SiGoogledrive: () => null,
+}));
+vi.mock("@tanstack/react-router", () => ({
+	Link: ({ to, children }: { to: string; children: ReactNode }) => (
+		<a href={to}>{children}</a>
+	),
 }));
 vi.mock("tanstack-router-ga4", () => ({
 	useGoogleAnalytics: () => ({ event }),
@@ -55,6 +61,13 @@ describe("Google sync failure state", () => {
 				"Drive requests run in your browser; MSD_GOOGLE_DRIVE_SYNC covers token refresh only.",
 			),
 		).toBeTruthy();
+	});
+
+	it("links to the privacy policy beside Google Drive sync", () => {
+		render(<GoogleSection />);
+		expect(
+			screen.getByRole("link", { name: "Privacy Policy" }).getAttribute("href"),
+		).toBe("/privacy");
 	});
 
 	it("offers and tracks confirmed local overwrite for an invalid remote backup", async () => {

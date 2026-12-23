@@ -26,6 +26,7 @@ Read this plan for Home, SEO, navigation-wide presentation, or Shared UI behavio
 
 ## Shared UI: Available
 
+- [x] Publish a public privacy policy at `/privacy` linked from the sidebar, Account, Settings and the analytics prompt. Keep GA4 off until explicit browser opt-in, discard earlier actions and let visitors withdraw in Settings. Consent is local to the browser and independent of Drive sync.
 - [ ] Verify the implemented application update banner and release version label in a deployed build, including desktop/mobile visibility, five-minute snooze, stable build confirmation, explicit refresh, and protection of active Drive sync/submissions. Keep application versioning independent of game versioning and use the main-branch release skill.
 - [x] Ignore punctuation, symbols, spacing, and letter case consistently across user-facing searches while preserving Unicode letters and numbers.
 - [x] Provide clear buttons and Escape-to-clear behavior for standalone search inputs.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 — 2026-12-23
+
+- Add a public Privacy Policy covering local storage, Google Drive backups and website analytics.
+- Wait for opt-in before loading Google Analytics. Visitors can accept or decline analytics cookies and change their choice in Settings at any time.
+
 ## 1.1.9 — 2026-12-23
 
 - Show countdowns for events ending at maintenance. Use midnight UTC after the listed date until the schedule is published, and show the end time on the final daily reset.

@@ -20,7 +20,9 @@ export default function Header({ sidebarOpen, setSidebarOpen }: Sidebar) {
 
 			<aside
 				className={`fixed lg:static inset-y-0 left-0 w-60 border-r border-border bg-card flex flex-col shrink-0 z-50 transform transition-transform duration-300 ease-in-out ${
-					sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+					sidebarOpen
+						? "translate-x-0"
+						: "invisible -translate-x-full lg:visible lg:translate-x-0"
 				}`}
 			>
 				<div className="px-6 py-6 border-b border-border flex items-center justify-between">
@@ -45,6 +47,13 @@ export default function Header({ sidebarOpen, setSidebarOpen }: Sidebar) {
 					a not-for-profit, non-commercial basis. Not affiliated with or
 					endorsed by Netmarble. Mongil: Star Dive names, trademarks, and assets
 					belong to their respective owners.
+					<Link
+						to="/privacy"
+						onClick={() => setSidebarOpen(false)}
+						className="mt-2 block w-fit text-xs font-medium text-foreground underline underline-offset-2"
+					>
+						Privacy Policy
+					</Link>
 				</footer>
 			</aside>
 		</>
