@@ -53,6 +53,38 @@ const expiringEvent = {
 } satisfies ChecklistDefinition;
 
 describe("checklist UTC scheduling", () => {
+	it("keeps daily resets through maintenance day without inventing an end time", () => {
+		const event = {
+			...dailyEvent,
+			endAt: undefined,
+			maintenanceDateUtc: "2026-07-29",
+		} satisfies ChecklistDefinition;
+		const lastReset = Date.parse("2026-07-29T00:00:00Z");
+		const followingDay = lastReset + DAY;
+		const last = getOccurrence(event, lastReset);
+
+		expect(getOccurrence(event, lastReset - 1).nextResetAt).toBe(lastReset);
+		expect(last.startAt).toBe(lastReset);
+		expect(last.endAt).toBeUndefined();
+		expect(last.nextResetAt).toBeUndefined();
+		expect(getChecklistStatus(event, last, followingDay - 1)).toBe("active");
+		expect(getChecklistStatus(event, last, followingDay, true)).toBe("expired");
+	});
+
+	it("expires seasonal activities at the published close even when completed", () => {
+		const season = {
+			...expiringEvent,
+			kind: "permanent",
+			seasonal: true,
+		} satisfies ChecklistDefinition;
+		const close = Date.parse(season.endAt);
+		const occurrence = getOccurrence(season, close - 1);
+		expect(getChecklistStatus(season, occurrence, close - 1)).toBe(
+			"ending-soon",
+		);
+		expect(getChecklistStatus(season, occurrence, close, true)).toBe("expired");
+	});
+
 	it("restricts weekly completion to the weekend while retaining Monday keys", () => {
 		const weekend = {
 			id: "fixture-weekend",

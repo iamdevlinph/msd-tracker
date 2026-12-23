@@ -28,7 +28,8 @@ describe("CHECKLIST_DATA", () => {
 		});
 		expect(permanentById["monster-race"]).toMatchObject({
 			title: "Race",
-			startAt: "2026-07-29T01:30:00.000Z",
+			startAt: "2026-12-23T03:00:00.000Z",
+			endAt: "2026-12-29T23:59:00.000Z",
 			completionVersion: CURRENT_GAME_VERSION,
 			seasonal: true,
 		});

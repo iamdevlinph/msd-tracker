@@ -35,13 +35,29 @@ const DECEMBER_1_NOTICE_TITLE =
 const DECEMBER_1_NOTICE_URL =
 	"https://forum.netmarble.com/stardive_gl/view/6/819";
 
-const DECEMBER_9_NOTICE_TITLE = "12/9 (Wed) Event Notice";
-const DECEMBER_9_NOTICE_URL =
-	"https://forum.netmarble.com/stardive_gl/view/6/835";
+const WINTER_NOTICE_TITLE =
+	"12/22 (Tue)「Snowflakes Blooming in Winter」Event Notice";
+const WINTER_NOTICE_URL = "https://forum.netmarble.com/stardive_gl/view/6/863";
 
-const DECEMBER_16_NOTICE_TITLE = "12/16 (Wed) Event Notice";
-const DECEMBER_16_NOTICE_URL =
-	"https://forum.netmarble.com/stardive_gl/view/6/851";
+const UPDATE_NOTICE_TITLE =
+	"12/22 (Tue) 「Snowflakes Blooming in Winter」 Version 1.6 Update Notice [Updated on 12/23 03:23]";
+const UPDATE_NOTICE_URL = "https://forum.netmarble.com/stardive_gl/view/8/862";
+
+const COMMUNITY_NOTICE_TITLE =
+	"12/22 (Tue) Version 1.6 Update Celebration! 3 Community Events Notice";
+const COMMUNITY_NOTICE_URL =
+	"https://forum.netmarble.com/stardive_gl/view/6/864";
+
+const MAINTENANCE_NOTICE_TITLE =
+	"12/22 (Tue) Maintenance Notice [Completed] [Edited on 12/23 03:21 (UTC)]";
+const MAINTENANCE_NOTICE_URL =
+	"https://forum.netmarble.com/stardive_gl/view/2/861";
+
+const VOYAGE_NOTICE_TITLE = "Stellar Voyage Season 7 Notice";
+const VOYAGE_NOTICE_URL = "https://forum.netmarble.com/stardive_gl/view/2/865";
+
+const WINTER_UPDATE_START = "2026-12-23T03:00:00.000Z";
+const JANUARY_MAINTENANCE_DATE = "2027-01-12";
 
 export const EVENTS_DATA: ChecklistEvent[] = [
 	// Fixed daily schedules reset at 00:00Z unless recurrenceStartAt is set.
@@ -52,19 +68,6 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${ASHEN_CRADLE_NOTICE_URL}#:~:text=Event%209.%20%E3%80%8CUnknown%E3%80%8D%20Conquest%20Mission`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: "2026-09-30T03:30:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.NONE,
-	},
-	{
-		id: "819-machines-hoping-for-happiness-event-stages-mini-game",
-		title:
-			"Machines Hoping for Happiness — Event Stages/The Glitch's Business Policy",
-		description:
-			"Clear event stages and The Glitch's Business Policy mini-game to earn Rue's Data Chip Tokens.",
-		noticeTitle: DECEMBER_1_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_1_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%201.%20Machines%20Hoping%20for%20Happiness`,
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-02T02:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
@@ -80,132 +83,253 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
-		id: "819-thats-not-what-you-ordered-so-what",
-		title: "That's not what you ordered? So what?",
+		id: "863-holiday-special-missions",
+		title: "[Holiday] Special Missions!",
 		description:
-			"Obtain Rue to receive Compass of Memory support and claim event rewards.",
-		noticeTitle: DECEMBER_1_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_1_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%202.%20That's%20not%20what%20you%20ordered%3F%20So%20what%3F`,
+			"Collect Holiday Points from Nyanners’ missions for Holy Moly and Cozy Leather.",
+		noticeTitle: WINTER_NOTICE_TITLE,
+		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%201.%20%5BHoliday%5D%20Special%20Missions!`,
 		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-02T02:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
+		startAt: WINTER_UPDATE_START,
+		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
-		id: "819-rues-7-day-gifts",
-		title: "Rue's 7-Day Gifts",
+		id: "863-holiday-mew-mew-gift-draw",
+		title: "[Holiday] Mew-Mew Gift Draw",
 		description:
-			"Log in and claim seven days of gifts. Daily reset: 00:00 UTC.",
-		noticeTitle: DECEMBER_1_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_1_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%203.%20Rue's%207-Day%20Gifts`,
+			"Use Cozy Footprints from the Holiday Celebration check-in pass to draw rewards.",
+		noticeTitle: WINTER_NOTICE_TITLE,
+		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%202.%20%5BHoliday%5D%20Mew-Mew%20Gift%20Draw`,
 		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-02T02:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.DAILY,
-	},
-	{
-		id: "819-special-missions-with-rue",
-		title: "Special Missions with Rue",
-		description:
-			"Complete Rue's special missions for Compasses, entry tickets, and a Mutant Monsterling Selection Chest.",
-		noticeTitle: DECEMBER_1_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_1_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%204.%20Special%20Missions%20with%20Rue`,
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-02T02:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
+		startAt: WINTER_UPDATE_START,
+		endAt: "2027-01-19T23:59:00.000Z",
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
-		id: "835-10-day-check-in-mission",
-		title: "10-Day Check-In Mission",
+		id: "863-girls-embracing-the-winter-light-event-stages-mini-game",
+		title: "Girls Embracing the Winter Light — Event Stages/Say Cheese, Snow!",
 		description:
-			"Log in every day, complete check-in missions, and claim rewards. Daily reset: 00:00 UTC.",
-		noticeTitle: DECEMBER_9_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_9_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%202.%2010-Day%20Check-In%20Mission`,
+			"Clear stages and photograph Daisy to earn Snow Flower Tokens.",
+		noticeTitle: WINTER_NOTICE_TITLE,
+		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%203.%20Girls%20Embracing%20the%20Winter%20Light`,
 		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-09T00:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.DAILY,
-	},
-	{
-		id: "835-anomaly-blue-shadow",
-		title: "Anomaly: Blue Shadow",
-		description:
-			"Conquer Blue Shadow and accept one Emergency Conquest Request per day. Daily reset: 00:00 UTC.",
-		noticeTitle: DECEMBER_9_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_9_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%203.%20Anomaly%3A%20Blue%20Shadow`,
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-09T00:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.DAILY,
-	},
-	{
-		id: "851-bonus-time-event",
-		title: "Bonus Time Event",
-		description:
-			"Earn 2x rewards five times daily from the EXP Dungeon, Gold Dungeon, Breakthrough Material Dungeon, and Skill Path. Daily reset: 00:00 UTC.",
-		noticeTitle: DECEMBER_16_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_16_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%201.%20Bonus%20Time%20Event`,
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-16T00:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.DAILY,
-	},
-	{
-		id: "851-an-invitation-to-break-the-ice",
-		title: "An Invitation to Break the Ice",
-		description:
-			"Complete missions to earn Compass of Memory, Starlight Crystal, and various power-up materials.",
-		noticeTitle: DECEMBER_16_NOTICE_TITLE,
-		noticeUrl: `${DECEMBER_16_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%202.%20An%20Invitation%20to%20Break%20the%20Ice`,
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-16T00:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
+		startAt: WINTER_UPDATE_START,
+		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
-		id: "conquest-urgent-call-amons-shadow",
-		title: "Conquest: Urgent Call - Amon's Shadow",
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-16T00:00:00.000Z",
-		endAt: "2026-12-23T00:00:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.NONE,
-	},
-	{
-		id: "818-holiday-eve-celebration-7-day-check-in-pass",
-		title: "Holiday Eve Celebration! 7-Day Check-In Pass",
-		description: "Check in daily. Paid rewards unlock for 100 Gold.",
-		noticeTitle: "12/1 (Tue) 「The Heart Lights the Way Back」Update Notice",
-		noticeUrl:
-			"https://forum.netmarble.com/stardive_gl/view/8/818#:~:text=%E2%96%AA%20Holiday%20Eve%20Celebration!%207-Day%20Check-In%20Pass",
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-16T00:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.DAILY,
-	},
-	{
-		id: "818-the-glitch-check-in-pass",
-		title: "The Glitch Check-In Pass",
-		description: "Check in daily during the pass period.",
-		noticeTitle: "12/1 (Tue) 「The Heart Lights the Way Back」Update Notice",
-		noticeUrl:
-			"https://forum.netmarble.com/stardive_gl/view/8/818#:~:text=%E2%96%AA%20The%20Glitch%20Check-In%20Pass",
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-02T02:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.DAILY,
-	},
-	{
-		id: "818-free-conquest-entry-tickets",
-		title: "Free Conquest Entry Ticket ×2",
+		id: "863-girls-embracing-the-winter-light-shop-story-missions",
+		title: "Girls Embracing the Winter Light — Shop/Story/Missions",
 		description:
-			"Claim two free Conquest Entry Tickets in Shop → Special Offers.",
-		noticeTitle: "12/1 (Tue) 「The Heart Lights the Way Back」Update Notice",
-		noticeUrl:
-			"https://forum.netmarble.com/stardive_gl/view/8/818#:~:text=%E2%96%AA%20%5BShop%20-%20Special%20Offers%5D",
+			"Finish the story and missions, then exchange Snow Flower Tokens in the shop.",
+		noticeTitle: WINTER_NOTICE_TITLE,
+		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%203.%20Girls%20Embracing%20the%20Winter%20Light`,
 		kind: CHECKLIST_KINDS.EVENT,
-		startAt: "2026-12-16T00:00:00.000Z",
-		endAt: "2026-12-22T23:59:00.000Z",
+		startAt: WINTER_UPDATE_START,
+		endAt: "2027-01-19T23:59:00.000Z",
 		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "863-future-queens-cozy-gesture",
+		title: "Future Queen's Cozy Gesture",
+		description:
+			"Claim Compass of Memory rewards when you obtain Daisy: Blooming Winter.",
+		noticeTitle: WINTER_NOTICE_TITLE,
+		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%204.%20Future%20Queen's%20Cozy%20Gesture`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "863-blooming-winters-7-day-gifts",
+		title: "Blooming Winter's 7-Day Gifts",
+		description: "Claim seven login rewards. Daily reset at 00:00 UTC.",
+		noticeTitle: WINTER_NOTICE_TITLE,
+		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%205.%20Blooming%20Winter's%207-Day%20Gifts`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
+	},
+	{
+		id: "863-special-missions-with-daisy-blooming-winter",
+		title: "Special Missions with Daisy: Blooming Winter",
+		description:
+			"Complete Daisy’s special missions for tickets, compasses and a Monsterling selection chest.",
+		noticeTitle: WINTER_NOTICE_TITLE,
+		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%206.%20Special%20Missions%20with%20Daisy%3A%20Blooming%20Winter`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "863-equipment-crafting-mission",
+		title: "Equipment Crafting Mission",
+		description:
+			"Craft four 5★ pieces and power them up to level 18 for all rewards.",
+		noticeTitle: WINTER_NOTICE_TITLE,
+		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%207.%20Equipment%20Crafting%20Mission`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		endAt: "2026-12-29T23:59:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "863-once-again-dive",
+		title: "Once Again, DIVE! (returning players)",
+		description:
+			"For players returning after 14 or 42 days away, at least 42 days after the previous activation.",
+		noticeTitle: WINTER_NOTICE_TITLE,
+		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%208.%20Once%20again%2C%20DIVE!`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "862-blooming-winter-check-in-pass",
+		title: "Blooming Winter Check-In Pass",
+		description:
+			"Check in during the advertised pass period. Paid rewards are optional.",
+		noticeTitle: UPDATE_NOTICE_TITLE,
+		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%96%AA%20Blooming%20Winter%20Check-In%20Pass`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
+	},
+	{
+		id: "862-holiday-celebration-14-day-check-in-pass",
+		title: "Holiday Celebration! 14-Day Check-In Pass",
+		description:
+			"Collect Cozy Footprints for the gift draw. Paid rewards unlock for 100 Gold.",
+		noticeTitle: UPDATE_NOTICE_TITLE,
+		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%96%AA%20Holiday%20Celebration!%2014-Day%20Check-In%20Pass`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
+	},
+	{
+		id: "862-happy-new-year-14-day-check-in-pass",
+		title: "Happy New Year! 14-Day Check-In Pass",
+		description:
+			"Check in during the advertised pass period. Paid rewards unlock for 2,027 Gold.",
+		noticeTitle: UPDATE_NOTICE_TITLE,
+		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%96%AA%20Happy%20New%20Year!%2014-Day%20Check-In%20Pass`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: "2027-01-01T00:00:00.000Z",
+		maintenanceDateUtc: "2027-02-02",
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
+	},
+	{
+		id: "862-lucky-check-in-draw",
+		title: "Lucky Check-In Draw (paid)",
+		description:
+			"After purchase, select one reward slot each day at 00:00 UTC.",
+		noticeTitle: UPDATE_NOTICE_TITLE,
+		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%96%AA%20Lucky%20Check-In%20Draw`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
+	},
+	{
+		id: "862-star-dive-again-free-starlight-crystals",
+		title: "Free Starlight Crystals ×10 (returning players)",
+		description:
+			"Check STAR DIVE Again! within 21 days of returning after at least 42 days away.",
+		noticeTitle: UPDATE_NOTICE_TITLE,
+		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%96%AA%20%5BShop%20-%20STAR%20DIVE%20Again!%5D`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "862-battlefield-of-unity",
+		title: "Battlefield of Unity",
+		description:
+			"Complete season missions during the published one-week challenge window.",
+		noticeTitle: UPDATE_NOTICE_TITLE,
+		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%9C%A8%20New%20Content%20'Battlefield%20of%20Unity'`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: "2026-12-30T00:00:00.000Z",
+		endAt: "2027-01-05T23:59:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "862-pakupaku",
+		title: "Redeem PAKUPAKU — Holiday Background",
+		description: "Redeem the code for the Holiday Special Animated Background.",
+		noticeTitle: UPDATE_NOTICE_TITLE,
+		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%80%BB%20Redeem%20Code%3A%20PAKUPAKU`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "861-maintenance-compensation",
+		title: "Maintenance Login Reward — 300 Starlight Crystals",
+		description:
+			"Log in before the cutoff for 300 Starlight Crystals and 2 Glimmering Stardust by mail.",
+		noticeTitle: MAINTENANCE_NOTICE_TITLE,
+		noticeUrl: `${MAINTENANCE_NOTICE_URL}#:~:text=%E2%9C%A8Maintenance%20Compensation`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		endAt: "2026-12-25T14:59:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "865-stellar-voyage-season-7",
+		title: "Stellar Voyage Season 7",
+		description:
+			"Complete weekly and season missions. Claim Economy Class rewards before the season ends.",
+		noticeTitle: VOYAGE_NOTICE_TITLE,
+		noticeUrl: `${VOYAGE_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Stellar%20Voyage%20Season%207`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: WINTER_UPDATE_START,
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "864-daisy-blooming-winter-screenshot",
+		title: "Daisy: Blooming Winter Screenshot Event",
+		description:
+			"Post a Daisy screenshot with your Friend Code in the official Discord screenshots channel.",
+		noticeTitle: COMMUNITY_NOTICE_TITLE,
+		noticeUrl: `${COMMUNITY_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%201.%20%E3%80%8CThe%20Girl%20Who%20Blossoms%20Amidst%20the%20Cold%E3%80%8D%20Daisy%3A%20Blooming%20Winter%20Screenshot%20Event`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: "2026-12-23T02:50:00.000Z",
+		endAt: "2026-12-30T01:00:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+		participation: "discord",
+	},
+	{
+		id: "864-find-the-hidden-nyanners",
+		title: "Find the Hidden Nyanners! Emoji Participation Event",
+		description:
+			"Count the hidden Nyanners on Discord and react with the matching number emoji.",
+		noticeTitle: COMMUNITY_NOTICE_TITLE,
+		noticeUrl: `${COMMUNITY_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%202.%20Find%20the%20Hidden%20Nyanners!%20Emoji%20Participation%20Event`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: "2026-12-23T02:50:00.000Z",
+		endAt: "2027-01-06T01:00:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+		participation: "discord",
+	},
+	{
+		id: "864-a-snap-with-everyone",
+		title: "AR Camera — A Snap with Everyone!",
+		description:
+			"Follow @Stardive_EN and post an AR shot of at least two characters with your Friend Code, #NEW_AR and #MONGILSTARDIVE.",
+		noticeTitle: COMMUNITY_NOTICE_TITLE,
+		noticeUrl: `${COMMUNITY_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%203.%20AR%20Camera%20Update%20Celebration%20Part%202!%20%E3%80%8CA%20Snap%20with%20Everyone!%E3%80%8D`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: "2026-12-23T02:50:00.000Z",
+		endAt: "2027-01-13T01:00:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+		participation: "x",
 	},
 ];

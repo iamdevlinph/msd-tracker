@@ -56,6 +56,8 @@ export type ChecklistDefinition = {
 	/** Availability within a Monday-anchored UTC week, independent of completion resets. */
 	weeklyAvailability?: { startOffsetDays: number; durationDays: number };
 	endAt?: string;
+	/** Official maintenance date when the closing time has not been published. */
+	maintenanceDateUtc?: `${number}-${number}-${number}`;
 	recurrence?: ChecklistRecurrence;
 	intervalDays?: number;
 	mode?: ChecklistMode;
@@ -78,7 +80,8 @@ export const PERMANENT_EVENTS: ChecklistDefinition[] = [
 		id: "monster-race",
 		title: "Race",
 		kind: CHECKLIST_KINDS.PERMANENT,
-		startAt: "2026-07-29T01:30:00.000Z",
+		startAt: "2026-12-23T03:00:00.000Z",
+		endAt: "2026-12-29T23:59:00.000Z",
 		completionVersion: CURRENT_GAME_VERSION,
 		seasonal: true,
 	},

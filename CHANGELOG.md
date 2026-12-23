@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.8 — 2026-12-23
+
+- Add winter events, check-in passes, community deadlines and free reward reminders. Update Race availability and show published maintenance dates when closing times are pending.
+
 ## 1.1.7 — 2026-12-17
 
 - Update TanStack Start, Vite, Zod and related dependencies to address security advisories.
