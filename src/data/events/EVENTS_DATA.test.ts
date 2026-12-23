@@ -158,14 +158,33 @@ describe("EVENTS_DATA", () => {
 		expect(
 			events
 				.filter((event) => event.noticeUrl?.endsWith(stageHeading))
-				.map(({ maintenanceDateUtc, endAt }) => maintenanceDateUtc ?? endAt),
-		).toEqual(["2027-01-12", "2027-01-19T23:59:00.000Z"]);
+				.map(({ endAt }) => endAt),
+		).toEqual(["2027-01-13T00:00:00.000Z", "2027-01-19T23:59:00.000Z"]);
 		expect(
 			events.find(({ id }) => id === "863-equipment-crafting-mission")?.endAt,
 		).toBe("2026-12-29T23:59:00.000Z");
 		expect(
 			events.find(({ id }) => id === "863-holiday-mew-mew-gift-draw")?.endAt,
 		).toBe("2027-01-19T23:59:00.000Z");
+	});
+
+	it("uses midnight after the listed UTC date for all pending maintenance deadlines", () => {
+		const endingAt = (time: string) =>
+			EVENTS_DATA.filter(({ endAt }) => endAt === time).map(({ id }) => id);
+		expect(endingAt("2027-01-13T00:00:00.000Z")).toEqual([
+			"863-holiday-special-missions",
+			"863-girls-embracing-the-winter-light-event-stages-mini-game",
+			"863-future-queens-cozy-gesture",
+			"863-blooming-winters-7-day-gifts",
+			"863-special-missions-with-daisy-blooming-winter",
+			"862-blooming-winter-check-in-pass",
+			"862-holiday-celebration-14-day-check-in-pass",
+			"862-lucky-check-in-draw",
+			"862-pakupaku",
+		]);
+		expect(endingAt("2027-02-03T00:00:00.000Z")).toEqual([
+			"862-happy-new-year-14-day-check-in-pass",
+		]);
 	});
 
 	it("resets daily check-ins at midnight UTC and starts the New Year pass separately", () => {
@@ -183,9 +202,6 @@ describe("EVENTS_DATA", () => {
 			const isNewYear = event.id === "862-happy-new-year-14-day-check-in-pass";
 			expect(event.startAt).toBe(
 				isNewYear ? "2027-01-01T00:00:00.000Z" : "2026-12-23T03:00:00.000Z",
-			);
-			expect(event.maintenanceDateUtc).toBe(
-				isNewYear ? "2027-02-02" : "2027-01-12",
 			);
 			expect(event).not.toHaveProperty("recurrenceStartAt");
 		}
@@ -219,7 +235,7 @@ describe("EVENTS_DATA", () => {
 			endAt: "2026-12-25T14:59:00.000Z",
 		});
 		expect(EVENTS_DATA.find(({ id }) => id === "862-pakupaku")).toMatchObject({
-			maintenanceDateUtc: "2027-01-12",
+			endAt: "2027-01-13T00:00:00.000Z",
 			recurrence: "none",
 		});
 		expect(
@@ -231,10 +247,8 @@ describe("EVENTS_DATA", () => {
 		});
 	});
 
-	it("only leaves explicitly open-ended events without either deadline", () => {
-		const openEvents = EVENTS_DATA.filter(
-			(event) => !event.endAt && !event.maintenanceDateUtc,
-		);
+	it("only leaves explicitly open-ended events without an end time", () => {
+		const openEvents = EVENTS_DATA.filter((event) => !event.endAt);
 		expect(openEvents.map(({ id }) => id)).toEqual([
 			"637-unknown-conquest-mission",
 			"863-once-again-dive",
@@ -251,14 +265,6 @@ describe("EVENTS_DATA", () => {
 		for (const event of EVENTS_DATA) {
 			expect(event.startAt).toMatch(/Z$/);
 			expect(Date.parse(event.startAt)).not.toBeNaN();
-			if (event.maintenanceDateUtc) {
-				expect(event.endAt).toBeUndefined();
-				const day = new Date(event.maintenanceDateUtc);
-				expect(day.toISOString().slice(0, 10)).toBe(event.maintenanceDateUtc);
-				expect(event.startAt.slice(0, 10) <= event.maintenanceDateUtc).toBe(
-					true,
-				);
-			}
 			if (event.endAt) {
 				expect(event.endAt).toMatch(/Z$/);
 				expect(Date.parse(event.startAt)).toBeLessThan(Date.parse(event.endAt));

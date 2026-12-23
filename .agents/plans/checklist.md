@@ -8,7 +8,7 @@ Before auditing official update notices, consult [the patch-note review ledger](
 
 - [x] Verify the Wednesday 00:00 UTC Legendary Conquest reset and keep one seasonal Race row with its existing ID and published availability window. Start a new occurrence when the next Race opens and hide it at the published close, including completed rows.
 - [x] Import and release verified entries on routine new or missed event checks. Respect explicit report-only, dry-run and PR-only requests. Reconcile active and upcoming notices with the dataset even after a review has been recorded.
-- [x] Show a published UTC maintenance date when the exact closing time is unknown. Sort it with dated events, keep known daily resets and hide it after that UTC day. Replace the date with an exact deadline once announced.
+- [x] Use the usual countdown for maintenance deadlines. When only the UTC date is published, use the following midnight as a provisional `endAt`. Keep daily resets until the last day, when the end takes precedence even on completed rows. Recheck the Notice board for scheduled starts and confirmed completions.
 
 - [x] Keep checklist orchestration, focused row and page components, task-form conversion, fixed-daily reset anchors at 00:00 UTC by default with published reset exceptions, and persisted normalization colocated under the checklist feature without changing rolling, weekly, interval, sync, completion, analytics, or accessibility behavior (verified with focused tests, repository checks, and a production build).
 - [x] Use single-check completion indicators, switch completed actions to undo, hide disabled category filters while keeping All available, and align toolbar controls with shared page button styling.

@@ -56,8 +56,6 @@ export type ChecklistDefinition = {
 	/** Availability within a Monday-anchored UTC week, independent of completion resets. */
 	weeklyAvailability?: { startOffsetDays: number; durationDays: number };
 	endAt?: string;
-	/** Official maintenance date when the closing time has not been published. */
-	maintenanceDateUtc?: `${number}-${number}-${number}`;
 	recurrence?: ChecklistRecurrence;
 	intervalDays?: number;
 	mode?: ChecklistMode;

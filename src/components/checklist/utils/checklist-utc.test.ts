@@ -53,22 +53,23 @@ const expiringEvent = {
 } satisfies ChecklistDefinition;
 
 describe("checklist UTC scheduling", () => {
-	it("keeps daily resets through maintenance day without inventing an end time", () => {
+	it("keeps the last daily reset and expires at the next UTC midnight", () => {
 		const event = {
 			...dailyEvent,
-			endAt: undefined,
-			maintenanceDateUtc: "2026-07-29",
+			endAt: "2026-07-30T00:00:00.000Z",
 		} satisfies ChecklistDefinition;
 		const lastReset = Date.parse("2026-07-29T00:00:00Z");
-		const followingDay = lastReset + DAY;
+		const close = lastReset + DAY;
 		const last = getOccurrence(event, lastReset);
 
 		expect(getOccurrence(event, lastReset - 1).nextResetAt).toBe(lastReset);
 		expect(last.startAt).toBe(lastReset);
-		expect(last.endAt).toBeUndefined();
-		expect(last.nextResetAt).toBeUndefined();
-		expect(getChecklistStatus(event, last, followingDay - 1)).toBe("active");
-		expect(getChecklistStatus(event, last, followingDay, true)).toBe("expired");
+		expect(last.endAt).toBe(close);
+		expect(getChecklistStatus(event, last, close - 1)).toBe("ending-soon");
+		expect(getChecklistStatus(event, last, close, true)).toBe("expired");
+		expect(getChecklistStatus(event, getOccurrence(event, close), close)).toBe(
+			"expired",
+		);
 	});
 
 	it("expires seasonal activities at the published close even when completed", () => {

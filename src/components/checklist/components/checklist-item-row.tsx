@@ -20,12 +20,6 @@ import {
 } from "@/data/checklist/CHECKLIST_DATA";
 import { cn } from "@/lib/utils";
 
-const MAINTENANCE_DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
-	month: "short",
-	day: "numeric",
-	timeZone: "UTC",
-});
-
 const eventRowStyles = {
 	[CHECKLIST_RECURRENCES.DAILY]: "from-teal-500/15 hover:border-teal-500/40",
 	[CHECKLIST_RECURRENCES.WEEKLY]:
@@ -98,7 +92,7 @@ const getCompletedCountdown = (
 	if (
 		isEventOrSeason(definition) &&
 		occurrence.endAt &&
-		(!boundary || occurrence.endAt < boundary)
+		(!boundary || occurrence.endAt <= boundary)
 	) {
 		boundary = occurrence.endAt;
 		action = "ends";
@@ -130,9 +124,6 @@ export const ChecklistItemRow = ({
 }: ChecklistItemRowProps) => {
 	const { definition, occurrence, fullyCompleted, status } = item;
 	const customTask = isChecklistTask(definition);
-	const notes = definition.maintenanceDateUtc
-		? `${MAINTENANCE_DATE_FORMAT.format(Date.parse(definition.maintenanceDateUtc))} maintenance (UTC)`
-		: item.notes;
 	const completedCountdown =
 		status === CHECKLIST_STATUSES.COMPLETED
 			? getCompletedCountdown(item, now)
@@ -243,9 +234,9 @@ export const ChecklistItemRow = ({
 								{definition.title}
 							</span>
 						)}
-						{notes && (
+						{item.notes && (
 							<p className="mt-0.5 line-clamp-2 break-words whitespace-pre-line text-xs font-normal text-muted-foreground">
-								{notes}
+								{item.notes}
 							</p>
 						)}
 					</div>

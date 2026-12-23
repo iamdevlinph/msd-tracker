@@ -57,7 +57,9 @@ const VOYAGE_NOTICE_TITLE = "Stellar Voyage Season 7 Notice";
 const VOYAGE_NOTICE_URL = "https://forum.netmarble.com/stardive_gl/view/2/865";
 
 const WINTER_UPDATE_START = "2026-12-23T03:00:00.000Z";
-const JANUARY_MAINTENANCE_DATE = "2027-01-12";
+// Until the Notice board confirms the start, use midnight after the listed UTC date.
+const JANUARY_MAINTENANCE_CUTOFF = "2027-01-13T00:00:00.000Z";
+const FEBRUARY_MAINTENANCE_CUTOFF = "2027-02-03T00:00:00.000Z";
 
 export const EVENTS_DATA: ChecklistEvent[] = [
 	// Fixed daily schedules reset at 00:00Z unless recurrenceStartAt is set.
@@ -91,7 +93,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%201.%20%5BHoliday%5D%20Special%20Missions!`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: WINTER_UPDATE_START,
-		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
@@ -115,7 +117,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%203.%20Girls%20Embracing%20the%20Winter%20Light`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: WINTER_UPDATE_START,
-		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
@@ -139,7 +141,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%204.%20Future%20Queen's%20Cozy%20Gesture`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: WINTER_UPDATE_START,
-		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
@@ -150,7 +152,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%205.%20Blooming%20Winter's%207-Day%20Gifts`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: WINTER_UPDATE_START,
-		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.DAILY,
 	},
 	{
@@ -162,7 +164,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${WINTER_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%206.%20Special%20Missions%20with%20Daisy%3A%20Blooming%20Winter`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: WINTER_UPDATE_START,
-		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
@@ -197,7 +199,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%96%AA%20Blooming%20Winter%20Check-In%20Pass`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: WINTER_UPDATE_START,
-		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.DAILY,
 	},
 	{
@@ -209,7 +211,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%96%AA%20Holiday%20Celebration!%2014-Day%20Check-In%20Pass`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: WINTER_UPDATE_START,
-		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.DAILY,
 	},
 	{
@@ -221,7 +223,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%96%AA%20Happy%20New%20Year!%2014-Day%20Check-In%20Pass`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: "2027-01-01T00:00:00.000Z",
-		maintenanceDateUtc: "2027-02-02",
+		endAt: FEBRUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.DAILY,
 	},
 	{
@@ -233,7 +235,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%96%AA%20Lucky%20Check-In%20Draw`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: WINTER_UPDATE_START,
-		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.DAILY,
 	},
 	{
@@ -267,7 +269,7 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		noticeUrl: `${UPDATE_NOTICE_URL}#:~:text=%E2%80%BB%20Redeem%20Code%3A%20PAKUPAKU`,
 		kind: CHECKLIST_KINDS.EVENT,
 		startAt: WINTER_UPDATE_START,
-		maintenanceDateUtc: JANUARY_MAINTENANCE_DATE,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{

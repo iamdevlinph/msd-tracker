@@ -5,7 +5,7 @@ description: Import or update official limited checklist events in MSD Tracker f
 
 # Import Checklist Event
 
-Convert official notices into validated `ChecklistEvent` records without inferring unpublished schedule details.
+Convert official notices into validated `ChecklistEvent` records. Use published times and the date-only maintenance rule below.
 
 ## Gather evidence
 
@@ -25,7 +25,8 @@ Convert official notices into validated `ChecklistEvent` records without inferri
 
 - Use `daily` only for published daily participation or claim windows and `weekly` only when explicitly published. Otherwise use `none`.
 - Omit `recurrenceStartAt` for the default `00:00 UTC` daily boundary. Set it to a full UTC ISO instant when the published recurring boundary differs. Preserve the event's separately published `startAt` and `endAt`.
-- If the notice names a closing maintenance date but gives no time, set `maintenanceDateUtc` to the published UTC date (`YYYY-MM-DD`) instead of setting `endAt`. Check for a confirmed maintenance time on subsequent scans. Once published, replace the date with the exact `endAt` and keep the ID. Leave both fields absent only for explicitly open-ended periods.
+- Check the [Notice board](https://forum.netmarble.com/stardive_gl/list/2/1) for the matching maintenance window, including revisions. For events that end at maintenance, use the scheduled start as `endAt`. For “after maintenance” openings, use confirmed completion as `startAt`. Preserve separately published exact times.
+- If only the closing maintenance date is known, set `endAt` to midnight immediately **after** the named UTC date (Jan 12 UTC → Jan 13 00:00 UTC, 08:00 PHT). Use the normal countdown, with no maintenance subtitle. Record the provisional cutoff in the review ledger. Recheck the Notice board on subsequent scans and replace the cutoff with the published start time without changing the ID. Never use this fallback for openings. Omit `endAt` only for explicitly open-ended events.
 - Keep check-in passes distinct from other shop products. Mark paid-only and returning-player reminders clearly. Use the published pass window for reminders without inferring a separate claim period.
 - Preserve an existing record's `id` when updating it.
 - When the official notice URL is known, set `noticeUrl` to that URL with a
@@ -38,7 +39,7 @@ Convert official notices into validated `ChecklistEvent` records without inferri
 
 ## Maintain expiry
 
-On every import, compare the current UTC instant with every dated record in `EVENTS_DATA`. Remove records whose `endAt` is less than or equal to now or whose `maintenanceDateUtc` has fully passed in UTC. Keep explicitly open-ended records. Report each removed record's ID, title and published deadline.
+On every import, compare the current UTC instant with every dated record in `EVENTS_DATA`. Remove records whose `endAt` is less than or equal to now. Keep explicitly open-ended records. Report each removed record's ID, title and deadline, identifying any provisional cutoff.
 
 Apply this cleanup only to official limited events in `EVENTS_DATA`. Never remove permanent activities or player-created events, and never modify completion records; completion keys for removed definitions remain inert.
 
