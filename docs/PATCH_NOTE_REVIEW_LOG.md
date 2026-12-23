@@ -54,7 +54,7 @@ The [Notice board](https://forum.netmarble.com/stardive_gl/list/2/1) lists the f
 | [2/634](https://forum.netmarble.com/stardive_gl/view/2/634) | Sep 29 23:30 | Sep 30 03:30 | Sep 30 07:30–11:30 |
 | [2/596](https://forum.netmarble.com/stardive_gl/view/2/596) | Sep 8 23:30 | Sep 9 01:30 | Sep 9 07:30–09:30 |
 
-**Pending recheck.** Version 1.1.9 uses the midnight following each named UTC date for the countdowns below. Recent maintenance started 30–60 minutes before that boundary. On the next event scan, check for the January and February maintenance notices even if the original event posts are unchanged. Replace each provisional cutoff with the scheduled start when published. Use confirmed completion for events opening after maintenance.
+**Pending recheck.** [PR #39](https://github.com/iamdevlinph/msd-tracker/pull/39) sets the countdowns in version 1.1.9 to midnight following each named UTC date. Recent maintenance started 30–60 minutes before that boundary. On the next event scan, check for the January and February maintenance notices even if the original event posts are unchanged. Replace each provisional cutoff with the scheduled start when published. Use confirmed completion for events opening after maintenance.
 
 | Affected entries | Previous subtitle | Provisional end (UTC, 2027) | Philippine time |
 | --- | --- | --- | --- |
