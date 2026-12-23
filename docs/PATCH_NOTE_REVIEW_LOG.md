@@ -10,6 +10,35 @@ Scope: game update discovery and MSD Tracker impact assessment. The historical e
 4. Record each inspected notice, date, source URL, scope, finding and disposition, including no-change outcomes and inaccessible notices. Do not mark an inaccessible notice Reviewed. Keep historical entries even after events expire. Record confirmed changes with their implementation PR; never infer missing anchors.
 5. Report new notices, key changes, tracker discrepancies, confirmed fixes, unresolved findings and coverage limits with official source links. Include a table of changed checklist items showing previous and new schedules (UTC and Philippine time when applicable); distinguish name-only changes from timer changes. If no schedule changed, state that explicitly. By default, record the review and apply verified checklist schedule corrections in one task-scoped PR or an appropriate existing open PR; other dataset changes are recommendations unless separately authorized. Honor explicit summary-only/read-only requests without writes. Preserve IDs and completion history. Follow the repository guidelines; do not merge or deploy without authorization.
 
+## Limited event review on 2026-12-23
+
+Checked the global Events, Update and Notice boards against `main` at `9dc857f`. Maintenance finished Dec 23 at 03:00 UTC (11:00 PHT). Times below are UTC. January and February dates are in 2027. The times of the Jan 12 and Feb 2 updates are still unknown. The corresponding Philippine dates are Jan 13 and Feb 3.
+
+| Notice | Scope and status | Findings for the checklist |
+| --- | --- | --- |
+| [2/861](https://forum.netmarble.com/stardive_gl/view/2/861) · Maintenance, edited Dec 23 03:21 | Reviewed with [2/866](https://forum.netmarble.com/stardive_gl/view/2/866) for UTC+8 | Log in by Dec 25 14:59 for 300 Starlight Crystals and 2 Glimmering Stardust by mail. Race runs from maintenance completion through Dec 29 23:59. Three free Rift tickets refilled at season change. No weekly reset change announced. |
+| [6/863](https://forum.netmarble.com/stardive_gl/view/6/863) · Snowflakes Blooming in Winter | Reviewed with [6/868](https://forum.netmarble.com/stardive_gl/view/6/868) for UTC+8 | Eight events start after maintenance. See the separate deadlines below. |
+| [8/862](https://forum.netmarble.com/stardive_gl/view/8/862) · Version 1.6, updated Dec 23 03:23 | Reviewed with [8/867](https://forum.netmarble.com/stardive_gl/view/8/867) for activities and offers | Battlefield of Unity opens Dec 30 00:00 through Jan 5 23:59 for one week every three weeks. Legendary Conquest still rotates Wednesdays. Redeem `PAKUPAKU` for the holiday background before Jan 12 maintenance. |
+| [6/864](https://forum.netmarble.com/stardive_gl/view/6/864) · Community events | Reviewed with [6/869](https://forum.netmarble.com/stardive_gl/view/6/869) for local posting date | Entries open on publication (Dec 23 10:50 PHT despite the Dec 22 English label). Submit a Daisy screenshot on Discord by Dec 30, answer Hidden Nyanners on Discord by Jan 6 and post a group AR shot on X by Jan 13. Each closes at 01:00 UTC (09:00 PHT). Mailed rewards have a separate seven-day claim window after distribution. |
+| [2/865](https://forum.netmarble.com/stardive_gl/view/2/865) · Stellar Voyage Season 7 | Reviewed for missions and claims | Open after maintenance until further notice. Season and weekly missions grant pass points. Weekly boundary unspecified. Claim Economy rewards before the season ends. |
+
+### Event deadlines and eligibility
+
+- Dec 29 23:59 — Equipment Crafting Mission. The existing Machines Hoping for Happiness shop, story and missions share this deadline.
+- Jan 12 maintenance — Holiday Special Missions, the stages and photo minigame in Girls Embracing the Winter Light, Future Queen’s Cozy Gesture, Blooming Winter’s 7-Day Gifts (daily at 00:00 UTC) and Special Missions with Daisy. Wait for the published maintenance time before assigning an exact end.
+- Jan 19 23:59 — Holiday Mew-Mew Gift Draw and the winter story, missions and shop. The Holiday Celebration pass supplies draw tokens.
+- Until further notice — Once Again, DIVE! applies to returning players after 14 or 42 days away, with at least 42 days since the previous activation. The separate free 10 Starlight Crystals offer in STAR DIVE Again! is visible for 21 days after a return from 42 or more days away.
+
+### Shop and pass windows
+
+- After maintenance through the Jan 12 update — Blooming Winter Check-In Pass, Holiday Celebration! 14-Day Check-In Pass (100 Gold for paid rewards), and the paid Lucky Check-In Draw (daily at 00:00 UTC).
+- Jan 1 00:00 through the Feb 2 update — Happy New Year! 14-Day Check-In Pass (2,027 Gold for paid rewards). These are sale windows. No separate pass claim deadlines were published.
+- New Year Tribute changes ticket sets at the Jan 12 update and ends at the Feb 2 update. Claim each part’s tickets while active. Happy 2027 special recruitment requires payment to keep a result.
+
+### Tracker comparison
+
+Discovery only. No event definitions or completions changed. Two existing limited entries remain active and twelve expired. Race has a seasonal entry without a closing time. Apply the corrected window to that entry to avoid duplicates. Battlefield of Unity is missing. Race and Dimensional Rift still use the 1.5 game version for completion keys. Verify the new build identifier before updating them.
+
 ## Limited event review on 2026-12-17
 
 Compare the Event and Update boards for limited events, including passes and free claims under New Products. A reviewed link can still have a pending checklist decision. Keep pending findings visible until resolved or expired.
