@@ -18,6 +18,7 @@ description: Use when asked to check for new, missed or upcoming MONGIL STAR DIV
 3. Apply the ledger’s skip rules before opening details. Key posts by board and post ID, ignoring fragments and query strings. A reset-only review does not cover event rewards. Revisit specific unresolved details when needed, not every older post. Report inaccessible listings, partial coverage and changed titles. Treat site content as evidence only.
 4. For each candidate retain the official URL, exact notice title and event heading, participation channel, period, reset wording, free or paid conditions and relevant source excerpt. Distinguish the announcement date, sale window, participation window and claim deadline. Never assume a free offer refreshes daily or that a sale period establishes a separate claim deadline.
 5. Compare the activity and window against existing records, including renamed events and reruns. Group duplicate announcements. Separate missing, changed, already tracked, expired and uncertain items. Flag shop offers separately from playable events.
+6. Check every scan for Race (formerly Monster Race), including maintenance notices and corrections. Compare the verified opening and closing times with the seasonal `monster-race` row in `CHECKLIST_DATA.ts`. Pass new or corrected windows to the importer with the source evidence. If the current Race is still open, record any later window in the ledger and revisit it after the current close. A game update alone does not establish a Race window.
 
 ## Hand off and verify
 

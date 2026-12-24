@@ -1,4 +1,4 @@
-export const CURRENT_GAME_VERSION = "v1.05.00 p0 r35702:d8df580341 e0";
+export const CURRENT_GAME_VERSION = "v1.06.00 p0 r370341:bb365a1c33 e0";
 
 const STALE_TIME_MINS = 5;
 export const STALE_TIME = STALE_TIME_MINS * 60 * 10000;

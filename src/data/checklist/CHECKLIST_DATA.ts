@@ -80,7 +80,6 @@ export const PERMANENT_EVENTS: ChecklistDefinition[] = [
 		kind: CHECKLIST_KINDS.PERMANENT,
 		startAt: "2026-12-23T03:00:00.000Z",
 		endAt: "2026-12-29T23:59:00.000Z",
-		completionVersion: CURRENT_GAME_VERSION,
 		seasonal: true,
 	},
 	{

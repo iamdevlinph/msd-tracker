@@ -130,6 +130,39 @@ describe("ChecklistPage", () => {
 		event.mockReset();
 	});
 
+	it("keeps a versioned Race check until undo and saves the next check by window", () => {
+		const oldWindow =
+			"fixture-monster-race:vv1.04.00 p0 r10:abc e0:2026-06-20T00:00:00.000Z";
+		const currentWindow =
+			"fixture-monster-race:vv1.05.00 p0 r11:def e0:2026-07-20T00:00:00.000Z";
+		const previousCheck = Date.parse("2026-06-21T00:00:00.000Z");
+		useAppStore.setState({
+			checklistCompletions: {
+				[oldWindow]: previousCheck,
+				[currentWindow]: Date.now(),
+			},
+		});
+
+		render(<ChecklistPage />);
+		fireEvent.click(
+			screen.getByRole("button", {
+				name: "Mark Fixture Monster Race incomplete",
+			}),
+		);
+		expect(useAppStore.getState().checklistCompletions).toEqual({
+			[oldWindow]: previousCheck,
+		});
+		fireEvent.click(
+			screen.getByRole("button", {
+				name: "Mark Fixture Monster Race complete",
+			}),
+		);
+		expect(useAppStore.getState().checklistCompletions).toEqual({
+			[oldWindow]: previousCheck,
+			"fixture-monster-race:2026-07-20T00:00:00.000Z": Date.now(),
+		});
+	});
+
 	it("keeps weekend tasks visible and disables completion outside their window", () => {
 		const weekend = {
 			id: "fixture-weekend",

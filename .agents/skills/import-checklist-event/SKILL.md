@@ -1,6 +1,6 @@
 ---
 name: import-checklist-event
-description: Import or update official limited checklist events in MSD Tracker from pasted notices or official event-page URLs, and maintain expired event records. Use when adding, correcting, dry-running, or removing records in src/data/events/EVENTS_DATA.ts from published event information.
+description: Import or update official limited checklist events and seasonal Race windows in MSD Tracker from pasted notices or official event-page URLs. Use for verified additions, corrections, dry runs and expiry cleanup.
 ---
 
 # Import Checklist Event
@@ -22,6 +22,10 @@ Convert official notices into validated `ChecklistEvent` records. Use published 
 4. Stop for clarification when the year, timezone, inclusive boundary, recurrence, or grouping into independently trackable records is ambiguous. Never guess from similar events.
 
 ## Derive records
+
+For Race (formerly Monster Race), update only the verified `startAt` and `endAt` on the existing seasonal `monster-race` entry in `CHECKLIST_DATA.ts` and its dataset test. Keep its permanent kind and ID. Do not duplicate it in `EVENTS_DATA`, add a notice link to the row, set a recurrence or `completionVersion`, or change `CURRENT_GAME_VERSION` during event imports. Preserve an active window until it closes. A new opening gives a fresh check. A closing-time correction preserves completion. Flag corrections to an existing opening time because they change the completion key.
+
+For limited events in `EVENTS_DATA`, follow these rules.
 
 - Use `daily` only for published daily participation or claim windows and `weekly` only when explicitly published. Otherwise use `none`.
 - Omit `recurrenceStartAt` for the default `00:00 UTC` daily boundary. Set it to a full UTC ISO instant when the published recurring boundary differs. Preserve the event's separately published `startAt` and `endAt`.
