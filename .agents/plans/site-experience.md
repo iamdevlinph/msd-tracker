@@ -23,6 +23,7 @@ Read this plan for Home, SEO, navigation-wide presentation, or Shared UI behavio
 - [x] Let users hide the Assets group or any catalog child from Settings, retain child choices independently, visually mark unchecked options, and suppress groups with no visible children.
 
 - [x] Standardize reusable entity cards at 120px and adopt one `EntityCardGrid` for owned collections, public catalogs, add dialogs, and loadout pickers, with consistent 12px gaps and 20px filter-to-grid spacing; preserve Codex and link-chain specializations.
+  - Use `ENTITY_CARD_SIZE` from `src/components/shared/entity-card-constants.ts` for reusable CharacterCard and ArtifactCard 120×120 outer dimensions and MonsterlingCard 120px portrait/height. Monsterling full and compact widths remain 330px and 162px. Use the shared `EntityCardGrid` for applicable collection grids, add dialogs, and entity pickers; it keeps fixed card-width columns, 12px (`gap-3`) spacing, and left-aligned partial rows, with explicit `itemWidth` for full Monsterling cards. Character skill strips align to the 120px card width, including exports. Preserve badges, focus rings, and trait columns. Exclude specialized 112px saved-loadout/editor tiles, Codex and link-chain tiles, 50px dialog thumbnails, and equipment cards from this sizing contract.
 
 ## Shared UI: Available
 

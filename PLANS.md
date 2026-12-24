@@ -1,6 +1,6 @@
 # Product Plans
 
-This root index owns cross-feature status, priorities, dependencies, and release verification. Read it before product-facing work, then load only the owning feature plan and any dependency named below. Do not load feature plans for unrelated documentation or tooling work.
+This index owns global decisions, cross-feature status, priorities, dependencies, major milestones and release verification. Before product-facing work, read the affected feature plans and only applicable dependencies below. Skip feature plans for unrelated documentation or tooling.
 
 ## Feature Plans
 
@@ -18,6 +18,10 @@ This root index owns cross-feature status, priorities, dependencies, and release
 - Shared UI or navigation work requires the [Site Experience plan](.agents/plans/site-experience.md) and every affected feature plan.
 - Owned Equipment work requires both the [Inventory plan](.agents/plans/inventory.md) and [Assets plan](.agents/plans/assets.md).
 - Visual-regression work follows the testing and UI routing in `AGENTS.md` in addition to the affected feature plan.
+
+## Plan maintenance
+
+Create a plan only when repository evidence contains real roadmap items, durable decisions, or resume-worthy completed work; never invent or backfill speculative history. Record durable requirements and product, workflow, permission, priority, scope, deferral, or implementation decisions in the owning feature plan. Update this index only when its global scope changes. Link new feature plans here. After product work, mark the item implemented, verified, deferred, or pending; check items only after implementation and verification, and allow manual testing to revert them. Record major resume-worthy milestones with concise technical scope and value, without invented impact or metrics. Keep durable context for a fresh session, but omit transient handoff state, command output, debugging notes, and scratch work. If plan guidance conflicts with the current request, follow the request and update the owning plan.
 
 ## Release Checklist
 
