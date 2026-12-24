@@ -9,7 +9,6 @@ import {
 } from "@testing-library/react";
 import { Tooltip } from "radix-ui";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { showFutureLoadoutSlots } from "@/components/loadouts/components/loadout-utils";
 import { LoadoutsList } from "@/components/loadouts/components/loadouts-list";
 import { ARTIFACTS_DATA } from "@/data/artifacts/ARTIFACTS_DATA";
 import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
@@ -328,7 +327,8 @@ describe("LoadoutsList", () => {
 		});
 	});
 
-	it("uses the environment gate for future slots", () => {
+	it("shows artifact and equipment slots on production loadout cards", () => {
+		vi.stubEnv("VITE_NODE_ENV", "production");
 		useAppStore.setState({
 			charactersOwned,
 			monsterlingsOwned: {},
@@ -359,12 +359,7 @@ describe("LoadoutsList", () => {
 				.classList.contains("hidden"),
 		).toBe(true);
 
-		const futureSlotCount = showFutureLoadoutSlots(
-			import.meta.env.VITE_NODE_ENV,
-		)
-			? 3
-			: 0;
-		expect(screen.queryAllByText("Artifact")).toHaveLength(futureSlotCount);
+		expect(screen.getAllByText("Artifact")).toHaveLength(3);
 		expect(screen.queryAllByText("Head")).toHaveLength(2);
 		expect(screen.queryAllByText("Chest")).toHaveLength(3);
 		expect(screen.queryAllByText("Gloves")).toHaveLength(3);

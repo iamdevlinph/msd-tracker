@@ -3,6 +3,8 @@
 ## 1.2.2 — 2026-12-24
 
 - Patch denial-of-service vulnerabilities in the CSS and HTML parsers used during builds and tests.
+- Restore Touch of Eternal Frost as the five-star gloves for Heart of Eternal Frost. Loadouts using equipment ID 82 now show these gloves.
+- Correct the glove artwork for the frost, moon and fox sets across both tiers.
 
 ## 1.2.1 — 2026-12-24
 

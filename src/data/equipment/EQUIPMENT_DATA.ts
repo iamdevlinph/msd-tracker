@@ -174,7 +174,7 @@ export const EQUIPMENT_DATA: Record<EquipmentId, Equipment> = {
 	20: {
 		id: 20,
 		name: "Touch of Frost",
-		image: "/images/Equipment/EQUIP_GLOVES_017.webp",
+		image: "/images/Equipment/EQUIP_GLOVES_012.webp",
 		tier_id: 4,
 		part_type: "gloves",
 		set_name: "Ice Heart",
@@ -278,7 +278,7 @@ export const EQUIPMENT_DATA: Record<EquipmentId, Equipment> = {
 	33: {
 		id: 33,
 		name: "Sage's Touch",
-		image: "/images/Equipment/EQUIP_GLOVES_014.webp",
+		image: "/images/Equipment/EQUIP_GLOVES_017.webp",
 		tier_id: 4,
 		part_type: "gloves",
 		set_name: "Moonshadow",
@@ -294,7 +294,7 @@ export const EQUIPMENT_DATA: Record<EquipmentId, Equipment> = {
 	35: {
 		id: 35,
 		name: "Mad Fox's Fur Gloves",
-		image: "/images/Equipment/EQUIP_GLOVES_012.webp",
+		image: "/images/Equipment/EQUIP_GLOVES_014.webp",
 		tier_id: 4,
 		part_type: "gloves",
 		set_name: "Onsae's Dance",
@@ -669,11 +669,11 @@ export const EQUIPMENT_DATA: Record<EquipmentId, Equipment> = {
 	},
 	82: {
 		id: 82,
-		name: "Great Sage's Touch",
-		image: "/images/Equipment/EQUIP_GLOVES_017.webp",
+		name: "Touch of Eternal Frost",
+		image: "/images/Equipment/EQUIP_GLOVES_012.webp",
 		tier_id: 5,
 		part_type: "gloves",
-		set_name: "Night of a Full Moon",
+		set_name: "Heart of Eternal Frost",
 	},
 	83: {
 		id: 83,
@@ -774,7 +774,7 @@ export const EQUIPMENT_DATA: Record<EquipmentId, Equipment> = {
 	95: {
 		id: 95,
 		name: "Great Sage's Touch",
-		image: "/images/Equipment/EQUIP_GLOVES_014.webp",
+		image: "/images/Equipment/EQUIP_GLOVES_017.webp",
 		tier_id: 5,
 		part_type: "gloves",
 		set_name: "Night of a Full Moon",
@@ -790,7 +790,7 @@ export const EQUIPMENT_DATA: Record<EquipmentId, Equipment> = {
 	97: {
 		id: 97,
 		name: "Fox Youkai's Fur Gloves",
-		image: "/images/Equipment/EQUIP_GLOVES_012.webp",
+		image: "/images/Equipment/EQUIP_GLOVES_014.webp",
 		tier_id: 5,
 		part_type: "gloves",
 		set_name: "Fox Youkai's Fighting Spirit",

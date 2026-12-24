@@ -62,6 +62,15 @@ describe("equipment data", () => {
 	});
 
 	it("preserves representative equipment records", () => {
+		for (const [id, artwork] of [
+			[20, "012"],
+			[33, "017"],
+			[35, "014"],
+		] as const) {
+			expect(EQUIPMENT_DATA[id].image).toBe(
+				`/images/Equipment/EQUIP_GLOVES_${artwork}.webp`,
+			);
+		}
 		expect(EQUIPMENT_DATA[1]).toEqual({
 			id: 1,
 			name: "Glutton's Hat",
@@ -84,7 +93,7 @@ describe("equipment data", () => {
 				.map((piece) => piece.name),
 		).toEqual([
 			"Grand Banquet Chapeau",
-			"Grand Banquet Apron",
+			"Apron of the Grand Feast",
 			"Devourer's Sticky Gloves",
 			"Devourer's Sticky Footwear",
 			"Tyrant's Helmet",
@@ -125,6 +134,12 @@ describe("equipment data", () => {
 	});
 	it("includes the new equipment sets with complete slots and reused artwork", () => {
 		for (const { name, tier, parts } of [
+			{ name: "Ice Heart", tier: 4, parts: ["headgear", "gloves"] },
+			{
+				name: "Heart of Eternal Frost",
+				tier: 5,
+				parts: ["headgear", "gloves"],
+			},
 			{ name: "Worry Crusher", tier: 4, parts: ["headgear", "footwear"] },
 			{
 				name: "Speechless Destroyer",

@@ -24,6 +24,7 @@ Read this plan for public game-asset catalogs that are independent of player own
 
 ## Equipment Catalog: Available
 
+- [x] Complete Heart of Eternal Frost as the five-star variant of Ice Heart. Touch of Eternal Frost (ID 82) shares the Touch of Frost artwork. Great Sage's Touch remains ID 95.
 - [x] Add the Tier 5 Lord of Scrap Mountain and Ironblood Enforcer sets, including both published Ironblood 2-piece effects.
 - [x] Show every equipment set in one responsive row with its pieces in canonical slot order and its published set effects.
 - [x] Search by set or equipment-piece name, filter by Tier 4 or Tier 5, and sort sets by name A–Z/Z–A or tier 4–5/5–4 with A–Z set-name tie-breaking.
