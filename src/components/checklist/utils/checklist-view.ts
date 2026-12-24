@@ -71,7 +71,11 @@ const getChecklistItems = (
 		.map((definition): ComputedChecklistItem => {
 			const latest = latestCompletion(definition, completions);
 			const occurrence = getOccurrence(definition, now, latest?.[1]);
-			const currentKey = occurrenceKey(definition, occurrence.startAt);
+			const currentKey = occurrenceKey(
+				definition,
+				occurrence.startAt,
+				completions,
+			);
 			const eventFullKey = fullCompletionKey(definition);
 			const occurrenceCompleted = Boolean(completions[currentKey]);
 			const fullyCompleted =

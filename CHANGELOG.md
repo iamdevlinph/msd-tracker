@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-24
+
+- Keep Race checked through game updates until the next published Race window. Existing checks for the current window still work.
+- Update the game build to `v1.06.00 p0 r370341:bb365a1c33 e0`, refreshing Dimensional Rift completion and cached Monsterling stat options.
+
 ## 1.2.0 — 2026-12-23
 
 - Add a public Privacy Policy covering local storage, Google Drive backups and website analytics.

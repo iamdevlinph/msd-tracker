@@ -75,10 +75,30 @@ const getUtcWeekStart = (timestamp: number) => {
 export function occurrenceKey(
 	definition: ChecklistDefinition,
 	startAt: number,
+	completions?: Record<string, number>,
 ) {
 	const version = getCompletionVersion(definition);
 	const versionPrefix = version === undefined ? "" : `v${version}:`;
-	return `${definition.id}:${versionPrefix}${new Date(startAt).toISOString()}`;
+	const start = new Date(startAt).toISOString();
+	const key = `${definition.id}:${versionPrefix}${start}`;
+	if (
+		!definition.seasonal ||
+		version !== undefined ||
+		!completions ||
+		completions[key]
+	) {
+		return key;
+	}
+
+	// Race used to include the game build. Reuse the saved key for this window
+	// so Undo removes the original check, including after a Drive restore.
+	const prefix = `${definition.id}:v`;
+	const suffix = `:${start}`;
+	return (
+		Object.keys(completions).find(
+			(savedKey) => savedKey.startsWith(prefix) && savedKey.endsWith(suffix),
+		) ?? key
+	);
 }
 
 export function fullCompletionKey(definition: ChecklistDefinition) {

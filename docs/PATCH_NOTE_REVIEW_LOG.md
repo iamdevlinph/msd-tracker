@@ -39,6 +39,8 @@ Checked the global Events, Update and Notice boards against `main` at `9dc857f`.
 
 [Review #37](https://github.com/iamdevlinph/msd-tracker/pull/37) found two active and twelve expired limited entries. [Import #38](https://github.com/iamdevlinph/msd-tracker/pull/38) adds 21 entries, retains the two active ones and retires the twelve expired definitions. It updates the existing Race row to the corrected window and preserves its ID and stored history. The new start creates a separate occurrence. The game build identifier remains unchanged pending verification.
 
+**December 24 follow-up.** The in-game screenshot confirms `v1.06.00 p0 r370341:bb365a1c33 e0`. This refreshes Dimensional Rift and the Monsterling stat options. The December 23 Race opening retains its existing checks. Future event reviews track Race by its published window.
+
 Track the confirmed Battlefield of Unity window and one Season 7 reminder. Recheck future openings and the Voyage weekly reset before adding timers. Check-in reminders follow the published pass windows. The returning-player offers use a single reminder each because eligibility depends on the player. No purchase reminder was added for mileage or recruitment.
 
 ### Maintenance windows reviewed on 2026-12-23

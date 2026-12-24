@@ -18,7 +18,7 @@ describe("CHECKLIST_DATA", () => {
 		}
 	});
 
-	it("defines versioned permanent schedules", () => {
+	it("resets Rift with the game version and Race with its published window", () => {
 		const permanentById = Object.fromEntries(
 			PERMANENT_EVENTS.map((event) => [event.id, event]),
 		);
@@ -30,9 +30,11 @@ describe("CHECKLIST_DATA", () => {
 			title: "Race",
 			startAt: "2026-12-23T03:00:00.000Z",
 			endAt: "2026-12-29T23:59:00.000Z",
-			completionVersion: CURRENT_GAME_VERSION,
 			seasonal: true,
 		});
+		expect(permanentById["monster-race"]).not.toHaveProperty(
+			"completionVersion",
+		);
 		expect(permanentById["dimensional-rift"]).not.toHaveProperty("seasonal");
 		expect(permanentById["monster-race"]).not.toHaveProperty("recurrence");
 		expect(permanentById["monster-race"]).not.toHaveProperty("noticeUrl");
