@@ -4,6 +4,7 @@ Read this plan for Characters, Monsterlings, Artifacts, or Equipment inventory w
 
 ## Characters: Available
 
+- [x] Add Blooming Winter Daisy as a separate Tier 5 Earth Destroyer and Penny's first selectable costume.
 - [x] Add Isabella as a Tier 5 Ice Destroyer with her catalog images.
 - [x] Add Chloe as a Tier 5 Wind Fighter with her catalog images.
 - [x] Add Chloe's first costume portrait and M.A.D as a Tier 5 Fire Assassin, including punctuation-insensitive character search.
@@ -36,6 +37,7 @@ Read this plan for Characters, Monsterlings, Artifacts, or Equipment inventory w
 
 ## Chunk 2: Artifacts Inventory
 
+- [x] Add five Tier 5 artifacts without elemental effects — Getting Through Winter, Rampart Crusher, Breath-Severing Dagger, Dawn's Morning Star and Blazing Vanguard.
 - [x] Add Celestial Halo of Protection as a Tier 4 Support artifact without an element, sharing the Celestial Halo of Wisdom artwork.
 - [x] Add Isabella's Tier 5 Ice Destroyer artifact, Stabilized Superconductor.
 - [x] Add Chloe's Tier 5 Wind Fighter artifact, Runaway Train Crash.

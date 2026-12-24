@@ -6,6 +6,7 @@ Read this plan for public game-asset catalogs that are independent of player own
 
 ## Artifact Catalog: Available
 
+- [x] Publish the five elementless Tier 5 artifacts added with Blooming Winter Daisy.
 - [x] Add M.A.D's Tier 5 Fire Assassin artifact, Out-of-Control Bomb Maniac.
 - [x] Show every available artifact in a responsive fixed-card grid, including the Tier 4 Support artifact Celestial Halo of Protection with its intentionally shared Celestial Halo artwork.
 - [x] Reuse artifact search, element, class, and tier filters; sort by name A–Z/Z–A or tier 3–5/5–3 with A–Z name tie-breaking and Tier 5–3 as the default.
@@ -14,6 +15,7 @@ Read this plan for public game-asset catalogs that are independent of player own
 
 ## Character Catalog: Available
 
+- [x] Show Blooming Winter alongside the original Daisy and include Penny's first costume portrait and full artwork.
 - [x] Open full character and costume artwork from catalog cards, with a portrait fallback when full costume artwork is unavailable.
 
 - [x] Add Chloe's first costume portrait and M.A.D as a Tier 5 Fire Assassin.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3 — 2026-12-24
+
+- Add Blooming Winter Daisy as a separate five-star Earth Destroyer and Penny’s first costume.
+- Add five elementless five-star artifacts — Getting Through Winter, Rampart Crusher, Breath-Severing Dagger, Dawn’s Morning Star and Blazing Vanguard.
+
 ## 1.2.2 — 2026-12-24
 
 - Patch denial-of-service vulnerabilities in the CSS and HTML parsers used during builds and tests.

@@ -103,6 +103,37 @@ describe("CHARACTERS_DATA", () => {
 		});
 	});
 
+	it("publishes Blooming Winter separately from the original Daisy", () => {
+		expect(CHARACTERS_DATA[21]).toMatchObject({
+			name: "Daisy",
+			class_id: CLASS_ID_BY_CLASS.SUPPORT,
+			tier_id: TIER_ID_BY_TIER.CHOICE_4,
+		});
+		expect(CHARACTERS_DATA[30]).toEqual({
+			id: 30,
+			name: "Daisy",
+			internal_name: "Daisy: Blooming Winter",
+			variant: "Blooming Winter",
+			class_id: CLASS_ID_BY_CLASS.DESTROYER,
+			element_id: ELEMENT_ID_BY_ELEMENT.EARTH,
+			tier_id: TIER_ID_BY_TIER.PRIME_5,
+			portraitImage: "/images/Character_Portrait/portrait_Daisyholiday_01.webp",
+			fullImage: "/images/Character_Full/Img_CharacterIllust_Daisyholiday.webp",
+		});
+	});
+
+	it("offers Penny's first costume with portrait and full artwork", () => {
+		expect(CHARACTERS_DATA[8].costumes).toEqual([
+			{
+				id: 1,
+				name: "Costume 1",
+				portraitImage:
+					"/images/Character_Portrait/portrait_Penny_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Penny_01.webp",
+			},
+		]);
+	});
+
 	it("has unique identities and valid references", () => {
 		const characters = Object.values(CHARACTERS_DATA);
 		expect(new Set(characters.map(({ id }) => id)).size).toBe(

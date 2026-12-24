@@ -26,7 +26,7 @@ export type Character = {
 	portraitImage: string;
 	fullImage: string;
 	tier_id: TierId;
-	variant?: "Summer Dive!";
+	variant?: "Summer Dive!" | "Blooming Winter";
 	is_hidden?: boolean;
 	costumes?: Costume[];
 };
@@ -164,6 +164,15 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 		portraitImage: "/images/Character_Portrait/portrait_Penny_00.webp",
 		fullImage: "/images/Character_Full/Img_CharacterIllust_Penny.webp",
 		tier_id: TIER_ID_BY_TIER.PRIME_5,
+		costumes: [
+			{
+				id: 1,
+				name: "Costume 1",
+				portraitImage:
+					"/images/Character_Portrait/portrait_Penny_Costume_01.webp",
+				fullImage: "/images/Icon_Costume/Costume_Penny_01.webp",
+			},
+		],
 	},
 	9: {
 		id: 9,
@@ -452,5 +461,16 @@ export const CHARACTERS_DATA: Record<number, Character> = {
 		portraitImage: "/images/Character_Portrait/portrait_Roo_01.webp",
 		fullImage: "/images/Character_Full/Img_CharacterIllust_Roo.webp",
 		tier_id: TIER_ID_BY_TIER.PRIME_5,
+	},
+	30: {
+		id: 30,
+		name: "Daisy",
+		internal_name: "Daisy: Blooming Winter",
+		class_id: CLASS_ID_BY_CLASS.DESTROYER,
+		element_id: ELEMENT_ID_BY_ELEMENT.EARTH,
+		portraitImage: "/images/Character_Portrait/portrait_Daisyholiday_01.webp",
+		fullImage: "/images/Character_Full/Img_CharacterIllust_Daisyholiday.webp",
+		tier_id: TIER_ID_BY_TIER.PRIME_5,
+		variant: "Blooming Winter",
 	},
 };

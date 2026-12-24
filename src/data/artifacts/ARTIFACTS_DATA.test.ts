@@ -79,10 +79,51 @@ describe("artifacts data", () => {
 		});
 	});
 
+	it.each([
+		[
+			45,
+			"Getting Through Winter",
+			"ArtifactDaisyholiday.webp",
+			CLASS_ID_BY_CLASS.DESTROYER,
+		],
+		[
+			46,
+			"Rampart Crusher",
+			"ArtifactDestroyer5B.webp",
+			CLASS_ID_BY_CLASS.DESTROYER,
+		],
+		[
+			47,
+			"Breath-Severing Dagger",
+			"ArtifactSlayer5B.webp",
+			CLASS_ID_BY_CLASS.ASSASSIN,
+		],
+		[
+			48,
+			"Dawn's Morning Star",
+			"ArtifactSupport5B.webp",
+			CLASS_ID_BY_CLASS.SUPPORT,
+		],
+		[
+			49,
+			"Blazing Vanguard",
+			"ArtifactBrawler5B.webp",
+			CLASS_ID_BY_CLASS.FIGHTER,
+		],
+	] as const)("publishes artifact %i (%s) without an element", (id, name, file, classId) => {
+		expect(ARTIFACTS_DATA[id]).toStrictEqual({
+			id,
+			name,
+			image: `/images/Icon_Artifact/${file}`,
+			tier_id: TIER_ID_BY_TIER.PRIME_5,
+			class_id: classId,
+		});
+	});
+
 	it("contains all local artifact images with stable unique ids", () => {
 		const artifacts = Object.values(ARTIFACTS_DATA);
-		expect(artifacts).toHaveLength(44);
-		expect(new Set(artifacts.map((a) => a.id)).size).toBe(44);
+		expect(artifacts).toHaveLength(49);
+		expect(new Set(artifacts.map((a) => a.id)).size).toBe(artifacts.length);
 		for (const artifact of artifacts) {
 			expect(TIERS_DATA[artifact.tier_id]).toBeDefined();
 			expect(CHARACTER_CLASS_DATA[artifact.class_id]).toBeDefined();
