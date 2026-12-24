@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 — 2026-12-24
+
+- Patch denial-of-service vulnerabilities in the CSS and HTML parsers used during builds and tests.
+
 ## 1.2.1 — 2026-12-24
 
 - Keep Race checked through game updates until the next published Race window. Existing checks for the current window still work.
