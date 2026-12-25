@@ -187,6 +187,20 @@ const EXPECTED_NEW_LINK_CHAIN_METADATA = {
 } as const;
 
 describe("MONSTERLINGS_DATA", () => {
+	it.each([
+		[200_004, 4, "Holy Big Bro", "MonsterlingGoblinChiefHoliday.webp"],
+		[200_005, 5, "Holy Moley Mole", "MonsterlingMoleyHoliday.webp"],
+	] as const)("includes Events Monsterling %i with an unconfirmed element", (id, displayId, name, image) => {
+		expect(MONSTERLINGS_DATA[id]).toMatchObject({
+			id,
+			display_id: displayId,
+			name,
+			image: `/images/Monsterling_Icons/${image}`,
+			region_id: REGION_ID_BY_REGION.EVENTS,
+			placeholder_fields: ["Element"],
+		});
+	});
+
 	it("includes Sorin as Legendary Monsterling No. 2", () => {
 		expect(MONSTERLINGS_DATA[100_002]).toMatchObject({
 			id: 100_002,

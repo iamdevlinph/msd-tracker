@@ -35,4 +35,26 @@ export const MONSTERLING_DATA_EVENTS: MonsterCodexData = {
 		source_id: [SOURCE_ID_BY_SOURCE.EVENTS], // TODO: keep or idk
 		ability: "",
 	},
+	[200_004]: {
+		id: 200_004,
+		display_id: 4,
+		name: "Holy Big Bro",
+		image: "/images/Monsterling_Icons/MonsterlingGoblinChiefHoliday.webp",
+		element_id: ELEMENT_ID_BY_ELEMENT.PHYSICAL,
+		region_id: REGION_ID_BY_REGION.EVENTS,
+		source_id: [SOURCE_ID_BY_SOURCE.EVENTS],
+		ability: "",
+		placeholder_fields: ["Element"],
+	},
+	[200_005]: {
+		id: 200_005,
+		display_id: 5,
+		name: "Holy Moley Mole",
+		image: "/images/Monsterling_Icons/MonsterlingMoleyHoliday.webp",
+		element_id: ELEMENT_ID_BY_ELEMENT.PHYSICAL,
+		region_id: REGION_ID_BY_REGION.EVENTS,
+		source_id: [SOURCE_ID_BY_SOURCE.EVENTS],
+		ability: "",
+		placeholder_fields: ["Element"],
+	},
 };

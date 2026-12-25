@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4 — 2026-12-25
+
+- Add Holy Big Bro and Holy Moley Mole as Events entries 4 and 5 in the Monster Codex.
+
 ## 1.2.3 — 2026-12-24
 
 - Add Blooming Winter Daisy as a separate five-star Earth Destroyer and Penny’s first costume.
