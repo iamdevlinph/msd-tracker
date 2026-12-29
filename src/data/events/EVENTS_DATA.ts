@@ -48,15 +48,15 @@ const COMMUNITY_NOTICE_TITLE =
 const COMMUNITY_NOTICE_URL =
 	"https://forum.netmarble.com/stardive_gl/view/6/864";
 
-const MAINTENANCE_NOTICE_TITLE =
-	"12/22 (Tue) Maintenance Notice [Completed] [Edited on 12/23 03:21 (UTC)]";
-const MAINTENANCE_NOTICE_URL =
-	"https://forum.netmarble.com/stardive_gl/view/2/861";
-
 const VOYAGE_NOTICE_TITLE = "Stellar Voyage Season 7 Notice";
 const VOYAGE_NOTICE_URL = "https://forum.netmarble.com/stardive_gl/view/2/865";
 
+const DECEMBER_30_NOTICE_TITLE = "12/30 (Wed) Event Notice";
+const DECEMBER_30_NOTICE_URL =
+	"https://forum.netmarble.com/stardive_gl/view/6/879";
+
 const WINTER_UPDATE_START = "2026-12-23T03:00:00.000Z";
+const DECEMBER_30_EVENT_START = "2026-12-30T00:00:00.000Z";
 // Until the Notice board confirms the start, use midnight after the listed UTC date.
 const JANUARY_MAINTENANCE_CUTOFF = "2027-01-13T00:00:00.000Z";
 const FEBRUARY_MAINTENANCE_CUTOFF = "2027-02-03T00:00:00.000Z";
@@ -273,18 +273,6 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 	},
 	{
-		id: "861-maintenance-compensation",
-		title: "Maintenance Login Reward — 300 Starlight Crystals",
-		description:
-			"Log in before the cutoff for 300 Starlight Crystals and 2 Glimmering Stardust by mail.",
-		noticeTitle: MAINTENANCE_NOTICE_TITLE,
-		noticeUrl: `${MAINTENANCE_NOTICE_URL}#:~:text=%E2%9C%A8Maintenance%20Compensation`,
-		kind: CHECKLIST_KINDS.EVENT,
-		startAt: WINTER_UPDATE_START,
-		endAt: "2026-12-25T14:59:00.000Z",
-		recurrence: CHECKLIST_RECURRENCES.NONE,
-	},
-	{
 		id: "865-stellar-voyage-season-7",
 		title: "Stellar Voyage Season 7",
 		description:
@@ -333,5 +321,41 @@ export const EVENTS_DATA: ChecklistEvent[] = [
 		endAt: "2027-01-13T01:00:00.000Z",
 		recurrence: CHECKLIST_RECURRENCES.NONE,
 		participation: "x",
+	},
+	{
+		id: "879-monsterling-combining-missions",
+		title: "Monsterling Combining Missions",
+		description:
+			"Combine Monsterlings 700 times to complete all seven milestones and claim the bonus reward.",
+		noticeTitle: DECEMBER_30_NOTICE_TITLE,
+		noticeUrl: `${DECEMBER_30_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%201.%20Monsterling%20Combining%20Missions`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: DECEMBER_30_EVENT_START,
+		endAt: "2027-01-05T23:59:00.000Z",
+		recurrence: CHECKLIST_RECURRENCES.NONE,
+	},
+	{
+		id: "879-10-day-check-in-mission",
+		title: "10-Day Check-In Mission",
+		description:
+			"Log in each day, complete the missions and claim the rewards.",
+		noticeTitle: DECEMBER_30_NOTICE_TITLE,
+		noticeUrl: `${DECEMBER_30_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%202.%2010-Day%20Check-In%20Mission`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: DECEMBER_30_EVENT_START,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
+	},
+	{
+		id: "879-anomaly-oblivion",
+		title: "Anomaly: Oblivion",
+		description:
+			"Accept one Emergency Conquest Request each day and defeat Oblivion.",
+		noticeTitle: DECEMBER_30_NOTICE_TITLE,
+		noticeUrl: `${DECEMBER_30_NOTICE_URL}#:~:text=%F0%9F%8C%A0%20Event%203.%20Anomaly%3A%20Oblivion`,
+		kind: CHECKLIST_KINDS.EVENT,
+		startAt: DECEMBER_30_EVENT_START,
+		endAt: JANUARY_MAINTENANCE_CUTOFF,
+		recurrence: CHECKLIST_RECURRENCES.DAILY,
 	},
 ];

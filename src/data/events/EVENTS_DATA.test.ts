@@ -21,7 +21,7 @@ const ASHEN_CRADLE_EVENTS = [
 
 describe("EVENTS_DATA", () => {
 	it("removes expired records and retains active records", () => {
-		expect(EVENTS_DATA).toHaveLength(23);
+		expect(EVENTS_DATA).toHaveLength(25);
 		const eventIds = EVENTS_DATA.map(({ id }) => id);
 		for (const expiredId of [
 			"637-nyanners-special-missions",
@@ -95,12 +95,13 @@ describe("EVENTS_DATA", () => {
 			"818-holiday-eve-celebration-7-day-check-in-pass",
 			"818-the-glitch-check-in-pass",
 			"818-free-conquest-entry-tickets",
+			"861-maintenance-compensation",
 		])
 			expect(eventIds).not.toContain(expiredId);
 		for (const event of EVENTS_DATA)
 			if (event.endAt)
 				expect(Date.parse(event.endAt)).toBeGreaterThan(
-					Date.parse("2026-12-23T03:00:00.000Z"),
+					Date.parse("2026-12-29T08:00:00.000Z"),
 				);
 	});
 
@@ -168,6 +169,31 @@ describe("EVENTS_DATA", () => {
 		).toBe("2027-01-19T23:59:00.000Z");
 	});
 
+	it("links the December 30 missions to their own notice sections and schedules", () => {
+		const notice = "https://forum.netmarble.com/stardive_gl/view/6/879";
+		const missions = [
+			["879-monsterling-combining-missions", "Monsterling Combining Missions"],
+			["879-10-day-check-in-mission", "10-Day Check-In Mission"],
+			["879-anomaly-oblivion", "Anomaly: Oblivion"],
+		] as const;
+		for (const [index, [id, title]] of missions.entries()) {
+			const heading = `🌠 Event ${index + 1}. ${title}`;
+			expect(EVENTS_DATA.find((event) => event.id === id)).toMatchObject({
+				title,
+				noticeTitle: "12/30 (Wed) Event Notice",
+				noticeUrl: `${notice}#:~:text=${encodeURIComponent(heading)}`,
+				kind: "event",
+				startAt: "2026-12-30T00:00:00.000Z",
+			});
+		}
+		expect(
+			EVENTS_DATA.find(({ id }) => id === "879-monsterling-combining-missions"),
+		).toMatchObject({
+			endAt: "2027-01-05T23:59:00.000Z",
+			recurrence: "none",
+		});
+	});
+
 	it("uses midnight after the listed UTC date for all pending maintenance deadlines", () => {
 		const endingAt = (time: string) =>
 			EVENTS_DATA.filter(({ endAt }) => endAt === time).map(({ id }) => id);
@@ -181,30 +207,30 @@ describe("EVENTS_DATA", () => {
 			"862-holiday-celebration-14-day-check-in-pass",
 			"862-lucky-check-in-draw",
 			"862-pakupaku",
+			"879-10-day-check-in-mission",
+			"879-anomaly-oblivion",
 		]);
 		expect(endingAt("2027-02-03T00:00:00.000Z")).toEqual([
 			"862-happy-new-year-14-day-check-in-pass",
 		]);
 	});
 
-	it("resets daily check-ins at midnight UTC and starts the New Year pass separately", () => {
+	it("keeps published start times and midnight UTC resets for daily events", () => {
 		const daily = EVENTS_DATA.filter(
 			({ recurrence }) => recurrence === "daily",
 		);
-		expect(daily.map(({ id }) => id)).toEqual([
-			"863-blooming-winters-7-day-gifts",
-			"862-blooming-winter-check-in-pass",
-			"862-holiday-celebration-14-day-check-in-pass",
-			"862-happy-new-year-14-day-check-in-pass",
-			"862-lucky-check-in-draw",
+		const winterStart = "2026-12-23T03:00:00.000Z";
+		expect(daily.map(({ id, startAt }) => [id, startAt])).toEqual([
+			["863-blooming-winters-7-day-gifts", winterStart],
+			["862-blooming-winter-check-in-pass", winterStart],
+			["862-holiday-celebration-14-day-check-in-pass", winterStart],
+			["862-happy-new-year-14-day-check-in-pass", "2027-01-01T00:00:00.000Z"],
+			["862-lucky-check-in-draw", winterStart],
+			["879-10-day-check-in-mission", "2026-12-30T00:00:00.000Z"],
+			["879-anomaly-oblivion", "2026-12-30T00:00:00.000Z"],
 		]);
-		for (const event of daily) {
-			const isNewYear = event.id === "862-happy-new-year-14-day-check-in-pass";
-			expect(event.startAt).toBe(
-				isNewYear ? "2027-01-01T00:00:00.000Z" : "2026-12-23T03:00:00.000Z",
-			);
+		for (const event of daily)
 			expect(event).not.toHaveProperty("recurrenceStartAt");
-		}
 	});
 
 	it("uses published community entry deadlines and channels", () => {
@@ -227,13 +253,7 @@ describe("EVENTS_DATA", () => {
 		}
 	});
 
-	it("keeps the login bonus, redemption and challenge windows distinct", () => {
-		expect(
-			EVENTS_DATA.find(({ id }) => id === "861-maintenance-compensation"),
-		).toMatchObject({
-			startAt: "2026-12-23T03:00:00.000Z",
-			endAt: "2026-12-25T14:59:00.000Z",
-		});
+	it("keeps the redemption and challenge windows distinct", () => {
 		expect(EVENTS_DATA.find(({ id }) => id === "862-pakupaku")).toMatchObject({
 			endAt: "2027-01-13T00:00:00.000Z",
 			recurrence: "none",

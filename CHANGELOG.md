@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.5 — 2026-12-29
+
+- Add Monsterling Combining Missions, 10-Day Check-In Mission and Anomaly: Oblivion to the December 30 checklist. Remove the expired maintenance login reward.
+
 ## 1.2.4 — 2026-12-25
 
 - Add Holy Big Bro and Holy Moley Mole as Events entries 4 and 5 in the Monster Codex.
