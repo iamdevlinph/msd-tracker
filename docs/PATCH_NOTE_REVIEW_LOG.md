@@ -10,6 +10,18 @@ Scope: game update discovery and MSD Tracker impact assessment. The historical e
 4. Record each inspected notice, date, source URL, scope, finding and disposition, including no-change outcomes and inaccessible notices. Do not mark an inaccessible notice Reviewed. Keep historical entries even after events expire. Record confirmed changes with their implementation PR; never infer missing anchors.
 5. Report new notices, key changes, tracker discrepancies, confirmed fixes, unresolved findings and coverage limits with official source links. Include a table of changed checklist items showing previous and new schedules (UTC and Philippine time when applicable); distinguish name-only changes from timer changes. If no schedule changed, state that explicitly. By default, record the review and apply verified checklist schedule corrections in one task-scoped PR or an appropriate existing open PR; other dataset changes are recommendations unless separately authorized. Honor explicit summary-only/read-only requests without writes. Preserve IDs and completion history. Follow the repository guidelines; do not merge or deploy without authorization.
 
+## Limited event review on 2026-12-29
+
+Checked the global Events, Update and Notice boards against `main` at `b939218`. [PR #42](https://github.com/iamdevlinph/msd-tracker/pull/42) adds three events for v1.2.5 and retires `861-maintenance-compensation`, which expired Dec 25 at 14:59 UTC (22:59 PHT). No change to the current Race window or new Race dates were announced.
+
+| Notice | Review scope and status | Checklist findings |
+| --- | --- | --- |
+| [6/879 · 12/30 (Wed) Event Notice](https://forum.netmarble.com/stardive_gl/view/6/879) | Reviewed all three in-game events with [6/880](https://forum.netmarble.com/stardive_gl/view/6/880) for UTC+8 | All start Dec 30 at 00:00 UTC (08:00 PHT). Monsterling Combining Missions is cumulative through Jan 5 at 23:59 UTC (Jan 6 at 07:59 PHT). 10-Day Check-In Mission and Anomaly: Oblivion reset daily at 00:00 UTC (08:00 PHT) through Jan 12 maintenance (Jan 13 PHT). Oblivion allows one Emergency Conquest Request per day. |
+| [2/888 · 12/29 (Tue) Temporary Maintenance Notice](https://forum.netmarble.com/stardive_gl/view/2/888) | Reviewed for corrections, compensation and availability with [2/889](https://forum.netmarble.com/stardive_gl/view/2/889) for UTC+8 | Scheduled Dec 29 at 23:30 to Dec 30 at 00:30 UTC (Dec 30, 07:30–08:30 PHT). This restores winter event progress for affected players. No separate claim or revised event opening was announced. |
+| [16/876 · 1.6 Version Known Issues Notice](https://forum.netmarble.com/stardive_gl/view/16/876) | Reviewed Dec 23 11:00 UTC revision for event progress | The affected winter missions and currency are covered by the restoration above. No player action is required. |
+
+**Pending maintenance times.** The Notice board has no scheduled start for Jan 12 or Feb 2, 2027. Keep the existing provisional deadlines of Jan 13 and Feb 3 at 00:00 UTC (08:00 PHT). Include `879-10-day-check-in-mission` and `879-anomaly-oblivion` with the nine existing January entries when the scheduled start is published. Preserve their IDs.
+
 ## Limited event review on 2026-12-23
 
 Checked the global Events, Update and Notice boards against `main` at `9dc857f`. Maintenance finished Dec 23 at 03:00 UTC (11:00 PHT). Times below are UTC. January and February dates are in 2027. The times of the Jan 12 and Feb 2 updates are still unknown. The corresponding Philippine dates are Jan 13 and Feb 3.
