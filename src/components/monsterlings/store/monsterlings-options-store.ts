@@ -2,13 +2,13 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { SelectOption } from "@/constants";
 import { MONSTERLINGS_DATA } from "@/data/monsterlings/MONSTERLINGS_DATA";
+import { APP_BUILD_ID } from "@/lib/app-update/app-info";
 
-const MONSTERLING_OPTIONS_VERSION = "1.4.0";
 export const MONSTERLING_OPTIONS_CACHE = "monster-options-cache";
 
 const initialState = {
 	monsterlingOptions: [],
-	version: MONSTERLING_OPTIONS_VERSION,
+	version: APP_BUILD_ID,
 };
 
 export type MonsterlingsOptionsStore = {
@@ -27,7 +27,7 @@ export const useMonsterOptionStore = create<MonsterlingsOptionsStore>()(
 
 				if (
 					state.monsterlingOptions.length > 0 &&
-					state.version === MONSTERLING_OPTIONS_VERSION
+					state.version === APP_BUILD_ID
 				) {
 					return state.monsterlingOptions;
 				}
@@ -36,7 +36,7 @@ export const useMonsterOptionStore = create<MonsterlingsOptionsStore>()(
 
 				set({
 					monsterlingOptions: options,
-					version: MONSTERLING_OPTIONS_VERSION,
+					version: APP_BUILD_ID,
 				});
 
 				return options;

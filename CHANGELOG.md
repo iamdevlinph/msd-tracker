@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 — 2026-12-30
+
+- Fix the Add Monsterling dropdown for returning players whose saved options were missing Holy Big Bro and Holy Moley Mole.
+
 ## 1.3.0 — 2026-12-30
 
 - Search the Equipment catalog by set effect, set name, or piece name. For example, search for “earth” to find sets with Earth bonuses.
