@@ -65,7 +65,13 @@ vi.mock("@/data/equipment/EQUIPMENT_DATA", () => ({
 
 vi.mock("@/data/equipment/EQUIPMENT_SET_EFFECTS_DATA", () => ({
 	EQUIPMENT_SET_EFFECTS_DATA: {
-		Abyss: [{ pieces: 2, effect: "Wind DMG +10%" }],
+		Abyss: [
+			{ pieces: 2, effect: "Wind DMG +10%" },
+			{
+				pieces: 4,
+				effect: "Crit DMG +10% against enemies with Earth Affliction",
+			},
+		],
 		"Ironblood Enforcer": [
 			{
 				pieces: 2,
@@ -131,10 +137,28 @@ describe("EquipmentsPage", () => {
 		).toBeTruthy();
 	});
 
+	it("matches a later set effect and keeps the whole set within the selected tiers", () => {
+		render(<EquipmentsPage />);
+		const search = screen.getByRole("textbox", { name: /Search equipment/ });
+
+		fireEvent.change(search, { target: { value: "earth" } });
+		expect(
+			screen
+				.getAllByRole("heading", { level: 2 })
+				.map((heading) => heading.textContent),
+		).toEqual(["Abyss"]);
+		expect(screen.getByText("Abyss Crown")).toBeTruthy();
+		expect(screen.getByText("Abyss Boots")).toBeTruthy();
+		expect(screen.getByText("Wind DMG +10%")).toBeTruthy();
+
+		fireEvent.click(screen.getByRole("button", { name: "Tier 4" }));
+		expect(screen.getByText("No equipment sets found")).toBeTruthy();
+	});
+
 	it("keeps full sets for piece matches and supports tier filtering and reset", () => {
 		render(<EquipmentsPage />);
 		const search = screen.getByRole("textbox", {
-			name: "Search equipment sets or pieces",
+			name: "Search equipment sets, pieces, or effects",
 		});
 
 		fireEvent.change(search, { target: { value: "Abyss Boots" } });

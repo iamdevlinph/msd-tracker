@@ -61,11 +61,11 @@ export const EquipmentCatalogFilter = ({
 }: EquipmentCatalogFilterProps) => (
 	<div className="grid gap-3">
 		<SearchInput
-			aria-label="Search equipment sets or pieces"
+			aria-label="Search equipment sets, pieces, or effects"
 			value={filters.search}
 			onValueChange={(search) => onChange({ ...filters, search })}
 			onFocus={(event) => event.currentTarget.select()}
-			placeholder="Search equipment sets or pieces"
+			placeholder="Search sets, pieces, or effects"
 		/>
 		<div className="flex flex-wrap gap-2">
 			<FilterButtonGroup aria-label="Equipment tiers">

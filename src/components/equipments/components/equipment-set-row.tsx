@@ -1,5 +1,4 @@
 import { StarIcon } from "lucide-react";
-import { EQUIPMENT_SET_EFFECTS_DATA } from "@/data/equipment/EQUIPMENT_SET_EFFECTS_DATA";
 import { TIERS_DATA } from "@/data/tiers/TIERS_DATA";
 import type { EquipmentSetRow as EquipmentSetRowData } from "../utils/equipment-catalog";
 import { EquipmentCard } from "./equipment-card";
@@ -39,7 +38,7 @@ export const EquipmentSetRow = ({ row }: EquipmentSetRowProps) => {
 					))}
 				</div>
 				<ul className="grid gap-2 text-sm text-muted-foreground">
-					{EQUIPMENT_SET_EFFECTS_DATA[row.name].map(({ pieces, effect }) => (
+					{row.effects.map(({ pieces, effect }) => (
 						<li key={`${pieces}-${effect}`}>
 							<span className="font-medium text-foreground">
 								{pieces}-piece:

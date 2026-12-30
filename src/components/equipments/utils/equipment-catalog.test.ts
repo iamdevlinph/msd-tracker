@@ -1,9 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
 	EQUIPMENT_CATALOG_SORTS,
 	emptyEquipmentCatalogFilters,
 	getEquipmentSetRows,
 } from "./equipment-catalog";
+
+vi.mock("@/data/equipment/EQUIPMENT_SET_EFFECTS_DATA", () => ({
+	EQUIPMENT_SET_EFFECTS_DATA: {
+		Abyss: [{ pieces: 2, effect: "Wind DMG +10%" }],
+		Arbiter: [{ pieces: 2, effect: "Ice DMG +10%" }],
+		"Sticky Gorger": [{ pieces: 2, effect: "ATK +3%" }],
+	},
+}));
 
 const equipment = [
 	{
@@ -75,8 +83,10 @@ describe("getEquipmentSetRows", () => {
 			getEquipmentSetRows(equipment, { ...filters, search: "footwear" }),
 		).toEqual([]);
 		expect(
-			getEquipmentSetRows(equipment, { ...filters, search: "ATK +3%" }),
-		).toEqual([]);
+			getEquipmentSetRows(equipment, { ...filters, search: "ATK +3%" }).map(
+				(row) => row.name,
+			),
+		).toEqual(["Sticky Gorger"]);
 		expect(
 			getEquipmentSetRows(equipment, {
 				...filters,

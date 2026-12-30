@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 — 2026-12-30
+
+- Search the Equipment catalog by set effect, set name, or piece name. For example, search for “earth” to find sets with Earth bonuses.
+
 ## 1.2.5 — 2026-12-29
 
 - Add Monsterling Combining Missions, 10-Day Check-In Mission and Anomaly: Oblivion to the December 30 checklist. Remove the expired maintenance login reward.

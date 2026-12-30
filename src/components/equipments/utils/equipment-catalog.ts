@@ -2,7 +2,11 @@ import {
 	EQUIPMENT_PART_TYPES,
 	type Equipment,
 } from "@/data/equipment/EQUIPMENT_DATA";
-import type { EquipmentSetName } from "@/data/equipment/EQUIPMENT_SET_EFFECTS_DATA";
+import {
+	EQUIPMENT_SET_EFFECTS_DATA,
+	type EquipmentSetEffect,
+	type EquipmentSetName,
+} from "@/data/equipment/EQUIPMENT_SET_EFFECTS_DATA";
 import type { TierId } from "@/data/tiers/TIERS_DATA";
 import { matchesSearchText } from "@/lib/search";
 
@@ -26,6 +30,7 @@ export type EquipmentSetRow = {
 	name: EquipmentSetName;
 	tier: TierId;
 	equipment: Equipment[];
+	effects: readonly EquipmentSetEffect[];
 };
 
 export const emptyEquipmentCatalogFilters = (): EquipmentCatalogFilters => ({
@@ -51,6 +56,7 @@ export const getEquipmentSetRows = (
 		.map(([name, pieces]) => ({
 			name,
 			tier: pieces[0].tier_id,
+			effects: EQUIPMENT_SET_EFFECTS_DATA[name],
 			equipment: pieces.sort(
 				(a, b) =>
 					EQUIPMENT_PART_TYPES.indexOf(a.part_type) -
@@ -63,6 +69,9 @@ export const getEquipmentSetRows = (
 					matchesSearchText(row.name, search) ||
 					row.equipment.some((piece) =>
 						matchesSearchText(piece.name, search),
+					) ||
+					row.effects.some(({ effect }) =>
+						matchesSearchText(effect, search),
 					)) &&
 				(!filters.selectedTiers.length ||
 					filters.selectedTiers.includes(row.tier)),
