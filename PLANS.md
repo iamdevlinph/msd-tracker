@@ -1,6 +1,6 @@
 # Product Plans
 
-This index owns global decisions, cross-feature status, priorities, dependencies, major milestones and release verification. Before product-facing work, read the affected feature plans and only applicable dependencies below. Skip feature plans for unrelated documentation or tooling.
+MSD Tracker helps Mongil: Star Dive players track collections, loadouts and checklist progress. This index owns global decisions, feature status, priorities, sequencing, dependencies, major milestones and release verification. Before product-facing work, read the affected feature plans and only applicable dependencies below. Skip feature plans for unrelated documentation or tooling.
 
 ## Feature Plans
 
@@ -21,7 +21,11 @@ This index owns global decisions, cross-feature status, priorities, dependencies
 
 ## Plan maintenance
 
-Create a plan only when repository evidence contains real roadmap items, durable decisions, or resume-worthy completed work; never invent or backfill speculative history. Record durable requirements and product, workflow, permission, priority, scope, deferral, or implementation decisions in the owning feature plan. Update this index only when its global scope changes. Link new feature plans here. After product work, mark the item implemented, verified, deferred, or pending; check items only after implementation and verification, and allow manual testing to revert them. Record major resume-worthy milestones with concise technical scope and value, without invented impact or metrics. Keep durable context for a fresh session, but omit transient handoff state, command output, debugging notes, and scratch work. If plan guidance conflicts with the current request, follow the request and update the owning plan.
+Create a plan only for evidenced roadmap items, durable decisions or resume-worthy completed work. Never invent or backfill history. Keep cross-feature rules concise here. Update this index only when its scope above or the roadmap changes. Avoid per-change logs.
+
+Update the owning feature plan for substantial requirements, work state and durable product, workflow, permission, priority, scope, deferral or implementation decisions. Reuse existing plans. Link justified new ones here by exact path. Keep small standalone decisions in the relevant index entry. Follow the current request over conflicting plans and update them.
+
+After product work, mark the item implemented, verified, deferred or pending. Check items only after implementation and verification. Manual testing may reopen them. Record major resume-worthy milestones here in a milestones section with concise technical scope and value, without inflated impact or invented metrics. Keep durable context for a fresh session. Omit transient handoffs, command output, debugging notes and scratch work.
 
 ## Release Checklist
 

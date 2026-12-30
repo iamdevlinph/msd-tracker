@@ -4,14 +4,14 @@ MSD Tracker uses TanStack Start, React and TypeScript. Keep routes thin, code fe
 
 ## Agent Workflow
 
-Before planning, check the full instruction chain and classify the task and validation. Read only matching guidance before work. Combine routes for mixed tasks and reassess when scope expands.
+Before planning, check the root-to-directory instruction chain and classify work and validation. Read only matching guidance before work. Combine routes for mixed tasks and reassess when scope expands.
 
-- Product work, including feature behavior tests, starts with `PLANS.md`, relevant global decisions, affected plans and named dependencies. Implement only the request. Preserve and semantically merge existing plans during initialization and reconciliation.
-- For application code, related scripts and dataset edits or reviews, read `.agents/references/application.md` for structure, naming, forms and analytics. Skip for standalone test work. Never send PII, user text, tokens, search terms or raw errors to analytics.
-- Test changes, automated regressions and validation requiring tests use `.agents/references/testing.md`. Visible UI or interaction changes use `.agents/skills/ui-style-preflight/SKILL.md` for precedent, accessibility and rendered checks. Visual regression requires both. Test-only and data-only work skip UI guidance. Styling alone skips testing detail. Unrelated tooling and documentation skip both.
+- For product work including feature behavior tests, follow `PLANS.md`, relevant global decisions, affected plans and applicable dependencies. Implement only the request.
+- For application code, related scripts and dataset edits or reviews, read `.agents/references/application.md`. Skip for standalone tests. Never send PII, user text, tokens, search terms or raw errors to analytics.
+- For test changes, automated regressions or validation needing tests, read `.agents/references/testing.md`. For visible UI or interaction changes, read `.agents/skills/ui-style-preflight/SKILL.md`. Visual regression requires both. Otherwise test-only and data-only work skip UI guidance, styling alone skips testing detail and unrelated tooling or documentation skips both.
 - For reusable entity card, grid, picker or skill-strip sizing, read the shared UI rules and exclusions in `.agents/plans/site-experience.md`.
 
-Before coding, inspect manifests, configuration, scripts and nearby files. Match existing conventions and reuse the narrowest shared owner. Do not introduce frameworks, abstractions, architectural changes or new paradigms without approval. If blocked by architecture, explain the constraint, propose the smallest viable change and wait for approval.
+Before coding, inspect manifests, configuration, scripts and nearby files. Follow stronger local rules and existing conventions. Reuse the narrowest shared owner. Major reorganization, core refactors, new frameworks, abstractions, architecture or paradigm changes need explicit approval. Escalate blockers. If architecture prevents safe work, explain why, propose the smallest viable change and wait for approval.
 
 Review every completed feature for structure, correctness, maintainability and project conventions. Require independent review for high-risk changes under the global delegation policy.
 
@@ -22,13 +22,11 @@ Review every completed feature for structure, correctness, maintainability and p
 - `pnpm test` runs the Vitest suite once.
 - `pnpm run check` runs both Biome formatting and linting checks.
 
-Select the smallest documented check for the changed behavior and concrete risks. Run focused tests after changing tested behavior. Exercise real production paths. Source text, string or regex matches, snapshots, symbol counts and copied decision logic cannot prove functionality. Assert text only when it is the contract. Broaden checks only for route, schema, server or shared-state impact, failures or explicit release requirements.
+Run the smallest existing check for changed behavior and concrete risks. Cover changed contracts and regressions through real production paths. Run focused tests after changing tested behavior. Source reads, string or regex matches, snapshots, symbol counts and copied logic cannot prove functionality. Assert text only when it is the contract. Broaden checks only for shared impact (routes, schemas, server or state), failures or explicit release requirements.
 
 ## Instruction Maintenance
 
-Keep universal rules, critical safeguards and concise routing here. Use nested instructions only for genuine subtree rules. Give conditional detail one owner and route by trigger, exact path, timing, exclusions and dependencies. Reserve `.agents/skills/<skill-name>/SKILL.md` for repeatable Codex workflows. Require valid YAML with `name` and trigger-focused `description`, explicit read conditions for each owned reference and validation after skill changes.
-
-`TEMPLATE_AGENTS.md` is a staged reference. On refresh, reconciliation required, sync or mark-applied requests, use the global `$codex-kit-reconcile-agents` skill. Preserve local exceptions and other tools' routes and state. Merge shared guidance once without managed markers. Validate before marking only the active kit applied. Keep tool settings global and project rules out of the template.
+Keep universal rules, critical safeguards and concise routes here. Read `.agents/references/instructions.md` before initialization, reconciliation, instruction or skill changes, or proposing reusable defaults. Skip otherwise. Treat `TEMPLATE_AGENTS.md` as staged. For refresh, reconciliation required, sync or mark-applied requests, also use global `$codex-kit-reconcile-agents`. Preserve other tools' state and validate before marking only the active kit applied.
 
 ## Official Game Updates
 
@@ -58,7 +56,7 @@ Do not change dependencies, global tools or the environment without approval. Pi
 
 After substantial tasks, quietly review avoidable investigation, repeated checks, excess context, delegation and fragmented commits. Reuse unchanged evidence unless risk or required validation warrants a rerun. Consider cheaper models or effort only within policy and user settings while preserving quality, reviews, checks and safety. Apply proven improvements in scope or propose them. Skip routine logs and guidance edits. Report findings only if actionable or requested. Use reliable task-level time, token or cost data only. Label estimates and their basis. Never guess or run extra measurements.
 
-Completion reports must concisely state changed files and behavior, verification commands and results or suggested manual checks, relevant `PLANS.md` status, and whether the change is template-level; for template-level changes, identify the target section in the canonical `iamdevlinph/codex-kit` root `TEMPLATE_AGENTS.md` and exact addition or replacement. Explain the change and flag publication before adoption elsewhere.
+Concisely report changed files and behavior, approved verification commands and results or suggested manual checks, relevant `PLANS.md` status and whether changes are template-level. For reusable changes give the canonical section, exact addition or replacement and publication steps per Instruction Maintenance.
 
 ## Image Assets
 
