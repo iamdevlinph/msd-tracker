@@ -2,6 +2,7 @@ export const LOADOUT_SNAPSHOT_TAGS = {
 	CONQUEST: "conquest",
 	RIFT: "rift",
 	LEGENDARY_CONQUEST: "legendary_conquest",
+	ELEMENTAL_SANCTUM: "elemental_sanctum",
 	OTHERS: "others",
 } as const;
 export type LoadoutSnapshotTag =
@@ -76,6 +77,7 @@ export const LOADOUT_SNAPSHOT_TAG_LABELS: Record<LoadoutSnapshotTag, string> = {
 	[LOADOUT_SNAPSHOT_TAGS.CONQUEST]: "Conquest",
 	[LOADOUT_SNAPSHOT_TAGS.RIFT]: "Rift",
 	[LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST]: "Legendary Conquest",
+	[LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM]: "Elemental Sanctum",
 	[LOADOUT_SNAPSHOT_TAGS.OTHERS]: "Others",
 };
 
@@ -86,6 +88,8 @@ export const LOADOUT_SNAPSHOT_TAG_STYLES: Record<LoadoutSnapshotTag, string> = {
 		"border-violet-300 bg-violet-100 text-violet-700 dark:border-violet-700 dark:bg-violet-950 dark:text-violet-300",
 	[LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST]:
 		"border-amber-300 bg-amber-100 text-amber-700 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-300",
+	[LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM]:
+		"border-teal-300 bg-teal-100 text-teal-800 dark:border-teal-700 dark:bg-teal-950 dark:text-teal-300",
 	[LOADOUT_SNAPSHOT_TAGS.OTHERS]:
 		"border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300",
 };

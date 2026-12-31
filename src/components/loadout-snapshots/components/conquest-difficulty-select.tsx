@@ -31,6 +31,7 @@ type ConquestDifficultySelectProps = {
 	value: ConquestDifficulty | null;
 	onValueChange: (value: ConquestDifficulty | null) => void;
 	allowAll?: boolean;
+	emptyLabel?: string;
 	ariaLabel: string;
 	id?: string;
 };
@@ -39,6 +40,7 @@ export const ConquestDifficultySelect = ({
 	value,
 	onValueChange,
 	allowAll = false,
+	emptyLabel = allowAll ? "All difficulties" : undefined,
 	ariaLabel,
 	id,
 }: ConquestDifficultySelectProps) => {
@@ -72,13 +74,13 @@ export const ConquestDifficultySelect = ({
 					{value ? (
 						<span>{CONQUEST_DIFFICULTY_LABELS[value]}</span>
 					) : (
-						<span>All difficulties</span>
+						<span>{emptyLabel}</span>
 					)}
 				</SelectValue>
 			</SelectTrigger>
 			<SelectContent className="[&_[role=option]:not(:last-child)]:mb-1">
-				{allowAll && (
-					<SelectItem value={ALL_DIFFICULTIES}>All difficulties</SelectItem>
+				{emptyLabel && (
+					<SelectItem value={ALL_DIFFICULTIES}>{emptyLabel}</SelectItem>
 				)}
 				{CONQUEST_DIFFICULTY_OPTIONS.map(({ value: difficulty }) => (
 					<SelectItem

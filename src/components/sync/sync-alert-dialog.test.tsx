@@ -48,6 +48,40 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("SyncConflictDialog tables", () => {
+	it("compares the highest cleared Sanctum levels on each copy", () => {
+		useAppStore.setState({
+			syncConflict: {
+				local: {
+					...copy,
+					metadata: {
+						...copy.metadata,
+						accountProgression: {
+							conquest: { 38: { difficulty: "raging", level: 8 } },
+							elemental_sanctum: { 3: 30 },
+						},
+					},
+				},
+				remote: {
+					...copy,
+					metadata: {
+						...copy.metadata,
+						accountProgression: { conquest: {}, elemental_sanctum: { 3: 27 } },
+					},
+				},
+			},
+		});
+		render(<SyncConflictDialog />);
+		expect(screen.getByText("Local copy").parentElement?.textContent).toContain(
+			"Custos · Raging Lv. 8",
+		);
+		expect(screen.getByText("Local copy").parentElement?.textContent).toContain(
+			"Ice Lv. 30",
+		);
+		expect(
+			screen.getByText("Remote copy (Google Drive)").parentElement?.textContent,
+		).toContain("Ice Lv. 27");
+	});
+
 	it("renders both header rows as thead > tr > th", () => {
 		render(<SyncConflictDialog />);
 		const tables = document.querySelectorAll("table");

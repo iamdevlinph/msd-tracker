@@ -14,3 +14,4 @@ Read this plan for account, authentication, Google Drive backup, sync, conflict,
 - [x] Confirmation dialogs for destructive data-clearing actions are implemented; automated behavior verification is pending.
 - [x] Link to the public GitHub repository from the Account page.
 - [x] Sync Assets, Artifact, Character, and Equipment navigation visibility preferences through Google Drive with visible legacy defaults and exact remote-conflict restoration.
+- [x] Persist `accountProgression` locally and in Google Drive for each Conquest boss and Sanctum element. Seed missing records from older snapshots on migration, keep records through snapshot deletion and show them when resolving backup conflicts.

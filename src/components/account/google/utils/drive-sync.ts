@@ -7,6 +7,7 @@ import {
 	normalizeChecklistPersistedState,
 	normalizeChecklistPreferences,
 } from "@/components/checklist/utils/checklist-persistence";
+import { normalizeAccountProgression } from "@/components/loadout-snapshots/utils/account-progression";
 import { consolidateMonsterlingLinkChainLevels } from "@/components/monsterlings/components/monsterling-link-chain-utils";
 import { type StoreState, useAppStore } from "@/stores/app-store";
 import { normalizeLoadoutSnapshots } from "@/stores/loadout-snapshots-slice";
@@ -58,6 +59,7 @@ type Backup = Pick<
 	| "loadoutPreviewPreferences"
 	| "showEquipmentSetNames"
 	| "loadoutSnapshots"
+	| "accountProgression"
 	| "checklistTasks"
 	| "checklistCompletions"
 	| "checklistPermanentNotes"
@@ -89,6 +91,7 @@ export function select(state: StoreState): Backup {
 		),
 		showEquipmentSetNames: state.showEquipmentSetNames === true,
 		loadoutSnapshots: state.loadoutSnapshots,
+		accountProgression: state.accountProgression,
 		checklistTasks: state.checklistTasks,
 		checklistCompletions: state.checklistCompletions,
 		checklistPermanentNotes: state.checklistPermanentNotes,
@@ -277,6 +280,9 @@ export async function download(signal?: AbortSignal): Promise<Backup | null> {
 			const monsterlingLinkChainLevels = readRecordField<
 				Backup["monsterlingLinkChainLevels"] | undefined
 			>(backup, "monsterlingLinkChainLevels", undefined);
+			const loadoutSnapshots = normalizeLoadoutSnapshots(
+				readRecordField(backup, "loadoutSnapshots", {}),
+			);
 			const checklistState = normalizeChecklistPersistedState({
 				checklistTasks: readRecordField(backup, "checklistTasks", {}),
 				checklistCompletions: readRecordField(
@@ -324,8 +330,10 @@ export async function download(signal?: AbortSignal): Promise<Backup | null> {
 					readRecordField(backup, "loadoutPreviewPreferences", {}),
 				),
 				showEquipmentSetNames: backup.showEquipmentSetNames === true,
-				loadoutSnapshots: normalizeLoadoutSnapshots(
-					readRecordField(backup, "loadoutSnapshots", {}),
+				loadoutSnapshots,
+				accountProgression: normalizeAccountProgression(
+					readRecordField(backup, "accountProgression", {}),
+					loadoutSnapshots,
 				),
 				...checklistState,
 				artifactsOwned: readRecordField(backup, "artifactsOwned", {}),
@@ -482,6 +490,7 @@ async function runInitSync(generation: number) {
 							monsterlingsOwned: Object.keys(local.monsterlingsOwned).length,
 							loadouts: Object.keys(local.loadouts).length,
 							snapshots: Object.keys(local.loadoutSnapshots).length,
+							accountProgression: local.accountProgression,
 							codexCompleted: local.monsterCodexCompleted.length,
 							codexFavorites: local.monsterCodexFavorites.length,
 							linkChainsUpgraded: Object.keys(local.monsterlingLinkChainLevels)
@@ -501,6 +510,7 @@ async function runInitSync(generation: number) {
 							monsterlingsOwned: Object.keys(remote.monsterlingsOwned).length,
 							loadouts: Object.keys(remote.loadouts ?? {}).length,
 							snapshots: Object.keys(remote.loadoutSnapshots ?? {}).length,
+							accountProgression: remote.accountProgression,
 							codexCompleted: remote.monsterCodexCompleted.length,
 							codexFavorites: remote.monsterCodexFavorites.length,
 							linkChainsUpgraded: Object.keys(

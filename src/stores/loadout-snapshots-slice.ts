@@ -1,10 +1,20 @@
 import { nanoid } from "nanoid";
 import type { StateCreator } from "zustand";
 import {
-	CONQUEST_DIFFICULTIES,
+	type AccountProgression,
+	type ConquestClears,
+	isConquestClear,
+	normalizeConquestClears,
+	progressionAfterClear,
+} from "@/components/loadout-snapshots/utils/account-progression";
+import {
+	type ElementalSanctumLevels,
+	isElementalSanctumLevel,
+	normalizeElementalSanctumLevels,
+} from "@/components/loadout-snapshots/utils/elemental-sanctum";
+import {
 	type ConquestDifficulty,
 	DEFAULT_LOADOUT_SNAPSHOT_LEGENDARY_MONSTERLING_ID,
-	getLoadoutSnapshotConquestMaxLevel,
 	LOADOUT_SNAPSHOT_CONQUEST_BOSS_IDS,
 	LOADOUT_SNAPSHOT_ELEMENTS,
 	LOADOUT_SNAPSHOT_LEGENDARY_MONSTERLING_IDS,
@@ -20,7 +30,6 @@ import { nextBackupUpdatedAt } from "@/stores/backup-timestamp";
 import { type LoadoutOwned, normalizeLoadouts } from "@/stores/loadouts-slice";
 
 const LOADOUT_SNAPSHOT_TAG_VALUES = Object.values(LOADOUT_SNAPSHOT_TAGS);
-const CONQUEST_DIFFICULTY_VALUES = Object.values(CONQUEST_DIFFICULTIES);
 const LOADOUT_SNAPSHOT_ELEMENT_VALUES = Object.values(
 	LOADOUT_SNAPSHOT_ELEMENTS,
 );
@@ -30,6 +39,7 @@ export type ConquestSnapshotDetails = {
 	difficulty: ConquestDifficulty;
 	level: number;
 	clear_time: string;
+	score?: number;
 	boss_id?: LoadoutSnapshotConquestBossId;
 	res_element_ids?: LoadoutSnapshotElement[];
 };
@@ -44,9 +54,15 @@ export type LegendaryConquestSnapshotDetails = {
 	score: number;
 	res_element_ids?: LoadoutSnapshotElement[];
 };
+export type ElementalSanctumSnapshotDetails = {
+	element_id: LoadoutSnapshotElement;
+	level: number;
+	clear_time: string;
+};
 export type LoadoutSnapshotDetails =
 	| ConquestSnapshotDetails
 	| RiftSnapshotDetails
+	| ElementalSanctumSnapshotDetails
 	| LegendaryConquestSnapshotDetails;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -72,8 +88,11 @@ const normalizeLoadoutSnapshotResElements = (
 
 export const isValidLoadoutSnapshotClearTime = (
 	value: unknown,
+	tag?: LoadoutSnapshotTag,
 ): value is string =>
-	typeof value === "string" && /^\d{2}:[0-5]\d\.\d{2}$/.test(value);
+	typeof value === "string" &&
+	/^\d{2}:[0-5]\d\.\d{2}$/.test(value) &&
+	(tag !== LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM || value !== "00:00.00");
 
 /** Normalize category-specific metadata; invalid metadata is deliberately discarded. */
 export const normalizeLoadoutSnapshotDetails = (
@@ -81,19 +100,30 @@ export const normalizeLoadoutSnapshotDetails = (
 	value: unknown,
 ): LoadoutSnapshotDetails | null => {
 	if (!isRecord(value)) return null;
-	if (tag === LOADOUT_SNAPSHOT_TAGS.CONQUEST) {
-		const difficulty = value.difficulty;
-		const level = value.level;
+	if (tag === LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM) {
+		const elementId = value.element_id;
 		if (
-			!CONQUEST_DIFFICULTY_VALUES.includes(difficulty as ConquestDifficulty) ||
-			typeof level !== "number" ||
-			!Number.isInteger(level) ||
-			level < 1 ||
-			level >
-				getLoadoutSnapshotConquestMaxLevel(difficulty as ConquestDifficulty) ||
+			!LOADOUT_SNAPSHOT_ELEMENT_VALUES.includes(
+				elementId as LoadoutSnapshotElement,
+			) ||
+			!isElementalSanctumLevel(value.level) ||
+			!isValidLoadoutSnapshotClearTime(value.clear_time, tag)
+		)
+			return null;
+		return {
+			element_id: elementId as LoadoutSnapshotElement,
+			level: value.level,
+			clear_time: value.clear_time,
+		};
+	}
+	if (tag === LOADOUT_SNAPSHOT_TAGS.CONQUEST) {
+		const clear = { difficulty: value.difficulty, level: value.level };
+		if (
+			!isConquestClear(clear) ||
 			!isValidLoadoutSnapshotClearTime(value.clear_time)
 		)
 			return null;
+		const { difficulty, level } = clear;
 		const bossId = value.boss_id;
 		const normalizedBossId = LOADOUT_SNAPSHOT_CONQUEST_BOSS_IDS.includes(
 			bossId as never,
@@ -101,9 +131,10 @@ export const normalizeLoadoutSnapshotDetails = (
 			? (bossId as LoadoutSnapshotConquestBossId)
 			: undefined;
 		return {
-			difficulty: difficulty as ConquestDifficulty,
+			difficulty,
 			level,
 			clear_time: value.clear_time,
+			...(isNonnegativeInteger(value.score) ? { score: value.score } : {}),
 			...(normalizedBossId === undefined ? {} : { boss_id: normalizedBossId }),
 			res_element_ids: normalizeLoadoutSnapshotResElements(
 				value.res_element_ids,
@@ -178,6 +209,9 @@ export type LoadoutSnapshot = {
 
 export type LoadoutSnapshotsSlice = {
 	loadoutSnapshots: Record<string, LoadoutSnapshot>;
+	accountProgression: AccountProgression;
+	setConquestClears: (clears: ConquestClears) => void;
+	setElementalSanctumLevels: (levels: ElementalSanctumLevels) => void;
 	createLoadoutSnapshot: (input: {
 		loadoutId: string;
 		name: string;
@@ -268,6 +302,23 @@ export const createLoadoutSnapshotsSlice: StateCreator<
 	LoadoutSnapshotsSlice
 > = (set, get) => ({
 	loadoutSnapshots: {},
+	accountProgression: { conquest: {}, elemental_sanctum: {} },
+	setConquestClears: (clears) =>
+		set((state) => ({
+			accountProgression: {
+				...state.accountProgression,
+				conquest: normalizeConquestClears(clears),
+			},
+			backupUpdatedAt: nextBackupUpdatedAt(state.backupUpdatedAt),
+		})),
+	setElementalSanctumLevels: (levels) =>
+		set((state) => ({
+			accountProgression: {
+				...state.accountProgression,
+				elemental_sanctum: normalizeElementalSanctumLevels(levels),
+			},
+			backupUpdatedAt: nextBackupUpdatedAt(state.backupUpdatedAt),
+		})),
 	createLoadoutSnapshot: ({
 		loadoutId,
 		name,
@@ -330,6 +381,10 @@ export const createLoadoutSnapshotsSlice: StateCreator<
 		};
 		set((current) => ({
 			loadoutSnapshots: { ...current.loadoutSnapshots, [id]: snapshot },
+			accountProgression: progressionAfterClear(
+				current.accountProgression,
+				snapshotDetails,
+			),
 			backupUpdatedAt: nextBackupUpdatedAt(current.backupUpdatedAt),
 		}));
 		return id;
@@ -347,6 +402,11 @@ export const createLoadoutSnapshotsSlice: StateCreator<
 				tag === current.tag ? name : formatLoadoutSnapshotNameForTag(name, tag);
 			const details = normalizeLoadoutSnapshotDetails(tag, input.details);
 			return {
+				accountProgression: progressionAfterClear(
+					state.accountProgression,
+					details,
+					current.details,
+				),
 				loadoutSnapshots: {
 					...state.loadoutSnapshots,
 					[id]: {

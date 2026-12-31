@@ -3,7 +3,9 @@ import {
 	type LoadoutSnapshotTag,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
 
-const SNAPSHOT_TAG_PREFIX = /^(Conquest|Rift|Legendary Conquest|Others) - /;
+const SNAPSHOT_TAG_PREFIXES = Object.values(LOADOUT_SNAPSHOT_TAG_LABELS).map(
+	(label) => `${label} - `,
+);
 
 /** Trim the source loadout name for a newly-created snapshot. */
 export const formatNewLoadoutSnapshotName = (loadoutName: string): string =>
@@ -15,6 +17,9 @@ export const formatLoadoutSnapshotNameForTag = (
 	tag: LoadoutSnapshotTag,
 ): string => {
 	const trimmedName = name.trim();
-	const suffix = trimmedName.replace(SNAPSHOT_TAG_PREFIX, "");
+	const prefix = SNAPSHOT_TAG_PREFIXES.find((item) =>
+		trimmedName.startsWith(item),
+	);
+	const suffix = trimmedName.slice(prefix?.length ?? 0);
 	return `${LOADOUT_SNAPSHOT_TAG_LABELS[tag]} - ${suffix}`;
 };

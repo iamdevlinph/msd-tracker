@@ -4,8 +4,11 @@ import {
 	LOADOUT_SNAPSHOT_ELEMENTS,
 	LOADOUT_SNAPSHOT_TAGS,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
-import { useAppStore } from "@/stores/app-store";
-import { normalizeLoadoutSnapshots } from "@/stores/loadout-snapshots-slice";
+import { migrateAppStore, useAppStore } from "@/stores/app-store";
+import {
+	normalizeLoadoutSnapshotDetails,
+	normalizeLoadoutSnapshots,
+} from "@/stores/loadout-snapshots-slice";
 import {
 	emptyLoadoutCharacterSlot,
 	type LoadoutOwned,
@@ -337,5 +340,202 @@ describe("loadout snapshots store", () => {
 		expect(after.created_at).toBe(before.created_at);
 		expect(after.loadout).toEqual(before.loadout);
 		expect(useAppStore.getState().backupUpdatedAt).toBe(20);
+	});
+});
+
+describe("Elemental Sanctum progression", () => {
+	const iceClear = {
+		name: "Ice team",
+		tag: LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM,
+		details: { element_id: 3, level: 30, clear_time: "04:08.31" },
+	};
+
+	afterEach(() => {
+		vi.restoreAllMocks();
+		useAppStore.setState({
+			loadoutSnapshots: {},
+			accountProgression: { conquest: {}, elemental_sanctum: {} },
+		});
+	});
+
+	it("keeps each element's high independently of lower runs, snapshot edits and removal", () => {
+		vi.spyOn(Date, "now").mockReturnValue(10);
+		useAppStore.setState({ backupUpdatedAt: 10, loadouts: { team: loadout } });
+		const store = useAppStore.getState();
+		store.setElementalSanctumLevels({ 2: 9, 3: 27 });
+		expect(useAppStore.getState().backupUpdatedAt).toBe(11);
+
+		const id = store.createLoadoutSnapshot({
+			loadoutId: "team",
+			...iceClear,
+		}) as string;
+		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
+			{
+				2: 9,
+				3: 30,
+			},
+		);
+		expect(useAppStore.getState().backupUpdatedAt).toBe(12);
+		const lower = store.createLoadoutSnapshot({
+			loadoutId: "team",
+			...iceClear,
+			details: { ...iceClear.details, level: 25 },
+		}) as string;
+		expect(useAppStore.getState().accountProgression.elemental_sanctum[3]).toBe(
+			30,
+		);
+		store.updateLoadoutSnapshot(lower, {
+			...iceClear,
+			details: { ...iceClear.details, element_id: 2, level: 50 },
+		});
+		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
+			{
+				2: 50,
+				3: 30,
+			},
+		);
+		expect(useAppStore.getState().loadoutSnapshots[id].details).toEqual(
+			iceClear.details,
+		);
+		store.deleteLoadoutSnapshot(lower);
+		expect(useAppStore.getState().accountProgression.elemental_sanctum[2]).toBe(
+			50,
+		);
+		store.setElementalSanctumLevels({ 3: 27 });
+		store.updateLoadoutSnapshot(id, {
+			...iceClear,
+			notes: "Frosty Glass Sheet",
+		});
+		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
+			{ 3: 27 },
+		);
+		store.resetLoadoutSnapshots();
+		expect(useAppStore.getState().loadoutSnapshots).toEqual({});
+		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
+			{ 3: 27 },
+		);
+		expect(useAppStore.getState().backupUpdatedAt).toBe(18);
+	});
+
+	it("requires a supported element, a cleared level and a real elapsed time", () => {
+		for (const invalid of [
+			{ level: 0 },
+			{ level: 51 },
+			{ level: 4.5 },
+			{ element_id: 6 },
+			{ clear_time: "00:00.00" },
+			{ clear_time: "02:70.10" },
+			{ clear_time: undefined },
+		]) {
+			expect(
+				normalizeLoadoutSnapshotDetails(iceClear.tag, {
+					...iceClear.details,
+					...invalid,
+				}),
+			).toBeNull();
+		}
+		expect(
+			normalizeLoadoutSnapshotDetails(iceClear.tag, {
+				...iceClear.details,
+				level: 1,
+				score: 20,
+			}),
+		).toEqual({ ...iceClear.details, level: 1 });
+	});
+});
+
+it("preserves optional Conquest scores, including zero, without losing legacy details", () => {
+	const details = {
+		difficulty: "abyss",
+		level: 10,
+		clear_time: "02:35.46",
+		boss_id: 38,
+		res_element_ids: [],
+	};
+	for (const score of [0, 12_345_678]) {
+		expect(
+			normalizeLoadoutSnapshotDetails("conquest", { ...details, score }),
+		).toEqual({ ...details, score });
+	}
+	for (const score of [undefined, -1, 0.5]) {
+		expect(
+			normalizeLoadoutSnapshotDetails("conquest", { ...details, score }),
+		).toEqual(details);
+	}
+});
+
+describe("Conquest account progression", () => {
+	const record = (boss_id: number, difficulty: string, level: number) => ({
+		loadoutId: "team",
+		name: "Conquest clear",
+		tag: LOADOUT_SNAPSHOT_TAGS.CONQUEST,
+		details: {
+			boss_id,
+			difficulty,
+			level,
+			clear_time: "02:35.46",
+			score: 1200,
+		},
+	});
+	it("seeds prior clears by boss once and respects later manual corrections", () => {
+		const old = (boss: number, difficulty: string, level: number) => ({
+			...record(boss, difficulty, level),
+			created_at: 5,
+			loadout,
+		});
+		const legacy = {
+			backupUpdatedAt: 100,
+			loadoutSnapshots: {
+				normal: old(38, "normal", 15),
+				hard: old(38, "awakened", 3),
+				lower: old(38, "raging", 10),
+				lowerLevel: old(38, "awakened", 1),
+				other: old(192, "void", 6),
+				missing: old(777, "abyss", 10),
+			},
+		};
+		const migrated = migrateAppStore(legacy);
+		expect(migrated.accountProgression.conquest).toEqual({
+			38: { difficulty: "awakened", level: 3 },
+			192: { difficulty: "void", level: 6 },
+		});
+		expect(migrated.backupUpdatedAt).toBe(100);
+		const corrected = {
+			...legacy,
+			accountProgression: {
+				conquest: {
+					38: { difficulty: "normal", level: 12 },
+					67: { difficulty: "abyss", level: 11 },
+					192: { difficulty: "unknown", level: 1 },
+				},
+				elemental_sanctum: {},
+			},
+		};
+		expect(migrateAppStore(corrected).accountProgression.conquest).toEqual({
+			38: { difficulty: "normal", level: 12 },
+		});
+	});
+	it("advances on a harder clear or higher same-tier level, including edits, without lowering on delete or reset", () => {
+		useAppStore.setState({
+			loadouts: { team: loadout },
+			loadoutSnapshots: {},
+			accountProgression: { conquest: {}, elemental_sanctum: { 3: 30 } },
+		});
+		const store = useAppStore.getState();
+		store.createLoadoutSnapshot(record(38, "normal", 15));
+		const id = store.createLoadoutSnapshot(record(38, "raging", 2)) as string;
+		store.createLoadoutSnapshot(record(192, "abyss", 4));
+		store.updateLoadoutSnapshot(id, record(38, "raging", 5));
+		store.createLoadoutSnapshot(record(38, "raging", 3));
+		store.createLoadoutSnapshot(record(38, "normal", 15));
+		store.deleteLoadoutSnapshot(id);
+		store.resetLoadoutSnapshots();
+		expect(useAppStore.getState().accountProgression).toEqual({
+			conquest: {
+				38: { difficulty: "raging", level: 5 },
+				192: { difficulty: "abyss", level: 4 },
+			},
+			elemental_sanctum: { 3: 30 },
+		});
 	});
 });

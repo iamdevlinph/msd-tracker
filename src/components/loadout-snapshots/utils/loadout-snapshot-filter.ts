@@ -33,7 +33,8 @@ export const matchesLoadoutSnapshotFilters = (
 		return false;
 
 	if (
-		filters.tag === LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST &&
+		(filters.tag === LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST ||
+			filters.tag === LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM) &&
 		filters.selectedElementIds.length > 0
 	) {
 		if (

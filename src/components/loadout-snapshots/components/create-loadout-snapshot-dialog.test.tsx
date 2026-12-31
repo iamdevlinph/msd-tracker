@@ -7,6 +7,7 @@ import {
 	waitFor,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { useAppStore } from "@/stores/app-store";
 import { emptyLoadoutCharacterSlot } from "@/stores/loadouts-slice";
 import {
 	CreateLoadoutSnapshotDialog,
@@ -193,14 +194,140 @@ describe("CreateLoadoutSnapshotDialog", () => {
 			fireEvent.keyDown(clearTime, { key: digit });
 		expect(clearTime.value).toBe("12:34.56");
 
+		const score = screen.getByLabelText("Score (optional)");
+		fireEvent.change(score, { target: { value: "12345678" } });
 		fireEvent.click(save);
 		expect(onSubmit).toHaveBeenCalledWith(
 			expect.objectContaining({
 				details: expect.objectContaining({
 					boss_id: 192,
+					score: 12_345_678,
 					clear_time: "12:34.56",
 				}),
 			}),
+		);
+	});
+
+	it("defaults to each boss's saved clear only for new snapshots, with editable difficulty and level", () => {
+		window.HTMLElement.prototype.scrollIntoView = vi.fn();
+		useAppStore.setState({
+			accountProgression: {
+				conquest: {
+					38: { difficulty: "normal", level: 15 },
+					192: { difficulty: "void", level: 7 },
+				},
+				elemental_sanctum: {},
+			},
+		});
+		const onCreate = vi.fn();
+		render(
+			<CreateLoadoutSnapshotDialog
+				loadout={{
+					id: "team",
+					name: "Team",
+					characters: [
+						emptyLoadoutCharacterSlot(),
+						emptyLoadoutCharacterSlot(),
+						emptyLoadoutCharacterSlot(),
+					],
+				}}
+				onOpenChange={vi.fn()}
+				onCreate={onCreate}
+			/>,
+		);
+		const pick = (name: string, option: RegExp) => {
+			fireEvent.keyDown(screen.getByRole("combobox", { name }), {
+				key: "ArrowDown",
+			});
+			fireEvent.click(screen.getByRole("option", { name: option }));
+		};
+		pick("Snapshot tag", /^Conquest$/);
+		pick("Boss", /Custos/);
+		const difficulty = screen.getByRole("combobox", { name: "Difficulty" });
+		const level = screen.getByRole("combobox", { name: "Level" });
+		expect(difficulty.textContent).toBe("Normal");
+		expect(level.textContent).toBe("15");
+		pick("Boss", /The Great Unknown/);
+		expect(difficulty.textContent).toBe("Void");
+		expect(level.textContent).toBe("7");
+		expect(screen.getByText("Highest clear · Void Lv. 7")).toBeTruthy();
+		expect(screen.queryByText("Highest clear · Normal Lv. 15")).toBeNull();
+		pick("Difficulty", /^Abyss$/);
+		pick("Level", /^2$/);
+		expect(
+			screen.getByLabelText<HTMLInputElement>("Score (optional)").value,
+		).toBe("");
+		fireEvent.click(screen.getByRole("button", { name: "Create snapshot" }));
+		expect(onCreate).toHaveBeenCalledWith("Team", "conquest", "", {
+			boss_id: 192,
+			difficulty: "abyss",
+			level: 2,
+			res_element_ids: [],
+			clear_time: "00:00.00",
+		});
+	});
+	it("records the cleared Sanctum level, requires time, and shows the selected element's high", () => {
+		window.HTMLElement.prototype.scrollIntoView = vi.fn();
+		useAppStore.setState({
+			accountProgression: { conquest: {}, elemental_sanctum: { 2: 9, 3: 27 } },
+		});
+		const onCreate = vi.fn();
+		render(
+			<CreateLoadoutSnapshotDialog
+				loadout={{
+					id: "ice",
+					name: "Ice team",
+					characters: [
+						emptyLoadoutCharacterSlot(),
+						emptyLoadoutCharacterSlot(),
+						emptyLoadoutCharacterSlot(),
+					],
+				}}
+				onOpenChange={vi.fn()}
+				onCreate={onCreate}
+			/>,
+		);
+		fireEvent.keyDown(screen.getByRole("combobox", { name: "Snapshot tag" }), {
+			key: "ArrowDown",
+		});
+		fireEvent.click(screen.getByRole("option", { name: "Elemental Sanctum" }));
+		expect(screen.queryByLabelText(/Score|Difficulty|RES Element/)).toBeNull();
+		const save = screen.getByRole("button", { name: "Create snapshot" });
+		expect(save.hasAttribute("disabled")).toBe(true);
+		fireEvent.click(screen.getByRole("button", { name: "Ice icon" }));
+		expect(screen.getByText("Frozen Tundra")).toBeTruthy();
+		expect(screen.getByText(/Highest clear · Lv. 27/)).toBeTruthy();
+		const level = screen.getByRole("combobox", { name: "Element level" });
+		expect(level.textContent).toBe("27");
+		fireEvent.click(screen.getByRole("button", { name: "Fire icon" }));
+		expect(level.textContent).toBe("9");
+		fireEvent.click(screen.getByRole("button", { name: "Wind icon" }));
+		expect(level.textContent).toBe("Select a level");
+		fireEvent.click(screen.getByRole("button", { name: "Ice icon" }));
+		expect(level.textContent).toBe("27");
+		fireEvent.keyDown(level, { key: "ArrowDown" });
+		expect(screen.getAllByRole("option")).toHaveLength(50);
+		fireEvent.click(screen.getByRole("option", { name: "30" }));
+		expect(screen.getByText("New highest level")).toBeTruthy();
+		expect(save.hasAttribute("disabled")).toBe(true);
+		fireEvent.paste(screen.getByLabelText("Clear time"), {
+			clipboardData: { getData: () => "04:08.31" },
+		});
+		fireEvent.change(screen.getByRole("textbox", { name: /^Notes/ }), {
+			target: { value: "Frosty Glass Sheet Lv. 2" },
+		});
+		fireEvent.click(save);
+		expect(onCreate).toHaveBeenCalledWith(
+			"Ice team",
+			"elemental_sanctum",
+			"Frosty Glass Sheet Lv. 2",
+			{ element_id: 3, level: 30, clear_time: "04:08.31" },
+		);
+		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
+			{
+				2: 9,
+				3: 27,
+			},
 		);
 	});
 

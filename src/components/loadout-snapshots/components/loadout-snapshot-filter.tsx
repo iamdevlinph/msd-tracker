@@ -3,13 +3,12 @@ import { XIcon } from "lucide-react";
 import { ConquestDifficultySelect } from "@/components/loadout-snapshots/components/conquest-difficulty-select";
 import {
 	LOADOUT_SNAPSHOT_CONQUEST_BOSS_IDS,
-	LOADOUT_SNAPSHOT_ELEMENTS,
+	LOADOUT_SNAPSHOT_ELEMENT_OPTIONS,
 	LOADOUT_SNAPSHOT_LEGENDARY_MONSTERLING_IDS,
 	LOADOUT_SNAPSHOT_SORTS,
 	LOADOUT_SNAPSHOT_TAG_LABELS,
 	LOADOUT_SNAPSHOT_TAGS,
 	type LoadoutSnapshotConquestBossId,
-	type LoadoutSnapshotElement,
 	type LoadoutSnapshotLegendaryMonsterlingId,
 	type LoadoutSnapshotSort,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
@@ -35,6 +34,8 @@ import {
 } from "@/components/ui/select";
 import { ELEMENTS_DATA } from "@/data/elements/ELEMENTS_DATA";
 import { MONSTERLINGS_DATA } from "@/data/monsterlings/MONSTERLINGS_DATA";
+import { useAppStore } from "@/stores/app-store";
+import { SnapshotProgressionDialog } from "./snapshot-progression-dialog";
 
 const SORT_OPTIONS: { label: string; value: LoadoutSnapshotSort }[] = [
 	{ label: "Name: A–Z", value: LOADOUT_SNAPSHOT_SORTS.NAME_ASC },
@@ -80,9 +81,13 @@ export const LoadoutSnapshotFilter = ({
 	onSortChange,
 	onClear,
 }: LoadoutSnapshotFilterProps) => {
-	const isLegendaryConquest =
-		filters.tag === LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST;
-	const isConquest = filters.tag === LOADOUT_SNAPSHOT_TAGS.CONQUEST;
+	const { tag } = filters;
+	const isLegendaryConquest = tag === LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST;
+	const isSanctum = tag === LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM;
+	const levels = useAppStore(
+		(state) => state.accountProgression.elemental_sanctum,
+	);
+	const isConquest = tag === LOADOUT_SNAPSHOT_TAGS.CONQUEST;
 	const selectedLegendaryMonsterling =
 		filters.selectedMonsterlingId === null
 			? null
@@ -101,7 +106,7 @@ export const LoadoutSnapshotFilter = ({
 					{TAG_OPTIONS.map(({ label, value }) => (
 						<FilterToggleButton
 							key={value}
-							isSelected={filters.tag === value}
+							isSelected={tag === value}
 							type="button"
 							onClick={() =>
 								onFiltersChange({
@@ -119,101 +124,107 @@ export const LoadoutSnapshotFilter = ({
 					))}
 				</FilterButtonGroup>
 				{isLegendaryConquest && (
-					<>
-						<Select
-							value={
-								filters.selectedMonsterlingId === null
-									? ALL_LEGENDARY_MONSTERLINGS
-									: String(filters.selectedMonsterlingId)
-							}
-							onValueChange={(value) =>
-								onFiltersChange({
-									...filters,
-									selectedMonsterlingId:
-										value === ALL_LEGENDARY_MONSTERLINGS
-											? null
-											: (Number(
-													value,
-												) as LoadoutSnapshotLegendaryMonsterlingId),
-								})
-							}
+					<Select
+						value={
+							filters.selectedMonsterlingId === null
+								? ALL_LEGENDARY_MONSTERLINGS
+								: String(filters.selectedMonsterlingId)
+						}
+						onValueChange={(value) =>
+							onFiltersChange({
+								...filters,
+								selectedMonsterlingId:
+									value === ALL_LEGENDARY_MONSTERLINGS
+										? null
+										: (Number(value) as LoadoutSnapshotLegendaryMonsterlingId),
+							})
+						}
+					>
+						<SelectTrigger
+							aria-label="Filter loadout snapshots by Monsterling"
+							className="min-w-40"
 						>
-							<SelectTrigger
-								aria-label="Filter loadout snapshots by Monsterling"
-								className="min-w-40"
-							>
-								<SelectValue>
-									{selectedLegendaryMonsterling ? (
-										<>
-											<img
-												src={selectedLegendaryMonsterling.image}
-												width="24"
-												height="24"
-												alt={`${selectedLegendaryMonsterling.name} icon`}
-											/>
-											{selectedLegendaryMonsterling.name}
-										</>
-									) : (
-										"All Monsterlings"
-									)}
-								</SelectValue>
-							</SelectTrigger>
-							<SelectContent>
-								<SelectItem value={ALL_LEGENDARY_MONSTERLINGS}>
-									All Monsterlings
-								</SelectItem>
-								{LEGENDARY_MONSTERLING_OPTIONS.map((option) => (
-									<SelectItem key={option.value} value={String(option.value)}>
+							<SelectValue>
+								{selectedLegendaryMonsterling ? (
+									<>
 										<img
-											src={option.image}
+											src={selectedLegendaryMonsterling.image}
 											width="24"
 											height="24"
-											alt={`${option.name} icon`}
+											alt={`${selectedLegendaryMonsterling.name} icon`}
 										/>
-										{option.name}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
-						<FilterButtonGroup aria-label="Filter loadout snapshots by element">
-							{Object.values(ELEMENTS_DATA)
-								.filter(
-									({ id, hide }) =>
-										!hide &&
-										Object.values(LOADOUT_SNAPSHOT_ELEMENTS).includes(
-											id as LoadoutSnapshotElement,
-										),
-								)
-								.map(({ id, image, element }) => (
-									<FilterToggleButton
-										key={id}
-										type="button"
-										isSelected={filters.selectedElementIds.includes(
-											id as LoadoutSnapshotElement,
-										)}
-										aria-label={element}
-										title={element}
-										onClick={() =>
-											onFiltersChange({
-												...filters,
-												selectedElementIds: toggleValue(
-													filters.selectedElementIds,
-													id as LoadoutSnapshotElement,
-												),
-											})
-										}
-									>
-										<img
-											src={image}
-											width="25"
-											height="25"
-											alt={`${element} icon`}
-										/>
-									</FilterToggleButton>
-								))}
-						</FilterButtonGroup>
-					</>
+										{selectedLegendaryMonsterling.name}
+									</>
+								) : (
+									"All Monsterlings"
+								)}
+							</SelectValue>
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value={ALL_LEGENDARY_MONSTERLINGS}>
+								All Monsterlings
+							</SelectItem>
+							{LEGENDARY_MONSTERLING_OPTIONS.map((option) => (
+								<SelectItem key={option.value} value={String(option.value)}>
+									<img
+										src={option.image}
+										width="24"
+										height="24"
+										alt={`${option.name} icon`}
+									/>
+									{option.name}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
 				)}
+				{(isLegendaryConquest || isSanctum) && (
+					<FilterButtonGroup aria-label="Filter loadout snapshots by element">
+						{LOADOUT_SNAPSHOT_ELEMENT_OPTIONS.map(
+							({ value: id, label: element }) => (
+								<FilterToggleButton
+									key={id}
+									type="button"
+									isSelected={filters.selectedElementIds.includes(id)}
+									aria-label={element}
+									aria-description={
+										isSanctum
+											? `Highest clear ${levels[id] ?? "not set"}`
+											: undefined
+									}
+									title={
+										isSanctum
+											? `${element} · Highest clear ${levels[id] ?? "not set"}`
+											: element
+									}
+									className={isSanctum ? "gap-1 px-2 sm:px-3" : undefined}
+									onClick={() =>
+										onFiltersChange({
+											...filters,
+											selectedElementIds: toggleValue(
+												filters.selectedElementIds,
+												id,
+											),
+										})
+									}
+								>
+									<img
+										src={ELEMENTS_DATA[id].image}
+										width="25"
+										height="25"
+										alt={`${element} icon`}
+									/>
+									{isSanctum && (
+										<span className="text-xs tabular-nums">
+											{levels[id] ?? "—"}
+										</span>
+									)}
+								</FilterToggleButton>
+							),
+						)}
+					</FilterButtonGroup>
+				)}
+
 				{isConquest && (
 					<>
 						<FilterButtonGroup aria-label="Filter loadout snapshots by boss">
@@ -256,6 +267,7 @@ export const LoadoutSnapshotFilter = ({
 						/>
 					</>
 				)}
+				{(isSanctum || isConquest) && <SnapshotProgressionDialog tag={tag} />}
 				<ButtonGroup aria-label="Sort loadout snapshots">
 					<SortSelect
 						ariaLabel="Sort loadout snapshots"

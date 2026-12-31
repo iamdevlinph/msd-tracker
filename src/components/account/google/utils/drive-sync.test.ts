@@ -72,6 +72,7 @@ describe("Drive Monsterling backups", () => {
 			monsterlingLinkChainLevels: {},
 			monsterlingLinkChainPinnedIds: [],
 			loadoutSnapshots: {},
+			accountProgression: { conquest: {}, elemental_sanctum: {} },
 			loadoutCardPreferences: { showArtifactsAndEquipment: true },
 			checklistTasks: {},
 			checklistCompletions: {},
@@ -605,6 +606,7 @@ describe("Drive Monsterling backups", () => {
 		expect(downloaded?.monsterlingLinkChainLevels).toEqual({ 67: 4 });
 		expect(downloaded?.monsterlingLinkChainPinnedIds).toEqual([67]);
 		expect(downloaded?.loadoutSnapshots).toEqual({});
+		expect(downloaded?.accountProgression.elemental_sanctum).toEqual({});
 		expect(downloaded?.loadoutCardPreferences).toEqual({
 			showArtifactsAndEquipment: true,
 		});
@@ -777,9 +779,36 @@ describe("Drive Monsterling backups", () => {
 	});
 
 	it("applies the exact remote conflict snapshot without uploading it", async () => {
-		useAppStore.setState({ backupUpdatedAt: 10, checklistTasks: {} });
+		useAppStore.setState({
+			backupUpdatedAt: 10,
+			checklistTasks: {},
+			accountProgression: { conquest: {}, elemental_sanctum: { 2: 9, 3: 27 } },
+		});
 		const remoteBackup = {
 			backupUpdatedAt: 20,
+			accountProgression: { elemental_sanctum: { 3: 30, 5: 65 } },
+			loadoutSnapshots: {
+				ice: {
+					name: "Ice clear",
+					tag: "elemental_sanctum",
+					created_at: 2,
+					loadout: { characters: [] },
+					details: { element_id: 3, level: 30, clear_time: "04:08.31" },
+				},
+				boss: {
+					name: "Conquest",
+					tag: "conquest",
+					created_at: 1,
+					loadout: { characters: [] },
+					details: {
+						boss_id: 38,
+						difficulty: "normal",
+						level: 1,
+						clear_time: "01:23.45",
+						score: 12345678,
+					},
+				},
+			},
 			loadoutPreviewPreferences: {
 				hideEquipment: false,
 				hideStatValues: false,
@@ -819,8 +848,28 @@ describe("Drive Monsterling backups", () => {
 		await initSync();
 		expect(useAppStore.getState().syncConflict).not.toBeNull();
 
+		expect(
+			useAppStore.getState().syncConflict?.local.metadata.accountProgression
+				?.elemental_sanctum,
+		).toEqual({ 2: 9, 3: 27 });
+		expect(
+			useAppStore.getState().syncConflict?.remote.metadata.accountProgression
+				?.elemental_sanctum,
+		).toEqual({ 3: 30 });
 		await resolveSyncConflict("remote");
 
+		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
+			{ 3: 30 },
+		);
+		expect(useAppStore.getState().accountProgression.conquest).toEqual({
+			38: { difficulty: "normal", level: 1 },
+		});
+		expect(useAppStore.getState().loadoutSnapshots.ice.details).toEqual(
+			remoteBackup.loadoutSnapshots.ice.details,
+		);
+		expect(useAppStore.getState().loadoutSnapshots.boss.details).toMatchObject({
+			score: 12345678,
+		});
 		expect(useAppStore.getState().backupUpdatedAt).toBe(20);
 		expect(useAppStore.getState().loadoutPreviewPreferences).toEqual({
 			hideEquipment: false,
@@ -884,7 +933,13 @@ describe("Drive Monsterling backups", () => {
 	}, 12000);
 
 	it("reports the upload lifecycle when keeping local conflict data", async () => {
-		useAppStore.setState({ backupUpdatedAt: 10 });
+		useAppStore.setState({
+			backupUpdatedAt: 10,
+			accountProgression: {
+				conquest: { 38: { difficulty: "raging", level: 5 } },
+				elemental_sanctum: { 3: 41 },
+			},
+		});
 		const remoteBackup = {
 			backupUpdatedAt: 20,
 			monsterCodexCompleted: [],
@@ -904,6 +959,12 @@ describe("Drive Monsterling backups", () => {
 
 		await initSync();
 		await resolveSyncConflict("local");
+		const uploaded = JSON.parse(String(driveFetch.mock.calls[2]?.[1]?.body));
+		expect(uploaded.accountProgression.conquest).toEqual({
+			38: { difficulty: "raging", level: 5 },
+		});
+		expect(uploaded.accountProgression.elemental_sanctum).toEqual({ 3: 41 });
+		expect(uploaded).not.toHaveProperty("syncConflict");
 
 		expect(toast.loading).toHaveBeenCalledWith("Uploading data", {
 			id: "google-drive-sync",

@@ -138,7 +138,7 @@ export const AccountPage = () => {
 							Clear Loadouts
 						</ClearDataButton>
 						<ClearDataButton
-							description="This permanently clears your loadout snapshots and cannot be undone."
+							description="This permanently clears your loadout snapshots and cannot be undone. Your Conquest and Elemental Sanctum records will be kept."
 							onConfirm={() => {
 								resetLoadoutSnapshots();
 								ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOTS_RESET);

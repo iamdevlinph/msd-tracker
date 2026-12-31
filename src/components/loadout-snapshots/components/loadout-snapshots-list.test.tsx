@@ -57,6 +57,7 @@ describe("LoadoutSnapshotsList", () => {
 		event.mockClear();
 		copyImage.mockClear();
 		useAppStore.setState({
+			accountProgression: { conquest: {}, elemental_sanctum: {} },
 			loadoutSnapshots: {
 				older: {
 					...snapshot("older", "Alpha clear", "conquest", 1_000),
@@ -157,6 +158,157 @@ describe("LoadoutSnapshotsList", () => {
 		expect(metadata?.children[2]?.textContent).toBe("");
 	});
 
+	it.each([
+		{
+			name: "Ice clear",
+			tag: "elemental_sanctum",
+			details: { element_id: 3, level: 30, clear_time: "04:08.31" },
+			expected: ["Frozen Tundra", "30", "04:08.31"],
+		},
+		{
+			name: "Boss clear",
+			tag: "conquest",
+			details: {
+				boss_id: 38,
+				difficulty: "normal",
+				level: 10,
+				clear_time: "02:35.46",
+				score: 12_345_678,
+			},
+			expected: ["Score", "12,345,678"],
+		},
+	] as const)("shows $tag results on cards, previews and copied images", async ({
+		name,
+		tag,
+		details,
+		expected,
+	}) => {
+		useAppStore.setState({
+			loadoutSnapshots: {
+				saved: { ...snapshot("saved", name, tag, 1), details },
+			},
+			accountProgression: { conquest: {}, elemental_sanctum: { 3: 41 } },
+		});
+		render(<LoadoutSnapshotsList />);
+		for (const value of expected) expect(screen.getByText(value)).toBeTruthy();
+		if (tag === "elemental_sanctum") {
+			expect(screen.getByAltText("Ice icon")).toBeTruthy();
+			expect(screen.queryByText("Score")).toBeNull();
+		}
+		fireEvent.click(
+			screen.getByRole("button", { name: `Preview ${name} snapshot row` }),
+		);
+		const preview = within(screen.getByRole("dialog", { name }));
+		for (const value of expected) expect(preview.getByText(value)).toBeTruthy();
+		fireEvent.click(
+			preview.getByRole("button", { name: `Copy ${name} image` }),
+		);
+		await waitFor(() => expect(copyImage).toHaveBeenCalledOnce());
+		const image = within(copyImage.mock.calls[0][1] as HTMLElement);
+		for (const value of expected) expect(image.getByText(value)).toBeTruthy();
+	});
+
+	it("filters Sanctum clears by one or more elements and clears selections on a tag switch", () => {
+		const sanctum = (name: string, element_id: 2 | 3 | 4): LoadoutSnapshot => ({
+			...snapshot(name, name, "elemental_sanctum", 1),
+			details: { element_id, level: 12, clear_time: "01:30.00" },
+		});
+		useAppStore.setState({
+			loadoutSnapshots: {
+				fire: sanctum("Fire run", 2),
+				ice: sanctum("Ice run", 3),
+				lightning: sanctum("Lightning run", 4),
+			},
+		});
+		render(<LoadoutSnapshotsList />);
+		const tag = screen.getByRole("button", { name: "Elemental Sanctum" });
+		fireEvent.click(tag);
+		expect(
+			screen.queryByRole("combobox", { name: /by Monsterling|by Difficulty/ }),
+		).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Ice" }));
+		expect(screen.queryByText("Fire run")).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Fire" }));
+		expect(screen.getByText("Ice run")).toBeTruthy();
+		expect(screen.getByText("Fire run")).toBeTruthy();
+		expect(screen.queryByText("Lightning run")).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "All tags" }));
+		fireEvent.click(tag);
+		expect(screen.getByText("Lightning run")).toBeTruthy();
+	});
+
+	it("corrects a Conquest record independently of existing snapshots", async () => {
+		useAppStore.setState({
+			accountProgression: {
+				conquest: { 38: { difficulty: "normal", level: 15 } },
+				elemental_sanctum: { 3: 27 },
+			},
+		});
+		render(<LoadoutSnapshotsList />);
+		fireEvent.click(screen.getByRole("button", { name: "Conquest" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Edit highest levels" }),
+		);
+		fireEvent.keyDown(
+			screen.getByRole("combobox", { name: "Custos highest difficulty" }),
+			{ key: "ArrowDown" },
+		);
+		fireEvent.click(screen.getByRole("option", { name: "Abyss" }));
+		expect(
+			screen.getByRole("combobox", { name: "Custos highest level" })
+				.textContent,
+		).toBe("10");
+		fireEvent.click(screen.getByRole("button", { name: "Save levels" }));
+		await waitFor(() =>
+			expect(useAppStore.getState().accountProgression).toEqual({
+				conquest: { 38: { difficulty: "abyss", level: 10 } },
+				elemental_sanctum: { 3: 27 },
+			}),
+		);
+		expect(event).toHaveBeenCalledWith("conquest_clears_update");
+		fireEvent.click(screen.getByRole("button", { name: "Edit Alpha clear" }));
+		expect(
+			screen.getByRole("combobox", { name: "Difficulty" }).textContent,
+		).toBe("Normal");
+		expect(screen.getByRole("combobox", { name: "Level" }).textContent).toBe(
+			"1",
+		);
+	});
+	it("edits highest levels independently of snapshots and only on save", async () => {
+		useAppStore.setState({
+			accountProgression: { conquest: {}, elemental_sanctum: { 2: 9, 3: 41 } },
+			loadoutSnapshots: {},
+		});
+		render(<LoadoutSnapshotsList />);
+		fireEvent.click(screen.getByRole("button", { name: "Elemental Sanctum" }));
+		const edit = screen.getByRole("button", { name: "Edit highest levels" });
+		fireEvent.click(edit);
+		const ice = screen.getByRole("combobox", { name: "Ice highest level" });
+		expect(ice.textContent).toBe("41");
+		fireEvent.keyDown(ice, { key: "ArrowDown" });
+		fireEvent.click(screen.getByRole("option", { name: "30" }));
+		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
+			{
+				2: 9,
+				3: 41,
+			},
+		);
+		fireEvent.click(screen.getByRole("button", { name: "Save levels" }));
+		await waitFor(() =>
+			expect(
+				useAppStore.getState().accountProgression.elemental_sanctum,
+			).toEqual({
+				2: 9,
+				3: 30,
+			}),
+		);
+		expect(event).toHaveBeenCalledWith("elemental_sanctum_levels_update");
+		expect(screen.getByRole("button", { name: "Ice" }).textContent).toContain(
+			"30",
+		);
+		expect(useAppStore.getState().loadoutSnapshots).toEqual({});
+	});
+
 	it("shows the Legendary Monsterling in rows, previews, and exports", async () => {
 		useAppStore.setState({
 			loadoutSnapshots: {
@@ -229,6 +381,7 @@ describe("LoadoutSnapshotsList", () => {
 					"legendary_conquest",
 					3,
 				),
+				sanctum: snapshot("sanctum", "Sanctum clear", "elemental_sanctum", 5),
 				others: snapshot("others", "Other clear", "others", 4),
 			},
 		});
@@ -245,6 +398,7 @@ describe("LoadoutSnapshotsList", () => {
 			"Conquest",
 			"Rift",
 			"Legendary Conquest",
+			"Elemental Sanctum",
 			"Others",
 		]);
 		expect(screen.getAllByRole("combobox")).toHaveLength(2);
@@ -253,6 +407,7 @@ describe("LoadoutSnapshotsList", () => {
 			["Conquest", "Conquest clear"],
 			["Rift", "Rift clear"],
 			["Legendary Conquest", "Legendary clear"],
+			["Elemental Sanctum", "Sanctum clear"],
 			["Others", "Other clear"],
 		] as const) {
 			fireEvent.click(within(tagGroup).getByRole("button", { name: label }));

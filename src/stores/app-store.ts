@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import { persist, subscribeWithSelector } from "zustand/middleware";
 import { normalizeChecklistPersistedState } from "@/components/checklist/utils/checklist-persistence";
+import {
+	type AccountProgression,
+	normalizeAccountProgression,
+} from "@/components/loadout-snapshots/utils/account-progression";
 import { consolidateMonsterlingLinkChainLevels } from "@/components/monsterlings/components/monsterling-link-chain-utils";
 import {
 	type ArtifactsOwnedSlice,
@@ -64,6 +68,7 @@ export type StoreState = {
 				monsterlingsOwned: number;
 				loadouts: number;
 				snapshots?: number;
+				accountProgression?: AccountProgression;
 				codexCompleted: number;
 				codexFavorites: number;
 				linkChainsUpgraded: number;
@@ -81,6 +86,7 @@ export type StoreState = {
 				monsterlingsOwned: number;
 				loadouts: number;
 				snapshots?: number;
+				accountProgression?: AccountProgression;
 				codexCompleted: number;
 				codexFavorites: number;
 				linkChainsUpgraded: number;
@@ -134,6 +140,7 @@ export const migrateAppStore = (persistedState: unknown) => {
 		logout: _logout,
 		...durableState
 	} = state;
+	const loadoutSnapshots = normalizeLoadoutSnapshots(state.loadoutSnapshots);
 	return {
 		...durableState,
 		loadouts: normalizeLoadouts(state.loadouts),
@@ -144,7 +151,11 @@ export const migrateAppStore = (persistedState: unknown) => {
 			state.loadoutPreviewPreferences,
 		),
 		showEquipmentSetNames: state.showEquipmentSetNames === true,
-		loadoutSnapshots: normalizeLoadoutSnapshots(state.loadoutSnapshots),
+		loadoutSnapshots,
+		accountProgression: normalizeAccountProgression(
+			state.accountProgression,
+			loadoutSnapshots,
+		),
 		navigationPreferences: normalizeNavigationPreferences(
 			state.navigationPreferences,
 		),
@@ -190,7 +201,7 @@ export const useAppStore = create<StoreState>()(
 			}),
 			{
 				name: "msd-tracker",
-				version: 11,
+				version: 12,
 				migrate: migrateAppStore,
 				partialize: (state) => {
 					const {

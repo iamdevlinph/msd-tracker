@@ -1,3 +1,4 @@
+import { ELEMENTAL_SANCTUM_DUNGEONS } from "@/components/loadout-snapshots/utils/elemental-sanctum";
 import {
 	CONQUEST_DIFFICULTY_LABELS,
 	LOADOUT_SNAPSHOT_ELEMENT_LABELS,
@@ -40,6 +41,15 @@ const ResElementMetadata = ({
 			</span>
 		</span>
 	) : null;
+
+const SnapshotScore = ({ score }: { score: number }) => (
+	<>
+		<span>Score</span>{" "}
+		<span className="font-semibold text-foreground tabular-nums">
+			{score.toLocaleString("en-US")}
+		</span>
+	</>
+);
 
 const ConquestSnapshotMetadata = ({
 	details,
@@ -87,6 +97,11 @@ const ConquestSnapshotMetadata = ({
 				{details.clear_time}
 			</span>
 		</div>
+		{details.score !== undefined && (
+			<div className="col-span-full inline-flex flex-wrap items-center gap-1">
+				<SnapshotScore score={details.score} />
+			</div>
+		)}
 	</div>
 );
 
@@ -113,9 +128,22 @@ export const LoadoutSnapshotMetadata = ({
 						{MONSTERLINGS_DATA[details.monsterling_id].name}
 					</span>
 				) : null}
+				{details && "element_id" in details && "level" in details && (
+					<span className="inline-flex items-center gap-1 font-semibold text-foreground">
+						<img
+							src={ELEMENTS_DATA[details.element_id].image}
+							width="16"
+							height="16"
+							alt={`${LOADOUT_SNAPSHOT_ELEMENT_LABELS[details.element_id]} icon`}
+						/>
+						{ELEMENTAL_SANCTUM_DUNGEONS[details.element_id]}
+					</span>
+				)}
 				{details && (
-					<span className="inline-flex flex-wrap items-center gap-1">
-						{"element_id" in details ? (
+					<span
+						className={`inline-flex flex-wrap items-center gap-1 ${"element_id" in details && "level" in details ? "basis-full" : ""}`}
+					>
+						{"monsterling_id" in details ? (
 							<>
 								<span>Element</span>{" "}
 								<span className="inline-flex items-center gap-1 font-semibold text-foreground">
@@ -134,10 +162,7 @@ export const LoadoutSnapshotMetadata = ({
 										/>{" "}
 									</>
 								) : null}
-								· <span>Score</span>{" "}
-								<span className="font-semibold text-foreground">
-									{details.score.toLocaleString("en-US")}
-								</span>
+								· <SnapshotScore score={details.score} />
 							</>
 						) : (
 							<>
@@ -149,13 +174,10 @@ export const LoadoutSnapshotMetadata = ({
 								<span className="font-semibold text-foreground">
 									{details.clear_time}
 								</span>
-								{details.score === undefined ? null : (
+								{"score" in details && details.score !== undefined && (
 									<>
 										{" "}
-										· <span>Score</span>{" "}
-										<span className="font-semibold text-foreground">
-											{details.score.toLocaleString("en-US")}
-										</span>
+										· <SnapshotScore score={details.score} />
 									</>
 								)}
 							</>

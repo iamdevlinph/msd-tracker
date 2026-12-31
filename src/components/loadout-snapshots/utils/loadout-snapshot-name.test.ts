@@ -10,6 +10,9 @@ describe("loadout snapshot names", () => {
 	});
 
 	it("replaces each exact canonical prefix when changing tags", () => {
+		expect(
+			formatLoadoutSnapshotNameForTag("Elemental Sanctum - Ice", "rift"),
+		).toBe("Rift - Ice");
 		expect(formatLoadoutSnapshotNameForTag("Conquest - Clear", "rift")).toBe(
 			"Rift - Clear",
 		);

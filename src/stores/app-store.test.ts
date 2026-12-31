@@ -366,3 +366,19 @@ describe("Monsterling Link Chain persistence", () => {
 		expect(useAppStore.getState().monsterlingLinkChainLevels).toEqual({});
 	});
 });
+
+it("migrates only valid per-element Sanctum levels without changing the backup time", () => {
+	expect(migrateAppStore({}).accountProgression.elemental_sanctum).toEqual({});
+	const migrated = migrateAppStore({
+		backupUpdatedAt: 70,
+		accountProgression: {
+			conquest: {},
+			elemental_sanctum: { 1: 1, 2: 0, 3: 50, 4: 51, 5: "30", 6: 20 },
+		},
+	});
+	expect(migrated.accountProgression.elemental_sanctum).toEqual({
+		1: 1,
+		3: 50,
+	});
+	expect(migrated.backupUpdatedAt).toBe(70);
+});
