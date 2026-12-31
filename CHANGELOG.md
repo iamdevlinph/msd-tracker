@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 — 2027-01-01
+
+- Browse all monsterlings in the new Monsterling Catalog under Assets. Filter by region or source, and search by name or exact ID in both the catalog and Monster Codex.
+- Copy the catalog URL to share the open monsterling or mutation. Links include the region so event, legendary and regional monsterlings with the same display ID open correctly.
+
 ## 1.4.0 — 2026-12-31
 
 - Record Elemental Sanctum clears by element, level (1–50) and elapsed time. Filter snapshots by element and use Notes for Trial details.
