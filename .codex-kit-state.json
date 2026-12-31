@@ -1,9 +1,9 @@
 {
   "version": 1,
   "template": {
-    "availableHash": "854f8179b0a888c61337bc71d6f413f33b8d2719bb16a908f10800e5f7b779ce",
-    "availableVersion": "2.1.0",
-    "appliedHash": "854f8179b0a888c61337bc71d6f413f33b8d2719bb16a908f10800e5f7b779ce",
-    "appliedAt": "2026-12-24T03:12:10.726Z"
+    "availableHash": "b6e894cc1ecfb2048a3804b87fce24456344f832695529a65a154818200da35a",
+    "availableVersion": "2.2.0",
+    "appliedHash": "b6e894cc1ecfb2048a3804b87fce24456344f832695529a65a154818200da35a",
+    "appliedAt": "2026-12-31T17:43:32.092Z"
   }
 }
