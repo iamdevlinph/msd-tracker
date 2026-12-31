@@ -147,7 +147,7 @@ describe("monster codex favorites", () => {
 		});
 		render(<CodexFilter />);
 		const search = screen.getByPlaceholderText(
-			/Monsterling name$/,
+			/Monsterling name or ID$/,
 		) as HTMLInputElement;
 		expect(screen.getByRole("textbox", { name: "Search" })).toBe(search);
 

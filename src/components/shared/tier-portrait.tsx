@@ -11,6 +11,7 @@ export type TierPortrait = {
 	tier: TierId;
 	name: string;
 	portraitClassName?: string;
+	loading?: "lazy" | "eager";
 	hideTierBg?: boolean;
 };
 
@@ -20,6 +21,7 @@ export const TierPortrait = ({
 	tier,
 	name,
 	portraitClassName = "",
+	loading,
 	hideTierBg = false, // for character portrait, we show a bg on the bottom part
 }: TierPortrait) => {
 	const tierImg = TIERS_DATA[tier].base;
@@ -40,6 +42,7 @@ export const TierPortrait = ({
 		<>
 			<img
 				src={portraitImg}
+				loading={loading}
 				width={portraitSize}
 				height={portraitSize}
 				alt={`${name} portrait`}

@@ -7,6 +7,7 @@ export type NavigationPreferences = {
 	showArtifactCatalog: boolean;
 	showCharacterCatalog: boolean;
 	showEquipment: boolean;
+	showMonsterlingCatalog: boolean;
 };
 
 export const DEFAULT_NAVIGATION_PREFERENCES: NavigationPreferences = {
@@ -14,6 +15,7 @@ export const DEFAULT_NAVIGATION_PREFERENCES: NavigationPreferences = {
 	showArtifactCatalog: true,
 	showCharacterCatalog: true,
 	showEquipment: true,
+	showMonsterlingCatalog: true,
 };
 
 export const normalizeNavigationPreferences = (
@@ -28,6 +30,7 @@ export const normalizeNavigationPreferences = (
 		showArtifactCatalog: preferences.showArtifactCatalog !== false,
 		showCharacterCatalog: preferences.showCharacterCatalog !== false,
 		showEquipment: preferences.showEquipment !== false,
+		showMonsterlingCatalog: preferences.showMonsterlingCatalog !== false,
 	};
 };
 
@@ -57,7 +60,9 @@ export const createNavigationPreferencesSlice: StateCreator<
 					state.navigationPreferences.showArtifactCatalog &&
 				next.showCharacterCatalog ===
 					state.navigationPreferences.showCharacterCatalog &&
-				next.showEquipment === state.navigationPreferences.showEquipment
+				next.showEquipment === state.navigationPreferences.showEquipment &&
+				next.showMonsterlingCatalog ===
+					state.navigationPreferences.showMonsterlingCatalog
 			)
 				return state;
 			return {

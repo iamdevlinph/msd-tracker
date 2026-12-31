@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
 import { MutationFamilyTree } from "@/components/monster-codex/components/mutation-family-tree";
+import { getMonsterlingRegion } from "@/components/monster-codex/utils/codex-browsing";
 import { getMonsterlingMutationFamily } from "@/components/monster-codex/utils/mutation-family";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,6 +32,8 @@ type CodexDetailsFrame = {
 type CodexDetailsDialogProps = {
 	monsterlingId: number | null;
 	onClose: () => void;
+	onMonsterlingChange?: (id: number) => void;
+	onRestoreFocus?: () => void;
 };
 
 const createFrame = (monsterlingId: number): CodexDetailsFrame => ({
@@ -43,10 +46,14 @@ const createFrame = (monsterlingId: number): CodexDetailsFrame => ({
 export const CodexDetailsDialog = ({
 	monsterlingId,
 	onClose,
+	onMonsterlingChange,
+	onRestoreFocus,
 }: CodexDetailsDialogProps) => {
 	const ga = useGoogleAnalytics();
 	const mutationScrollRef = useRef<HTMLElement>(null);
-	const [stack, setStack] = useState<CodexDetailsFrame[]>([]);
+	const [stack, setStack] = useState<CodexDetailsFrame[]>(() =>
+		monsterlingId === null ? [] : [createFrame(monsterlingId)],
+	);
 	const frame = stack.at(-1);
 	const frameMonsterlingId = frame?.monsterlingId;
 	const monsterling = frame
@@ -69,7 +76,12 @@ export const CodexDetailsDialog = ({
 			setStack([]);
 			return;
 		}
-		setStack([createFrame(monsterlingId)]);
+		// A catalog link can reflect the current mutation without resetting its parent frames.
+		setStack((current) =>
+			current.at(-1)?.monsterlingId === monsterlingId
+				? current
+				: [createFrame(monsterlingId)],
+		);
 	}, [monsterlingId]);
 
 	useEffect(() => {
@@ -98,17 +110,13 @@ export const CodexDetailsDialog = ({
 	};
 
 	const handleCloseOne = () => {
-		setStack((current) => {
-			const next = withCurrentScroll(current);
-			if (next.length > 1) return next.slice(0, -1);
+		const parent = stack.at(-2);
+		if (!parent) {
 			onClose();
-			return [];
-		});
-	};
-
-	const handleCloseAll = () => {
-		setStack([]);
-		onClose();
+			return;
+		}
+		setStack(stack.slice(0, -1));
+		onMonsterlingChange?.(parent.monsterlingId);
 	};
 
 	const handleOpenMonsterling = (nextMonsterlingId: number) => {
@@ -121,6 +129,7 @@ export const CodexDetailsDialog = ({
 			if (existingIndex >= 0) return next.slice(0, existingIndex + 1);
 			return [...next, createFrame(nextMonsterlingId)];
 		});
+		onMonsterlingChange?.(nextMonsterlingId);
 		ga.event(ANALYTICS_EVENTS.CODEX_MUTATION_TREE_OPEN, {
 			monsterling_id: nextMonsterlingId,
 		});
@@ -145,7 +154,14 @@ export const CodexDetailsDialog = ({
 				if (!isOpen) handleCloseOne();
 			}}
 		>
-			<DialogContent className="grid max-h-[calc(100dvh-2rem)] min-w-0 grid-rows-[minmax(0,1fr)_auto] gap-2 overflow-x-hidden border-0 bg-transparent p-0 shadow-none sm:max-w-4xl">
+			<DialogContent
+				onCloseAutoFocus={(event) => {
+					if (!onRestoreFocus) return;
+					event.preventDefault();
+					onRestoreFocus();
+				}}
+				className="grid max-h-[calc(100dvh-2rem)] min-w-0 grid-rows-[minmax(0,1fr)_auto] gap-2 overflow-x-hidden border-0 bg-transparent p-0 shadow-none sm:max-w-4xl"
+			>
 				<div className="grid min-h-0 gap-4 overflow-x-hidden overflow-y-auto rounded-lg border bg-background p-6 shadow-lg">
 					{monsterling && frame && family && (
 						<>
@@ -161,7 +177,8 @@ export const CodexDetailsDialog = ({
 									<div>
 										<DialogTitle>{monsterling.name}</DialogTitle>
 										<DialogDescription>
-											No. {monsterling.display_id ?? monsterling.id}
+											No. {monsterling.display_id ?? monsterling.id} ·{" "}
+											{getMonsterlingRegion(monsterling.region_id).label}
 										</DialogDescription>
 									</div>
 								</div>
@@ -243,7 +260,7 @@ export const CodexDetailsDialog = ({
 						type="button"
 						variant="outline"
 						className="justify-self-center bg-background/70 backdrop-blur-sm"
-						onClick={handleCloseAll}
+						onClick={onClose}
 					>
 						Close all modals
 					</Button>

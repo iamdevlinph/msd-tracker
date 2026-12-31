@@ -7,6 +7,7 @@ import {
 	Camera,
 	Gem,
 	type LucideIcon,
+	PawPrint,
 	Settings,
 	UserRound,
 	UserRoundCheck,
@@ -27,6 +28,7 @@ type Tab =
 	| "artifacts"
 	| "artifact-catalog"
 	| "character-catalog"
+	| "monsterling-catalog"
 	| "equipments"
 	| "monsterlings"
 	| "link-chains"
@@ -148,6 +150,12 @@ const navSections: NavSection[] = [
 				},
 				link: "/equipments",
 			},
+			{
+				id: "monsterling-catalog",
+				label: "Monsterlings",
+				icon: { type: "lucide", icon: PawPrint },
+				link: "/monsterling-catalog",
+			},
 		],
 	},
 	{
@@ -193,6 +201,8 @@ export const Nav = () => {
 				return navigationPreferences.showArtifactCatalog;
 			if (item.id === "character-catalog")
 				return navigationPreferences.showCharacterCatalog;
+			if (item.id === "monsterling-catalog")
+				return navigationPreferences.showMonsterlingCatalog;
 			if (item.id === "equipments") return navigationPreferences.showEquipment;
 			return true;
 		});

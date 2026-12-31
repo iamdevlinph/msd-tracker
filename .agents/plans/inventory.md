@@ -20,6 +20,8 @@ Read this plan for Characters, Monsterlings, Artifacts, or Equipment inventory w
 
 ## Monsterlings: Available
 
+- [x] Search the Monster Codex by name or exact ID and keep favorite and completion controls exclusive to the Codex. The public [Monsterling Catalog](assets.md#monsterling-catalog) shares its region, source, search, and detail UI.
+
 - [x] Add Nagi as Muwon No. 166 with unresolved element and source fields, and Sector 3 through No. 193 with 27 images, including the Ortus Dog icon for No. 182 and mutation-only Oblivion at No. 193; finalize unresolved fields only when explicitly supplied, show pending-field annotations only in development, maintain confirmed mutation recipes, and retain the remaining icon as a development-only Codex tab.
 - [x] Add Sorin as Legendary Monsterling No. 2 with its catalog image.
 - [x] Add Holy Big Bro and Holy Moley Mole as Events Monsterlings No. 4 and 5 with their portraits. Both elements remain unconfirmed.

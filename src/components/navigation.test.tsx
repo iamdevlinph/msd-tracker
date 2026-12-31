@@ -37,7 +37,7 @@ describe("Nav", () => {
 		vi.unstubAllEnvs();
 	});
 
-	it("hides Assets only when its parent or all three children are hidden", () => {
+	it("hides Assets only when its parent or all children are hidden", () => {
 		vi.stubEnv("VITE_NODE_ENV", "production");
 		useAppStore.setState({
 			navigationPreferences: {
@@ -45,11 +45,15 @@ describe("Nav", () => {
 				showArtifactCatalog: true,
 				showCharacterCatalog: false,
 				showEquipment: false,
+				showMonsterlingCatalog: false,
 			},
 		});
 		const { unmount } = render(<Nav />);
 
 		expect(screen.queryByRole("link", { name: "Equipment" })).toBeNull();
+		expect(
+			screen.getByRole("link", { name: "Monsterlings" }).getAttribute("href"),
+		).toBe("/monsterlings");
 		expect(
 			screen
 				.getAllByRole("link", { name: "Artifacts" })
@@ -64,6 +68,7 @@ describe("Nav", () => {
 				showArtifactCatalog: false,
 				showCharacterCatalog: false,
 				showEquipment: false,
+				showMonsterlingCatalog: false,
 			},
 		});
 		render(<Nav />);
@@ -77,6 +82,7 @@ describe("Nav", () => {
 				showArtifactCatalog: true,
 				showCharacterCatalog: true,
 				showEquipment: true,
+				showMonsterlingCatalog: true,
 			},
 		});
 		render(<Nav />);
@@ -104,12 +110,20 @@ describe("Nav", () => {
 		const assetLinks = screen
 			.getAllByRole("link")
 			.filter((link) =>
-				["/artifact-catalog", "/character-catalog", "/equipments"].includes(
-					link.getAttribute("href") ?? "",
-				),
+				[
+					"/artifact-catalog",
+					"/character-catalog",
+					"/equipments",
+					"/monsterling-catalog",
+				].includes(link.getAttribute("href") ?? ""),
 			)
 			.map((link) => link.textContent);
-		expect(assetLinks).toEqual(["Artifacts", "Characters", "Equipment"]);
+		expect(assetLinks).toEqual([
+			"Artifacts",
+			"Characters",
+			"Equipment",
+			"Monsterlings",
+		]);
 		expect(links.indexOf("Equipment")).toBeGreaterThan(
 			links.indexOf("Link Chains"),
 		);

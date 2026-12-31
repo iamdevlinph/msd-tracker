@@ -201,7 +201,7 @@ export const useAppStore = create<StoreState>()(
 			}),
 			{
 				name: "msd-tracker",
-				version: 12,
+				version: 13,
 				migrate: migrateAppStore,
 				partialize: (state) => {
 					const {

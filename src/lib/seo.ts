@@ -12,6 +12,7 @@ export const PUBLIC_PAGE_TITLES = {
 	ARTIFACTS: `Artifacts - ${SITE_NAME}`,
 	ARTIFACT_CATALOG: `Artifact Catalog - ${SITE_NAME}`,
 	CHARACTER_CATALOG: `Character Catalog - ${SITE_NAME}`,
+	MONSTERLING_CATALOG: `Monsterling Catalog - ${SITE_NAME}`,
 	EQUIPMENT: `Equipment - ${SITE_NAME}`,
 	PRIVACY: `Privacy Policy - ${SITE_NAME}`,
 };

@@ -5,10 +5,9 @@ import {
 	CODEX_VIEW,
 	useCodexStore,
 } from "@/components/monster-codex/store/codex-store";
+import { matchesMonsterlingFilters } from "@/components/monster-codex/utils/codex-browsing";
 import { CollectionEmptyState } from "@/components/shared/collection-empty-state";
 import { MONSTERLINGS_DATA } from "@/data/monsterlings/MONSTERLINGS_DATA";
-import { REGION_ID_BY_REGION } from "@/data/regions/REGIONS_DATA";
-import { matchesSearchText } from "@/lib/search";
 import { useAppStore } from "@/stores/app-store";
 
 const MonsterlingCardMemo = memo(CodexCard);
@@ -24,28 +23,9 @@ export const CodexList = () => {
 	const monsterlings = useMemo(() => {
 		const completedSet = new Set(completed);
 		const favoriteSet = new Set(favorites);
-		const search = filters.search;
 
 		return Object.values(MONSTERLINGS_DATA).filter((monsterling) => {
-			if (search && !matchesSearchText(monsterling.name, search)) {
-				return false;
-			}
-
-			if (
-				filters.region !== REGION_ID_BY_REGION.ALL &&
-				monsterling.region_id !== filters.region
-			) {
-				return false;
-			}
-
-			if (
-				filters.selectedSources.length > 0 &&
-				!filters.selectedSources.some((sourceId) =>
-					monsterling.source_id.includes(sourceId),
-				)
-			) {
-				return false;
-			}
+			if (!matchesMonsterlingFilters(monsterling, filters)) return false;
 
 			if (filters.view === CODEX_VIEW.FAVORITE) {
 				return favoriteSet.has(monsterling.id);

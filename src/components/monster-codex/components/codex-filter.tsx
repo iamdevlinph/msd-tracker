@@ -1,9 +1,11 @@
 import { toSentenceCase } from "common-utils-pkg";
+import type { ReactNode, Ref } from "react";
 import {
 	CODEX_VIEWS,
 	type CodexView,
 	useCodexStore,
 } from "@/components/monster-codex/store/codex-store";
+import type { CodexBrowseFilters } from "@/components/monster-codex/utils/codex-browsing";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -26,32 +28,24 @@ import {
 import {
 	MONSTERLINGS_SOURCE_DATA,
 	SOURCE_ID_BY_SOURCE,
-	type SourceId,
 } from "@/data/monsterling-sources/MONSTERLINGS_SOURCE_DATA";
 
 export const CodexFilter = () => {
 	const setCodexFilters = useCodexStore((s) => s.setCodexFilters);
 	const resetCodexFilters = useCodexStore((s) => s.resetCodexFilters);
 	const filters = useCodexStore((s) => s.filters);
-	const { selectedSources, view, search } = filters;
-	const sourceOptions = Object.values(MONSTERLINGS_SOURCE_DATA).filter(
-		({ id }) => id !== SOURCE_ID_BY_SOURCE.ALL,
-	);
-	const sourceLabel =
-		selectedSources.length === 0
-			? "All sources"
-			: selectedSources.length === 1
-				? MONSTERLINGS_SOURCE_DATA[selectedSources[0]].label
-				: `${selectedSources.length} sources`;
-
 	return (
-		<div className="flex flex-row gap-2 flex-wrap">
+		<CodexFilterFields
+			filters={filters}
+			onChange={setCodexFilters}
+			onReset={resetCodexFilters}
+		>
 			<FieldGroup className="w-full sm:w-2/12">
 				<Field>
 					<FieldLabel htmlFor="filter">Filter</FieldLabel>
 					<Select
 						onValueChange={(view: CodexView) => setCodexFilters({ view })}
-						value={view}
+						value={filters.view}
 					>
 						<SelectTrigger className="" id="filter">
 							<SelectValue placeholder="Select filter" />
@@ -68,8 +62,41 @@ export const CodexFilter = () => {
 					</Select>
 				</Field>
 			</FieldGroup>
+		</CodexFilterFields>
+	);
+};
 
-			<FieldGroup className="w-full sm:w-2/12">
+type CodexFilterFieldsProps = {
+	filters: CodexBrowseFilters;
+	onChange: (filters: Partial<CodexBrowseFilters>) => void;
+	onReset: () => void;
+	searchRef?: Ref<HTMLInputElement>;
+	children?: ReactNode;
+};
+
+export const CodexFilterFields = ({
+	filters,
+	onChange,
+	onReset,
+	searchRef,
+	children,
+}: CodexFilterFieldsProps) => {
+	const { selectedSources, search } = filters;
+	const sourceOptions = Object.values(MONSTERLINGS_SOURCE_DATA).filter(
+		({ id }) => id !== SOURCE_ID_BY_SOURCE.ALL,
+	);
+	const sourceLabel =
+		selectedSources.length === 0
+			? "All sources"
+			: selectedSources.length === 1
+				? MONSTERLINGS_SOURCE_DATA[selectedSources[0]].label
+				: `${selectedSources.length} sources`;
+
+	return (
+		<div className="flex flex-row gap-2 flex-wrap">
+			{children}
+
+			<FieldGroup className="w-full sm:w-44">
 				<Field>
 					<FieldLabel htmlFor="source">Source</FieldLabel>
 					<DropdownMenu>
@@ -88,20 +115,20 @@ export const CodexFilter = () => {
 							<DropdownMenuCheckboxItem
 								checked={selectedSources.length === 0}
 								onSelect={(event) => event.preventDefault()}
-								onCheckedChange={() => setCodexFilters({ selectedSources: [] })}
+								onCheckedChange={() => onChange({ selectedSources: [] })}
 							>
 								All sources
 							</DropdownMenuCheckboxItem>
 							{sourceOptions.map(({ label, id }) => (
 								<DropdownMenuCheckboxItem
 									key={id}
-									checked={selectedSources.includes(id as SourceId)}
+									checked={selectedSources.includes(id)}
 									onSelect={(event) => event.preventDefault()}
 									onCheckedChange={(checked) => {
 										const next = checked
-											? [...selectedSources, id as SourceId]
+											? [...selectedSources, id]
 											: selectedSources.filter((sourceId) => sourceId !== id);
-										setCodexFilters({ selectedSources: next });
+										onChange({ selectedSources: next });
 									}}
 								>
 									{label}
@@ -112,26 +139,27 @@ export const CodexFilter = () => {
 				</Field>
 			</FieldGroup>
 
-			<FieldGroup className="w-full sm:w-2/12">
+			<FieldGroup className="w-full sm:w-72">
 				<Field>
 					<FieldLabel htmlFor="codex-search">Search</FieldLabel>
 					<SearchInput
+						ref={searchRef}
 						id="codex-search"
-						placeholder="Monsterling name"
+						placeholder="Monsterling name or ID"
 						value={search}
-						onValueChange={(value) => setCodexFilters({ search: value })}
+						onValueChange={(value) => onChange({ search: value })}
 						onFocus={(event) => event.currentTarget.select()}
 						className="w-full sm:max-w-sm"
 					/>
 				</Field>
 			</FieldGroup>
 
-			<FieldGroup className="w-full sm:w-3/12 md:w-2/12 self-end">
+			<FieldGroup className="w-full sm:w-30 self-end">
 				<Field>
 					<Button
 						className="w-full sm:w-auto"
 						variant={"outline"}
-						onClick={resetCodexFilters}
+						onClick={onReset}
 					>
 						Reset Filters
 					</Button>

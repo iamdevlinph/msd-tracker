@@ -501,6 +501,7 @@ describe("Drive Monsterling backups", () => {
 				showArtifactCatalog: false,
 				showCharacterCatalog: false,
 				showEquipment: false,
+				showMonsterlingCatalog: false,
 			},
 		});
 
@@ -525,6 +526,7 @@ describe("Drive Monsterling backups", () => {
 			showArtifactCatalog: false,
 			showCharacterCatalog: false,
 			showEquipment: false,
+			showMonsterlingCatalog: false,
 		});
 		expect(selected.loadoutPreviewPreferences).toEqual({
 			hideEquipment: true,
@@ -715,6 +717,7 @@ describe("Drive Monsterling backups", () => {
 			showArtifactCatalog: false,
 			showCharacterCatalog: true,
 			showEquipment: false,
+			showMonsterlingCatalog: true,
 		});
 	});
 
@@ -819,6 +822,7 @@ describe("Drive Monsterling backups", () => {
 				showArtifactCatalog: false,
 				showCharacterCatalog: false,
 				showEquipment: false,
+				showMonsterlingCatalog: false,
 			},
 			syncInProgress: true,
 			setSyncConflict: "corrupted",
@@ -881,6 +885,7 @@ describe("Drive Monsterling backups", () => {
 			showArtifactCatalog: false,
 			showCharacterCatalog: false,
 			showEquipment: false,
+			showMonsterlingCatalog: false,
 		});
 		expect(useAppStore.getState().checklistTasks.remote.title).toBe(
 			"Remote task",
@@ -934,6 +939,10 @@ describe("Drive Monsterling backups", () => {
 
 	it("reports the upload lifecycle when keeping local conflict data", async () => {
 		useAppStore.setState({
+			navigationPreferences: {
+				...DEFAULT_NAVIGATION_PREFERENCES,
+				showMonsterlingCatalog: false,
+			},
 			backupUpdatedAt: 10,
 			accountProgression: {
 				conquest: { 38: { difficulty: "raging", level: 5 } },
@@ -960,6 +969,7 @@ describe("Drive Monsterling backups", () => {
 		await initSync();
 		await resolveSyncConflict("local");
 		const uploaded = JSON.parse(String(driveFetch.mock.calls[2]?.[1]?.body));
+		expect(uploaded.navigationPreferences.showMonsterlingCatalog).toBe(false);
 		expect(uploaded.accountProgression.conquest).toEqual({
 			38: { difficulty: "raging", level: 5 },
 		});

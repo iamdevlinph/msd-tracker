@@ -5,6 +5,7 @@ export const ANALYTICS_EVENTS = {
 	CHARACTER_UPDATE: "character_update",
 	CHARACTER_DELETE: "character_delete",
 	CHARACTER_CATALOG_PORTRAIT_OPEN: "character_catalog_portrait_open",
+	MONSTERLING_CATALOG_DETAILS_OPEN: "monsterling_catalog_details_open",
 	MONSTERLING_CREATE: "monsterling_create",
 	MONSTERLING_UPDATE: "monsterling_update",
 	MONSTERLING_LINK_CHAIN_UPDATE: "monsterling_link_chain_update",

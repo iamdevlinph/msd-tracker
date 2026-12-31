@@ -94,6 +94,13 @@ const features: HomeFeature[] = [
 		to: "/equipments",
 		icon: ShieldCheck,
 	},
+	{
+		title: "Monsterling Catalog",
+		description:
+			"Find monsterlings by name or ID and share their abilities, sources, and mutations.",
+		to: "/monsterling-catalog",
+		icon: PawPrint,
+	},
 ];
 
 export const HomePage = () => {

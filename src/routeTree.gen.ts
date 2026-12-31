@@ -21,6 +21,7 @@ import { Route as LinkChainsRouteImport } from './routes/link-chains'
 import { Route as LoadoutSnapshotsRouteImport } from './routes/loadout-snapshots'
 import { Route as LoadoutsRouteImport } from './routes/loadouts'
 import { Route as MonsterCodexRouteImport } from './routes/monster-codex'
+import { Route as MonsterlingCatalogRouteImport } from './routes/monsterling-catalog'
 import { Route as MonsterlingsRouteImport } from './routes/monsterlings'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -88,6 +89,11 @@ const MonsterCodexRoute = MonsterCodexRouteImport.update({
   path: '/monster-codex',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MonsterlingCatalogRoute = MonsterlingCatalogRouteImport.update({
+  id: '/monsterling-catalog',
+  path: '/monsterling-catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MonsterlingsRoute = MonsterlingsRouteImport.update({
   id: '/monsterlings',
   path: '/monsterlings',
@@ -132,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/loadout-snapshots': typeof LoadoutSnapshotsRoute
   '/loadouts': typeof LoadoutsRoute
   '/monster-codex': typeof MonsterCodexRoute
+  '/monsterling-catalog': typeof MonsterlingCatalogRoute
   '/monsterlings': typeof MonsterlingsRoute
   '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/loadout-snapshots': typeof LoadoutSnapshotsRoute
   '/loadouts': typeof LoadoutsRoute
   '/monster-codex': typeof MonsterCodexRoute
+  '/monsterling-catalog': typeof MonsterlingCatalogRoute
   '/monsterlings': typeof MonsterlingsRoute
   '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/loadout-snapshots': typeof LoadoutSnapshotsRoute
   '/loadouts': typeof LoadoutsRoute
   '/monster-codex': typeof MonsterCodexRoute
+  '/monsterling-catalog': typeof MonsterlingCatalogRoute
   '/monsterlings': typeof MonsterlingsRoute
   '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
     | '/loadout-snapshots'
     | '/loadouts'
     | '/monster-codex'
+    | '/monsterling-catalog'
     | '/monsterlings'
     | '/privacy'
     | '/settings'
@@ -215,6 +225,7 @@ export interface FileRouteTypes {
     | '/loadout-snapshots'
     | '/loadouts'
     | '/monster-codex'
+    | '/monsterling-catalog'
     | '/monsterlings'
     | '/privacy'
     | '/settings'
@@ -235,6 +246,7 @@ export interface FileRouteTypes {
     | '/loadout-snapshots'
     | '/loadouts'
     | '/monster-codex'
+    | '/monsterling-catalog'
     | '/monsterlings'
     | '/privacy'
     | '/settings'
@@ -256,6 +268,7 @@ export interface RootRouteChildren {
   LoadoutSnapshotsRoute: typeof LoadoutSnapshotsRoute
   LoadoutsRoute: typeof LoadoutsRoute
   MonsterCodexRoute: typeof MonsterCodexRoute
+  MonsterlingCatalogRoute: typeof MonsterlingCatalogRoute
   MonsterlingsRoute: typeof MonsterlingsRoute
   PrivacyRoute: typeof PrivacyRoute
   SettingsRoute: typeof SettingsRoute
@@ -350,6 +363,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MonsterCodexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/monsterling-catalog': {
+      id: '/monsterling-catalog'
+      path: '/monsterling-catalog'
+      fullPath: '/monsterling-catalog'
+      preLoaderRoute: typeof MonsterlingCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/monsterlings': {
       id: '/monsterlings'
       path: '/monsterlings'
@@ -408,6 +428,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoadoutSnapshotsRoute: LoadoutSnapshotsRoute,
   LoadoutsRoute: LoadoutsRoute,
   MonsterCodexRoute: MonsterCodexRoute,
+  MonsterlingCatalogRoute: MonsterlingCatalogRoute,
   MonsterlingsRoute: MonsterlingsRoute,
   PrivacyRoute: PrivacyRoute,
   SettingsRoute: SettingsRoute,

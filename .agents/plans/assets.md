@@ -2,7 +2,7 @@
 
 Read this plan for public game-asset catalogs that are independent of player ownership. Read the Inventory plan as well when adding owned-state behavior.
 
-- [x] Standardize public Character and Artifact catalog cards at 120×120 through the shared 12px-gap, left-aligned fixed-width entity grid, independent of Equipment card sizing.
+- [x] Standardize public Character, Artifact, and Monsterling catalog cards at 120×120 through the shared 12px-gap, left-aligned fixed-width entity grid, independent of Equipment card sizing.
 
 ## Artifact Catalog: Available
 
@@ -23,6 +23,13 @@ Read this plan for public game-asset catalogs that are independent of player own
 - [x] Reuse character search, element, class, and Tier 4/5 filters; sort by name A–Z/Z–A or tier 4–5/5–4 with deterministic name and ID tie-breaking and name A–Z as the default.
 - [x] Publish the catalog through the Assets navigation group, Home, SEO metadata, and the sitemap.
 - [x] Keep the catalog independent of owned-character inventory and persistence.
+
+## Monsterling Catalog
+
+- [x] List every species at `/monsterling-catalog` with its number and region. Use the Monsterling card portrait with a uniform Tier 5 background for display only. Keep ownership, favorites, completion, and personal progress filters out of the catalog.
+- [x] Share the Codex region tabs, multi-source filter, name and exact ID search, and details dialog. Keep the two pages’ filters independent.
+- [x] Link to the displayed number and region, such as `?id=1&region=events` or `?id=1&region=legendary`. An ID alone selects the unique internal ID. A mismatched region leaves the catalog open. Mutation navigation updates the link and closing the dialog returns to the filtered list.
+- [x] Include the catalog in Assets, navigation settings, Home, SEO metadata, and the sitemap.
 
 ## Equipment Catalog: Available
 

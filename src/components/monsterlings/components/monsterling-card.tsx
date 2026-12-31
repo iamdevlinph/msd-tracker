@@ -1,5 +1,6 @@
 import { EquippedCharacterBadge } from "@/components/loadouts/components/equipped-character-badge";
 import type { EquippedCharacter } from "@/components/loadouts/utils/equipped-character-usage";
+import { MonsterlingCardPortrait } from "@/components/monsterlings/components/monsterling-card-portrait";
 import {
 	MONSTERLING_CARD_WIDTH,
 	MONSTERLING_COMPACT_CARD_WIDTH,
@@ -8,8 +9,6 @@ import type { MonsterlingOwned } from "@/components/monsterlings/components/mons
 import { MonsterlingLinkChainBadge } from "@/components/monsterlings/components/monsterling-link-chain";
 import type { LinkChainLevel } from "@/components/monsterlings/components/monsterling-link-chain-utils";
 import { ENTITY_CARD_SIZE } from "@/components/shared/entity-card-constants";
-import { PortraitWithName } from "@/components/shared/portrait-with-name";
-import { TierPortrait } from "@/components/shared/tier-portrait";
 import { MONSTERLINGS_DATA } from "@/data/monsterlings/MONSTERLINGS_DATA";
 import { STAT_DATA } from "@/data/stats/STAT_DATA";
 import { TIERS_DATA } from "@/data/tiers/TIERS_DATA";
@@ -35,7 +34,7 @@ export const MonsterlingCard = ({
 	showLinkChainBadge = true,
 	equippedCharacters,
 }: MonsterlingCardProps) => {
-	const { name, image, linkChain } = MONSTERLINGS_DATA[monsterling_id];
+	const monsterling = MONSTERLINGS_DATA[monsterling_id];
 	const display = statsDisplay ?? (compactStats ? "icons" : "full");
 	const width =
 		display === "icons"
@@ -62,19 +61,16 @@ export const MonsterlingCard = ({
 			}}
 		>
 			<div className="w-max" style={{ gridArea: "portrait" }}>
-				<PortraitWithName name={name}>
+				<MonsterlingCardPortrait
+					monsterling={monsterling}
+					tier={tier_id}
+					hideTierBg={display === "full"}
+				>
 					<EquippedCharacterBadge characters={equippedCharacters} />
-					{showLinkChainBadge && linkChain?.name && (
+					{showLinkChainBadge && monsterling.linkChain?.name && (
 						<MonsterlingLinkChainBadge level={linkChainLevel} />
 					)}
-					<TierPortrait
-						tier={tier_id}
-						portraitImg={image}
-						portraitSize={ENTITY_CARD_SIZE}
-						name={name}
-						hideTierBg={display === "full"}
-					/>
-				</PortraitWithName>
+				</MonsterlingCardPortrait>
 			</div>
 
 			<div

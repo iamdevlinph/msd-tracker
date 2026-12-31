@@ -1,9 +1,8 @@
 import { create } from "zustand";
-import type { SourceId } from "@/data/monsterling-sources/MONSTERLINGS_SOURCE_DATA";
 import {
-	REGION_ID_BY_REGION,
-	type RegionId,
-} from "@/data/regions/REGIONS_DATA";
+	type CodexBrowseFilters,
+	INITIAL_CODEX_BROWSE_FILTERS,
+} from "@/components/monster-codex/utils/codex-browsing";
 
 export const CODEX_VIEWS = [
 	"all",
@@ -19,18 +18,11 @@ export const CODEX_VIEW = {
 } as const;
 export type CodexView = (typeof CODEX_VIEWS)[number];
 
-export type CodexFilters = {
-	selectedSources: SourceId[];
-	region: RegionId;
-	view: CodexView;
-	search: string;
-};
+export type CodexFilters = CodexBrowseFilters & { view: CodexView };
 
 export const initialCodexFilters: CodexFilters = {
-	selectedSources: [],
-	region: REGION_ID_BY_REGION.ALL,
+	...INITIAL_CODEX_BROWSE_FILTERS,
 	view: CODEX_VIEW.ALL,
-	search: "",
 };
 
 export type CodexStoreState = {

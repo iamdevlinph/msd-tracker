@@ -25,6 +25,7 @@ describe("NavigationSettingsCard", () => {
 		const assets = screen.getByRole("checkbox", { name: "Assets" });
 		const artifacts = screen.getByRole("checkbox", { name: "Artifacts" });
 		const characters = screen.getByRole("checkbox", { name: "Characters" });
+		const monsterlings = screen.getByRole("checkbox", { name: "Monsterlings" });
 		const equipment = screen.getByRole("checkbox", { name: "Equipment" });
 
 		expect(
@@ -36,15 +37,18 @@ describe("NavigationSettingsCard", () => {
 			"show-artifact-catalog-navigation",
 			"show-character-catalog-navigation",
 			"show-equipment-navigation",
+			"show-monsterling-catalog-navigation",
 		]);
 		expect(assets.getAttribute("data-state")).toBe("checked");
 		expect(artifacts.getAttribute("data-state")).toBe("checked");
 		expect(characters.getAttribute("data-state")).toBe("checked");
+		expect(monsterlings.getAttribute("data-state")).toBe("checked");
 		expect(equipment.getAttribute("data-state")).toBe("checked");
 
 		fireEvent.click(artifacts);
 		fireEvent.click(characters);
 		fireEvent.click(equipment);
+		fireEvent.click(monsterlings);
 		fireEvent.click(assets);
 
 		expect(screen.getByText("Assets").className).toContain("line-through");
@@ -68,6 +72,7 @@ describe("NavigationSettingsCard", () => {
 			showArtifactCatalog: false,
 			showCharacterCatalog: false,
 			showEquipment: false,
+			showMonsterlingCatalog: false,
 		});
 		expect(event).toHaveBeenNthCalledWith(1, "navigation_visibility_toggle", {
 			item: "artifact_catalog",
@@ -82,6 +87,10 @@ describe("NavigationSettingsCard", () => {
 			is_visible: false,
 		});
 		expect(event).toHaveBeenNthCalledWith(4, "navigation_visibility_toggle", {
+			item: "monsterling_catalog",
+			is_visible: false,
+		});
+		expect(event).toHaveBeenNthCalledWith(5, "navigation_visibility_toggle", {
 			item: "assets",
 			is_visible: false,
 		});

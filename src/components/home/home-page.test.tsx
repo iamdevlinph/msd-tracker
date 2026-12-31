@@ -63,6 +63,7 @@ describe("HomePage", () => {
 			["Artifact Catalog", "/artifact-catalog"],
 			["Character Catalog", "/character-catalog"],
 			["Equipment", "/equipments"],
+			["Monsterling Catalog", "/monsterling-catalog"],
 		]) {
 			expect(
 				screen

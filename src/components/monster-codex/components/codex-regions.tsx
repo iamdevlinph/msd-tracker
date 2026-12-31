@@ -1,17 +1,22 @@
 import { toTitleCase } from "common-utils-pkg";
 import { Fragment } from "react";
-import { useCodexStore } from "@/components/monster-codex/store/codex-store";
+import type { CodexBrowseFilters } from "@/components/monster-codex/utils/codex-browsing";
 import { Card, CardContent } from "@/components/ui/card";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { getVisibleRegions } from "@/data/regions/REGIONS_DATA";
 import { cn } from "@/lib/utils";
 
-export const CodexRegions = () => {
-	const setCodexFilters = useCodexStore((s) => s.setCodexFilters);
-	const filters = useCodexStore((s) => s.filters);
+type CodexRegionsProps = {
+	region: CodexBrowseFilters["region"];
+	onChange: (filters: Partial<CodexBrowseFilters>) => void;
+};
 
+export const CodexRegions = ({
+	region: selectedRegion,
+	onChange,
+}: CodexRegionsProps) => {
 	return (
-		<ScrollArea className="">
+		<ScrollArea>
 			<div className="flex flex-row">
 				{getVisibleRegions().map((region) => {
 					const regionNameTitleCase = toTitleCase(region.region);
@@ -20,14 +25,23 @@ export const CodexRegions = () => {
 						<Card
 							key={region.id}
 							className={cn(
-								"cursor-pointer",
+								"relative",
 								"bg-background border-background opacity-50",
-								filters.region === region.id &&
+								selectedRegion === region.id &&
 									"bg-card border-initial border-b-0 rounded-b-none shadow-none opacity-100",
 							)}
-							onClick={() => setCodexFilters({ region: region.id })}
 						>
-							<CardContent className="w-32 flex flex-col justify-center items-center">
+							<button
+								type="button"
+								aria-label={regionNameTitleCase}
+								aria-pressed={selectedRegion === region.id}
+								onClick={() => onChange({ region: region.id })}
+								className="absolute inset-0 z-10 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+							/>
+							<CardContent
+								aria-hidden="true"
+								className="w-32 flex flex-col justify-center items-center"
+							>
 								<img
 									src={region.image}
 									width="50"

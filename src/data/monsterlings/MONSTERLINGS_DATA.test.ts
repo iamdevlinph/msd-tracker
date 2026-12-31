@@ -1,6 +1,10 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import {
+	getMonsterlingCatalogSearch,
+	resolveMonsterlingId,
+} from "@/components/monster-codex/utils/monsterling-catalog-search";
 import { MONSTERLINGS_DATA } from "@/data/monsterlings/MONSTERLINGS_DATA";
 import { REGION_ID_BY_REGION } from "@/data/regions/REGIONS_DATA";
 import { TIER_ID_BY_TIER } from "@/data/tiers/TIERS_DATA";
@@ -187,6 +191,15 @@ const EXPECTED_NEW_LINK_CHAIN_METADATA = {
 } as const;
 
 describe("MONSTERLINGS_DATA", () => {
+	it("resolves every catalog link back to the same species across all regions", () => {
+		for (const monsterling of Object.values(MONSTERLINGS_DATA)) {
+			const search = getMonsterlingCatalogSearch(monsterling);
+			expect(resolveMonsterlingId(search, MONSTERLINGS_DATA)).toBe(
+				monsterling.id,
+			);
+		}
+	});
+
 	it.each([
 		[200_004, 4, "Holy Big Bro", "MonsterlingGoblinChiefHoliday.webp"],
 		[200_005, 5, "Holy Moley Mole", "MonsterlingMoleyHoliday.webp"],

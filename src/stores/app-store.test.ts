@@ -176,6 +176,7 @@ describe("Monsterling Link Chain persistence", () => {
 			showArtifactCatalog: true,
 			showCharacterCatalog: true,
 			showEquipment: true,
+			showMonsterlingCatalog: true,
 		});
 		expect(
 			migrateAppStore({
@@ -190,6 +191,7 @@ describe("Monsterling Link Chain persistence", () => {
 			showArtifactCatalog: false,
 			showCharacterCatalog: true,
 			showEquipment: false,
+			showMonsterlingCatalog: true,
 		});
 		expect(
 			migrateAppStore({
@@ -198,6 +200,7 @@ describe("Monsterling Link Chain persistence", () => {
 					showArtifactCatalog: false,
 					showCharacterCatalog: false,
 					showEquipment: false,
+					showMonsterlingCatalog: false,
 				},
 			}).navigationPreferences,
 		).toEqual({
@@ -205,6 +208,7 @@ describe("Monsterling Link Chain persistence", () => {
 			showArtifactCatalog: false,
 			showCharacterCatalog: false,
 			showEquipment: false,
+			showMonsterlingCatalog: false,
 		});
 
 		useAppStore.setState({
@@ -237,6 +241,17 @@ describe("Monsterling Link Chain persistence", () => {
 			.getState()
 			.setNavigationPreferences({ showCharacterCatalog: false });
 		expect(useAppStore.getState().backupUpdatedAt).toBe(789);
+
+		now.mockReturnValue(900);
+		useAppStore
+			.getState()
+			.setNavigationPreferences({ showMonsterlingCatalog: false });
+		expect(useAppStore.getState().backupUpdatedAt).toBe(900);
+		now.mockReturnValue(901);
+		useAppStore
+			.getState()
+			.setNavigationPreferences({ showMonsterlingCatalog: false });
+		expect(useAppStore.getState().backupUpdatedAt).toBe(900);
 	});
 
 	it("migrates the highest existing level and strips legacy instance fields", () => {

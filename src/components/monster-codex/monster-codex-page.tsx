@@ -1,9 +1,12 @@
 import { CodexFilter } from "@/components/monster-codex/components/codex-filter";
 import { CodexList } from "@/components/monster-codex/components/codex-list";
 import { CodexRegions } from "@/components/monster-codex/components/codex-regions";
+import { useCodexStore } from "@/components/monster-codex/store/codex-store";
 import { PageTitle } from "@/components/shared/page-title";
 
 export const MonsterCodexPage = () => {
+	const region = useCodexStore((state) => state.filters.region);
+	const setCodexFilters = useCodexStore((state) => state.setCodexFilters);
 	return (
 		<div>
 			<PageTitle
@@ -12,7 +15,7 @@ export const MonsterCodexPage = () => {
 			/>
 
 			<div className="flex gap-5 flex-col">
-				<CodexRegions />
+				<CodexRegions region={region} onChange={setCodexFilters} />
 				<CodexFilter />
 				<CodexList />
 			</div>

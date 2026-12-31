@@ -7,7 +7,7 @@ Read this plan for Home, SEO, navigation-wide presentation, or Shared UI behavio
 - [x] Welcome users and link the available tracker features.
 - [x] Show linked counts for owned characters, owned monsterlings, cleared codex entries, and loadouts.
 - [x] Hide the optional roadmap section when no upcoming features are configured.
-- [x] Link the public Artifact, Character, and Equipment catalogs from the Home feature grid without adding ownership statistics.
+- [x] Link the public Artifact, Character, Equipment, and Monsterling catalogs from the Home feature grid without adding ownership statistics.
 
 ## SEO: Available
 
@@ -15,11 +15,11 @@ Read this plan for Home, SEO, navigation-wide presentation, or Shared UI behavio
 - [x] Use `<Page> - Mongil: Star Dive Tracker` route titles with concise page-specific H1 copy.
 - [x] Prevent unfinished and account routes from being indexed.
 - [x] Publish a sitemap, crawler directive, branded manifest, and home WebSite structured data.
-- [x] Publish the Artifact, Character, and Equipment catalogs through public metadata and the sitemap.
+- [x] Publish the Artifact, Character, Equipment, and Monsterling catalogs through public metadata and the sitemap.
 
 ## Navigation: Available
 
-- [x] Group the public Artifact, Character, and Equipment catalogs under Assets after Monsterlings and before Others.
+- [x] Group the public Artifact, Character, Equipment, and Monsterling catalogs under Assets after Monsterlings and before Others.
 - [x] Let users hide the Assets group or any catalog child from Settings, retain child choices independently, visually mark unchecked options, and suppress groups with no visible children.
 
 - [x] Standardize reusable entity cards at 120px and adopt one `EntityCardGrid` for owned collections, public catalogs, add dialogs, and loadout pickers, with consistent 12px gaps and 20px filter-to-grid spacing; preserve Codex and link-chain specializations.
