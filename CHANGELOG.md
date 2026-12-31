@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 — 2026-12-31
+
+- Record Elemental Sanctum clears by element, level (1–50) and elapsed time. Filter snapshots by element and use Notes for Trial details.
+- Start new snapshots with your highest Conquest difficulty and level for each boss or your highest Sanctum level for each element. Edit these records separately from snapshots and sync them through Google Drive.
+- Add an optional Conquest score with thousands separators on cards, previews and copied images.
+
 ## 1.3.1 — 2026-12-30
 
 - Fix the Add Monsterling dropdown for returning players whose saved options were missing Holy Big Bro and Holy Moley Mole.
