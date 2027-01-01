@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import toast from "react-hot-toast";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
 import { LoadoutSnapshotDialog } from "@/components/loadout-snapshots/components/create-loadout-snapshot-dialog";
 import { LoadoutSnapshotFilter } from "@/components/loadout-snapshots/components/loadout-snapshot-filter";
@@ -256,7 +257,17 @@ export const LoadoutSnapshotsList = () => {
 				onOpenChange={(open) => !open && setEditId(null)}
 				onSubmit={(value) => {
 					if (!editing) return;
-					updateLoadoutSnapshot(editing.id, value);
+					if (!updateLoadoutSnapshot(editing.id, value)) {
+						toast.error(
+							"Could not save the snapshot. Check the selected loadout.",
+						);
+						return;
+					}
+					if (value.replacementLoadoutId) {
+						setPreviewId(editing.id);
+						ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOT_REPLACE_LOADOUT);
+						toast.success("Snapshot loadout updated");
+					}
 					ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOT_UPDATE);
 					setEditId(null);
 				}}

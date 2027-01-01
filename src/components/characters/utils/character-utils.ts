@@ -6,6 +6,13 @@ import {
 import type { Character } from "@/data/characters/CHARACTERS_DATA";
 import { matchesSearchText } from "@/lib/search";
 
+export const characterDisplayName = (
+	character: Pick<Character, "name" | "variant">,
+) =>
+	character.variant
+		? `${character.name} (${character.variant})`
+		: character.name;
+
 export const isCharacterVisible = ({
 	is_hidden,
 }: Pick<Character, "is_hidden">) =>

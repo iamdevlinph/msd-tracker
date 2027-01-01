@@ -12,6 +12,10 @@ import {
 import { G_ACCESS_TOKEN_SESSION } from "@/constants";
 import { useAppStore } from "@/stores/app-store";
 import { defaultChecklistPreferences } from "@/stores/checklist-slice";
+import {
+	emptyLoadoutCharacterSlot,
+	type LoadoutOwned,
+} from "@/stores/loadouts-slice";
 import { DEFAULT_NAVIGATION_PREFERENCES } from "@/stores/navigation-preferences-slice";
 
 const { driveFetch, refreshGoogleAccessToken } = vi.hoisted(() => ({
@@ -779,6 +783,120 @@ describe("Drive Monsterling backups", () => {
 			"missing-definition": "Remote note",
 		});
 		expect(useAppStore.getState().backupUpdatedAt).toBe(77);
+	});
+
+	it("restores a corrected frozen build with the same run, even without the source inventory", async () => {
+		const characters = [1, 2, 3].map((characterId) => ({
+			...emptyLoadoutCharacterSlot(),
+			characterId,
+		})) as LoadoutOwned["characters"];
+		const original: LoadoutOwned = {
+			id: "original",
+			name: "Original",
+			characters,
+		};
+		const corrected = {
+			...original,
+			id: "corrected",
+			name: "Corrected",
+			characters: structuredClone(characters),
+		};
+		corrected.characters[0] = {
+			...characters[0],
+			artifactInstanceId: "orb",
+			equipment_ids: [1, null, null, null],
+			legendaryMonsterlingId: "legend",
+			monsterlingIds: ["m", null, null],
+			stat_values: { atk: 900 },
+		};
+		const clear = { element_id: 3 as const, level: 30, clear_time: "01:20.13" };
+		useAppStore.setState({
+			loadouts: { original, corrected },
+			charactersOwned: Object.fromEntries(
+				[1, 2, 3, 4].map((id) => [
+					id,
+					{
+						id,
+						awakening: 2,
+						skills: { basic: 1, switch: 2, special: 3, ultimate: 4 },
+					},
+				]),
+			),
+			artifactsOwned: { orb: { artifact_id: 5, fusion_level: 2 } },
+			monsterlingsOwned: {
+				m: {
+					monsterling_id: 67,
+					tier_id: 5,
+					traits: [{ tier_id: 5, stat_id: 7 }],
+					usedBy: [1],
+				},
+				legend: { monsterling_id: 100001, tier_id: 5, traits: [] },
+			},
+			monsterlingLinkChainLevels: { 67: 3, 68: 4 },
+		});
+		const store = useAppStore.getState();
+		const id = store.createLoadoutSnapshot({
+			loadoutId: "original",
+			name: "Clear",
+			tag: "elemental_sanctum",
+			details: clear,
+			notes: "Keep me",
+		}) as string;
+		store.setElementalSanctumLevels({ 3: 10 });
+		const before = useAppStore.getState();
+		expect(
+			store.updateLoadoutSnapshot(id, { replacementLoadoutId: "corrected" }),
+		).toBe(true);
+		const after = useAppStore.getState();
+		expect(after.backupUpdatedAt).toBeGreaterThan(before.backupUpdatedAt);
+		expect(after.loadouts).toBe(before.loadouts);
+		expect(after.accountProgression).toEqual(before.accountProgression);
+		expect(after.loadoutSnapshots[id].loadout.characters).not.toBe(
+			corrected.characters,
+		);
+		useAppStore.setState({
+			loadouts: {},
+			charactersOwned: {},
+			monsterlingsOwned: {},
+			monsterlingLinkChainLevels: {},
+			artifactsOwned: {},
+		});
+		const backup = JSON.parse(JSON.stringify(select(useAppStore.getState())));
+		useAppStore.setState({ loadoutSnapshots: {}, backupUpdatedAt: 1 });
+		driveFetch
+			.mockResolvedValueOnce({
+				ok: true,
+				json: async () => ({
+					files: [{ id: "file", name: "msd-tracker-state.json" }],
+				}),
+			})
+			.mockResolvedValueOnce({ ok: true, json: async () => backup });
+		await initSync();
+		await resolveSyncConflict("remote");
+		const restored = useAppStore.getState().loadoutSnapshots[id];
+		expect(restored).toMatchObject({
+			id,
+			name: "Clear",
+			tag: "elemental_sanctum",
+			created_at: before.loadoutSnapshots[id].created_at,
+			notes: "Keep me",
+			details: clear,
+			loadout: { name: "Corrected", characters: corrected.characters },
+			artifacts_owned: { orb: { artifact_id: 5, fusion_level: 2 } },
+		});
+		expect(Object.keys(restored.characters_owned)).toEqual(["1", "2", "3"]);
+		expect(restored.monsterlings_owned).toEqual({
+			m: {
+				monsterling_id: 67,
+				tier_id: 5,
+				traits: [{ tier_id: 5, stat_id: 7 }],
+			},
+			legend: { monsterling_id: 100001, tier_id: 5, traits: [] },
+		});
+		expect(restored.monsterling_link_chain_levels).toEqual({ 67: 3 });
+		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
+			{ 3: 10 },
+		);
 	});
 
 	it("applies the exact remote conflict snapshot without uploading it", async () => {

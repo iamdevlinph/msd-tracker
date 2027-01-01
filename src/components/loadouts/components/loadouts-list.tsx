@@ -4,7 +4,6 @@ import toast from "react-hot-toast";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
 import { EditArtifactDetailsDialog } from "@/components/artifacts/components/edit-artifact-details-dialog";
 import { EditCharacterDetailsDialog } from "@/components/characters/components/edit-character-details-dialog";
-import { isCharacterVisible } from "@/components/characters/utils/character-utils";
 import { CreateLoadoutSnapshotDialog } from "@/components/loadout-snapshots/components/create-loadout-snapshot-dialog";
 import { LoadoutCard } from "@/components/loadouts/components/loadout-card";
 import {
@@ -22,12 +21,11 @@ import {
 	LOADOUT_IMAGE_ACTIONS,
 	LOADOUT_TARGET_TYPES,
 } from "@/components/loadouts/loadout-constants";
+import { searchSavedLoadouts } from "@/components/loadouts/utils/search-saved-loadouts";
 import { EditMonsterlingDialog } from "@/components/monsterlings/components/edit-monsterling-dialog";
 import { CollectionEmptyState } from "@/components/shared/collection-empty-state";
 import { SearchInput } from "@/components/ui/search-input";
-import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
-import { matchesSearchText } from "@/lib/search";
 import { useAppStore } from "@/stores/app-store";
 import type { LoadoutOwned } from "@/stores/loadouts-slice";
 
@@ -63,22 +61,7 @@ export const LoadoutsList = () => {
 	const createLoadoutSnapshot = useAppStore(
 		(state) => state.createLoadoutSnapshot,
 	);
-	const loadoutEntries = Object.values(loadouts)
-		.filter((loadout) =>
-			[
-				loadout.name,
-				...loadout.characters.flatMap(({ characterId }) => {
-					if (characterId === null) return [];
-					const catalogCharacter = CHARACTERS_DATA[characterId];
-					const character =
-						catalogCharacter && isCharacterVisible(catalogCharacter)
-							? catalogCharacter
-							: null;
-					return character ? [character.name] : [];
-				}),
-			].some((searchableName) => matchesSearchText(searchableName, search)),
-		)
-		.sort((a, b) => a.name.localeCompare(b.name));
+	const loadoutEntries = searchSavedLoadouts(loadouts, search);
 	const previewLoadout = loadoutToPreview
 		? (loadouts[loadoutToPreview] ?? null)
 		: null;
