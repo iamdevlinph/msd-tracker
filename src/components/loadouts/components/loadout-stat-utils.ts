@@ -2,7 +2,7 @@ import {
 	ELEMENT_ID_BY_ELEMENT,
 	type ElementId,
 } from "@/data/elements/ELEMENTS_DATA";
-import { STAT_ID_BY_STAT } from "@/data/stats/STAT_DATA";
+import { STAT_DATA, STAT_ID_BY_STAT } from "@/data/stats/STAT_DATA";
 import type { LoadoutStatKey } from "@/stores/loadouts-slice";
 
 type StaticLoadoutStatKey = Exclude<LoadoutStatKey, "element_atk">;
@@ -28,3 +28,14 @@ export const ELEMENT_ATK_STAT_DATA: Record<ElementId, number> = {
 	[ELEMENT_ID_BY_ELEMENT.DARK]: STAT_ID_BY_STAT.PHYS_DMG,
 	[ELEMENT_ID_BY_ELEMENT.PHYSICAL]: STAT_ID_BY_STAT.PHYS_DMG,
 };
+
+const EDITOR_STAT_LABELS: Partial<Record<LoadoutStatKey, string>> = {
+	special_skill_cd: "Special Skill CD",
+	elem_weak_dmg_boost: "Elemental Weakness",
+	boss_enemy_dmg_boost: "DMG Boost Boss",
+};
+
+export const getLoadoutStatLabel = (key: LoadoutStatKey) =>
+	key === "element_atk"
+		? "Element ATK"
+		: (EDITOR_STAT_LABELS[key] ?? STAT_DATA[LOADOUT_STAT_DATA[key]].stat);

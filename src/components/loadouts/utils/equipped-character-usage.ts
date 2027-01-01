@@ -2,6 +2,7 @@ import {
 	type CharacterOwnedCostume,
 	resolveCharacterPortrait,
 } from "@/components/characters/utils/character-costume";
+import { characterDisplayName } from "@/components/characters/utils/character-utils";
 import type { Character, CharId } from "@/data/characters/CHARACTERS_DATA";
 import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
 import type { LoadoutCharacterSlot } from "@/stores/loadouts-slice";
@@ -33,11 +34,6 @@ type EquippedCharacterSlot = Pick<
 type EditableLoadoutEquipment = {
 	characters: readonly EquippedCharacterSlot[];
 };
-
-const characterDisplayName = (character: EquippedCharacter) =>
-	character.variant
-		? `${character.name} (${character.variant})`
-		: character.name;
 
 const compareCharacters = (a: EquippedCharacter, b: EquippedCharacter) =>
 	characterDisplayName(a).localeCompare(characterDisplayName(b)) || a.id - b.id;

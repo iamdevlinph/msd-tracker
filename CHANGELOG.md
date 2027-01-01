@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 — 2027-01-01
+
+- Choose a different saved loadout when editing a snapshot. Search by team or character, review the changes, and save a frozen copy of the current build while keeping your original clear and progression.
+
 ## 1.5.0 — 2027-01-01
 
 - Browse all monsterlings in the new Monsterling Catalog under Assets. Filter by region or source, and search by name or exact ID in both the catalog and Monster Codex.

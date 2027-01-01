@@ -44,6 +44,7 @@ export const ANALYTICS_EVENTS = {
 	LOADOUTS_RESET: "loadouts_reset",
 	LOADOUT_SNAPSHOT_CREATE: "loadout_snapshot_create",
 	LOADOUT_SNAPSHOT_UPDATE: "loadout_snapshot_update",
+	LOADOUT_SNAPSHOT_REPLACE_LOADOUT: "loadout_snapshot_replace_loadout",
 	CONQUEST_CLEARS_UPDATE: "conquest_clears_update",
 	ELEMENTAL_SANCTUM_LEVELS_UPDATE: "elemental_sanctum_levels_update",
 	LOADOUT_SNAPSHOT_PREVIEW: "loadout_snapshot_preview",

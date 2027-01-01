@@ -25,9 +25,14 @@ import {
 	type LoadoutSnapshotTag,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
 import { formatLoadoutSnapshotNameForTag } from "@/components/loadout-snapshots/utils/loadout-snapshot-name";
+import {
+	replacementProblem,
+	type SnapshotBuild,
+	selectSnapshotBuild,
+} from "@/components/loadout-snapshots/utils/snapshot-build";
 import type { StoreState } from "@/stores/app-store";
 import { nextBackupUpdatedAt } from "@/stores/backup-timestamp";
-import { type LoadoutOwned, normalizeLoadouts } from "@/stores/loadouts-slice";
+import { normalizeLoadouts } from "@/stores/loadouts-slice";
 
 const LOADOUT_SNAPSHOT_TAG_VALUES = Object.values(LOADOUT_SNAPSHOT_TAGS);
 const LOADOUT_SNAPSHOT_ELEMENT_VALUES = Object.values(
@@ -192,20 +197,25 @@ export const normalizeLoadoutSnapshotDetails = (
 	return null;
 };
 
-export type LoadoutSnapshot = {
+export type LoadoutSnapshot = SnapshotBuild & {
 	id: string;
 	name: string;
 	tag: LoadoutSnapshotTag;
 	created_at: number;
-	loadout: LoadoutOwned;
-	characters_owned: StoreState["charactersOwned"];
-	monsterlings_owned: StoreState["monsterlingsOwned"];
-	monsterling_link_chain_levels: StoreState["monsterlingLinkChainLevels"];
-	artifacts_owned: StoreState["artifactsOwned"];
 	/** Legacy records may omit these fields; normalization always materializes them. */
 	notes?: string;
 	details?: LoadoutSnapshotDetails | null;
 };
+
+type SnapshotUpdate =
+	| { replacementLoadoutId: string }
+	| {
+			replacementLoadoutId?: string;
+			name: string;
+			tag: LoadoutSnapshotTag;
+			notes?: string;
+			details?: unknown;
+	  };
 
 export type LoadoutSnapshotsSlice = {
 	loadoutSnapshots: Record<string, LoadoutSnapshot>;
@@ -219,26 +229,10 @@ export type LoadoutSnapshotsSlice = {
 		notes?: string;
 		details?: unknown;
 	}) => string | null;
-	updateLoadoutSnapshot: (
-		id: string,
-		input: {
-			name: string;
-			tag: LoadoutSnapshotTag;
-			notes?: string;
-			details?: unknown;
-		},
-	) => void;
+	updateLoadoutSnapshot: (id: string, input: SnapshotUpdate) => boolean;
 	deleteLoadoutSnapshot: (id: string) => void;
 	resetLoadoutSnapshots: () => void;
 };
-
-const selectRecord = <T>(
-	record: Record<string | number, T>,
-	ids: Set<string>,
-) =>
-	Object.fromEntries(
-		[...ids].flatMap((id) => (record[id] ? [[id, record[id]]] : [])),
-	) as Record<string, T>;
 
 export const normalizeLoadoutSnapshots = (
 	value: unknown,
@@ -332,50 +326,13 @@ export const createLoadoutSnapshotsSlice: StateCreator<
 		if (!loadout || !trimmedName) return null;
 		const snapshotName = trimmedName;
 		const snapshotDetails = normalizeLoadoutSnapshotDetails(tag, details);
-		const characterIds = new Set(
-			loadout.characters.flatMap(({ characterId }) =>
-				characterId === null ? [] : [String(characterId)],
-			),
-		);
-		const monsterlingIds = new Set(
-			loadout.characters.flatMap((slot) =>
-				[...slot.monsterlingIds, slot.legendaryMonsterlingId ?? null].filter(
-					(id): id is string => id !== null,
-				),
-			),
-		);
-		const artifactIds = new Set(
-			loadout.characters.flatMap(({ artifactInstanceId }) =>
-				artifactInstanceId === null ? [] : [artifactInstanceId],
-			),
-		);
-		const monsterlingsOwned = Object.fromEntries(
-			Object.entries(selectRecord(state.monsterlingsOwned, monsterlingIds)).map(
-				([id, { usedBy: _usedBy, ...owned }]) => [id, owned],
-			),
-		);
-		const linkChainIds = new Set(
-			Object.values(monsterlingsOwned).map(({ monsterling_id }) =>
-				String(monsterling_id),
-			),
-		);
 		const id = nanoid();
 		const snapshot: LoadoutSnapshot = {
 			id,
 			name: snapshotName,
 			tag,
 			created_at: nextBackupUpdatedAt(state.backupUpdatedAt),
-			loadout: structuredClone(loadout),
-			characters_owned: structuredClone(
-				selectRecord(state.charactersOwned, characterIds),
-			),
-			monsterlings_owned: structuredClone(monsterlingsOwned),
-			monsterling_link_chain_levels: structuredClone(
-				selectRecord(state.monsterlingLinkChainLevels, linkChainIds),
-			),
-			artifacts_owned: structuredClone(
-				selectRecord(state.artifactsOwned, artifactIds),
-			),
+			...structuredClone(selectSnapshotBuild(loadout, state)),
 			notes: normalizeLoadoutSnapshotNotes(notes),
 			details: snapshotDetails,
 		};
@@ -389,37 +346,53 @@ export const createLoadoutSnapshotsSlice: StateCreator<
 		}));
 		return id;
 	},
-	updateLoadoutSnapshot: (id, input) =>
-		set((state) => {
-			const current = state.loadoutSnapshots[id];
-			if (!current) return state;
+	updateLoadoutSnapshot: (id, input) => {
+		const state = get();
+		const current = state.loadoutSnapshots[id];
+		if (!current) return false;
+
+		let next = current;
+		if (input.replacementLoadoutId !== undefined) {
+			const source = state.loadouts[input.replacementLoadoutId];
+			if (!source || replacementProblem(source, state)) return false;
+			next = {
+				...current,
+				...structuredClone(selectSnapshotBuild(source, state)),
+			};
+		}
+
+		// A build-only correction must also work on older clears with missing metadata.
+		let accountProgression = state.accountProgression;
+		if ("name" in input) {
 			const name = input.name.trim();
-			if (!name) return state;
+			if (!name) return false;
 			const tag = LOADOUT_SNAPSHOT_TAG_VALUES.includes(input.tag)
 				? input.tag
 				: LOADOUT_SNAPSHOT_TAGS.OTHERS;
-			const snapshotName =
-				tag === current.tag ? name : formatLoadoutSnapshotNameForTag(name, tag);
 			const details = normalizeLoadoutSnapshotDetails(tag, input.details);
-			return {
-				accountProgression: progressionAfterClear(
-					state.accountProgression,
-					details,
-					current.details,
-				),
-				loadoutSnapshots: {
-					...state.loadoutSnapshots,
-					[id]: {
-						...current,
-						name: snapshotName,
-						tag,
-						notes: normalizeLoadoutSnapshotNotes(input.notes),
-						details,
-					},
-				},
-				backupUpdatedAt: nextBackupUpdatedAt(state.backupUpdatedAt),
+			accountProgression = progressionAfterClear(
+				accountProgression,
+				details,
+				current.details,
+			);
+			next = {
+				...next,
+				name:
+					tag === current.tag
+						? name
+						: formatLoadoutSnapshotNameForTag(name, tag),
+				tag,
+				notes: normalizeLoadoutSnapshotNotes(input.notes),
+				details,
 			};
-		}),
+		}
+		set({
+			accountProgression,
+			loadoutSnapshots: { ...state.loadoutSnapshots, [id]: next },
+			backupUpdatedAt: nextBackupUpdatedAt(state.backupUpdatedAt),
+		});
+		return true;
+	},
 	deleteLoadoutSnapshot: (id) =>
 		set((state) => {
 			const { [id]: _removed, ...loadoutSnapshots } = state.loadoutSnapshots;
