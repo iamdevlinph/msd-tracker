@@ -203,6 +203,7 @@ export type LoadoutSnapshot = SnapshotBuild & {
 	tag: LoadoutSnapshotTag;
 	created_at: number;
 	/** Legacy records may omit these fields; normalization always materializes them. */
+	elemental_sanctum?: ElementalSanctumLevels;
 	notes?: string;
 	details?: LoadoutSnapshotDetails | null;
 };
@@ -279,6 +280,9 @@ export const normalizeLoadoutSnapshots = (
 								snapshot.monsterling_link_chain_levels ?? {},
 							),
 							artifacts_owned: structuredClone(snapshot.artifacts_owned ?? {}),
+							elemental_sanctum: normalizeElementalSanctumLevels(
+								snapshot.elemental_sanctum,
+							),
 							notes: normalizeLoadoutSnapshotNotes(snapshot.notes),
 							details,
 						},
@@ -333,6 +337,8 @@ export const createLoadoutSnapshotsSlice: StateCreator<
 			tag,
 			created_at: nextBackupUpdatedAt(state.backupUpdatedAt),
 			...structuredClone(selectSnapshotBuild(loadout, state)),
+			// Keep the run's levels even if a later team correction changes elements.
+			elemental_sanctum: { ...state.accountProgression.elemental_sanctum },
 			notes: normalizeLoadoutSnapshotNotes(notes),
 			details: snapshotDetails,
 		};

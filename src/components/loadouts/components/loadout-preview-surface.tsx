@@ -12,6 +12,7 @@ import {
 	LOADOUT_PREVIEW_HIDDEN_STATS_WIDTH_REDUCTION,
 } from "./loadout-preview-constants";
 import type { LoadoutRenderData } from "./loadout-render-data";
+import { LoadoutSanctumLevels } from "./loadout-sanctum-levels";
 
 const SLOTS = [0, 1, 2] as const;
 
@@ -57,6 +58,11 @@ export const LoadoutPreviewSurface = ({
 	);
 	const liveMonsterlingLinkChainLevels = useAppStore(
 		(state) => state.monsterlingLinkChainLevels,
+	);
+	const sanctumLevels = useAppStore((state) =>
+		renderData
+			? renderData.elementalSanctum
+			: state.accountProgression.elemental_sanctum,
 	);
 	const charactersOwned = renderData?.charactersOwned ?? liveCharactersOwned;
 	const monsterlingsOwned =
@@ -116,7 +122,12 @@ export const LoadoutPreviewSurface = ({
 					showEquipmentSetNames={showEquipmentSetNames}
 				/>
 			))}
-			<footer className="flex justify-end px-1 pb-1 pt-2 text-sm text-muted-foreground">
+			<footer className="flex items-center justify-end gap-4 px-1 pb-1 pt-2 text-sm text-muted-foreground">
+				<LoadoutSanctumLevels
+					loadout={loadout}
+					charactersOwned={charactersOwned}
+					levels={sanctumLevels}
+				/>
 				<a href={SITE_URL} target="_blank" rel="noreferrer">
 					{SITE_URL}
 				</a>

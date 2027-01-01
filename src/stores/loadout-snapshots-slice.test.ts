@@ -41,6 +41,7 @@ describe("loadout snapshots store", () => {
 				name: "Others - Existing",
 				tag: LOADOUT_SNAPSHOT_TAGS.RIFT,
 				created_at: 10,
+				elemental_sanctum: { 1: 0, 2: 51, 3: 28, 4: "5", 9: 32 },
 				loadout,
 			},
 		};
@@ -49,6 +50,8 @@ describe("loadout snapshots store", () => {
 		expect(normalized.ok.name).toBe("Saved");
 		expect(normalized.ok.tag).toBe(LOADOUT_SNAPSHOT_TAGS.OTHERS);
 		expect(normalized.existing.name).toBe("Others - Existing");
+		expect(normalized.existing.elemental_sanctum).toEqual({ 3: 28 });
+		expect(normalized.ok.elemental_sanctum).toEqual({});
 		expect(normalized.ok.loadout.characters).toHaveLength(3);
 		normalized.ok.loadout.characters[0].stat_values = { atk: 9 };
 		expect(source.ok.loadout.characters[0].stat_values).toEqual({ atk: 1200 });
@@ -369,6 +372,9 @@ describe("Elemental Sanctum progression", () => {
 			loadoutId: "team",
 			...iceClear,
 		}) as string;
+		expect(
+			useAppStore.getState().loadoutSnapshots[id].elemental_sanctum,
+		).toEqual({ 2: 9, 3: 27 });
 		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
 			{
 				2: 9,
@@ -388,6 +394,9 @@ describe("Elemental Sanctum progression", () => {
 			...iceClear,
 			details: { ...iceClear.details, element_id: 2, level: 50 },
 		});
+		expect(
+			useAppStore.getState().loadoutSnapshots[lower].elemental_sanctum,
+		).toEqual({ 2: 9, 3: 30 });
 		expect(useAppStore.getState().accountProgression.elemental_sanctum).toEqual(
 			{
 				2: 50,

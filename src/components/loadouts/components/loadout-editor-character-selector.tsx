@@ -1,6 +1,7 @@
 import { Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Character } from "@/data/characters/CHARACTERS_DATA";
+import { LoadoutEditorSanctumLevel } from "./loadout-sanctum-levels";
 
 type LoadoutEditorCharacterSelectorProps = {
 	character: Character | null;
@@ -21,10 +22,11 @@ export const LoadoutEditorCharacterSelector = ({
 		<Button
 			type="button"
 			variant="outline"
-			className="min-w-0 flex-1 justify-start"
+			className="min-w-0 flex-1 justify-start px-2 sm:px-4"
 			onClick={onOpen}
 		>
-			<span className="truncate">{character?.name ?? "Select character"}</span>
+			<span className="truncate">{character?.name ?? "Select character"}</span>{" "}
+			{character && <LoadoutEditorSanctumLevel character={character} />}
 		</Button>
 		{characterId !== null && (
 			<Button

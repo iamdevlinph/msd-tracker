@@ -1,3 +1,4 @@
+import type { ElementalSanctumLevels } from "@/components/loadout-snapshots/utils/elemental-sanctum";
 import type { StoreState } from "@/stores/app-store";
 
 export type LoadoutRenderData = Pick<
@@ -6,4 +7,6 @@ export type LoadoutRenderData = Pick<
 	| "monsterlingsOwned"
 	| "monsterlingLinkChainLevels"
 	| "artifactsOwned"
->;
+> & {
+	elementalSanctum?: ElementalSanctumLevels;
+};
