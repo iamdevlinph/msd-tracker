@@ -40,6 +40,7 @@ Read this plan for Loadouts, portable code sharing, snapshots, previews, exports
 - [x] Record Reginula or Sorin for Legendary Conquest snapshots, default legacy records to Reginula, show the selected Monsterling across snapshot metadata, and filter Legendary snapshots by Monsterling.
 - [x] Show optional Conquest scores with digit grouping on cards, previews and exported images. Prefill each new snapshot from the selected boss’s highest difficulty and level.
 - [x] Record Elemental Sanctum clears by element, level (1–50) and elapsed time. Show the corresponding dungeon, prefill and filter by element, and let players edit account records for both Sanctum and Conquest.
+- [x] Show live Sanctum levels beside the selected character in the editor and once per team element in preview and image footers. Freeze recorded levels before applying a new clear, retain them through team corrections and Drive restores, and omit unknown levels on older snapshots.
 - [x] Add Drive-synced Settings control for equipment set-name captions and show active equipment sets with notification dots and portal effect tooltips in loadout previews.
 - [x] Add Drive-synced defaults for hiding equipment and compact Monsterlings in loadout and snapshot previews and exports, with temporary preview overrides.
 - [x] Add a Drive-synced default for hiding the full pinned-stat column in loadout and snapshot previews and exports, removing its reserved space with temporary preview overrides.

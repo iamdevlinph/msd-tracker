@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0 — 2027-01-01
+
+- See each character’s Elemental Sanctum level in the loadout editor. Previews and copied images show the highest recorded level once per team element, even when stats are hidden.
+- New snapshots keep the levels recorded at capture, including when you correct the team later. Older snapshots omit levels they never recorded.
+
 ## 1.6.0 — 2027-01-01
 
 - Choose a different saved loadout when editing a snapshot. Search by team or character, review the changes, and save a frozen copy of the current build while keeping your original clear and progression.

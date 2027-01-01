@@ -812,6 +812,7 @@ describe("Drive Monsterling backups", () => {
 		const clear = { element_id: 3 as const, level: 30, clear_time: "01:20.13" };
 		useAppStore.setState({
 			loadouts: { original, corrected },
+			accountProgression: { conquest: {}, elemental_sanctum: { 2: 15, 3: 27 } },
 			charactersOwned: Object.fromEntries(
 				[1, 2, 3, 4].map((id) => [
 					id,
@@ -881,6 +882,7 @@ describe("Drive Monsterling backups", () => {
 			created_at: before.loadoutSnapshots[id].created_at,
 			notes: "Keep me",
 			details: clear,
+			elemental_sanctum: { 2: 15, 3: 27 },
 			loadout: { name: "Corrected", characters: corrected.characters },
 			artifacts_owned: { orb: { artifact_id: 5, fusion_level: 2 } },
 		});
@@ -989,6 +991,9 @@ describe("Drive Monsterling backups", () => {
 		expect(useAppStore.getState().loadoutSnapshots.ice.details).toEqual(
 			remoteBackup.loadoutSnapshots.ice.details,
 		);
+		expect(
+			useAppStore.getState().loadoutSnapshots.ice.elemental_sanctum,
+		).toEqual({});
 		expect(useAppStore.getState().loadoutSnapshots.boss.details).toMatchObject({
 			score: 12345678,
 		});
@@ -1056,7 +1061,11 @@ describe("Drive Monsterling backups", () => {
 	}, 12000);
 
 	it("reports the upload lifecycle when keeping local conflict data", async () => {
+		const slot = emptyLoadoutCharacterSlot();
 		useAppStore.setState({
+			loadouts: {
+				saved: { id: "saved", name: "Saved", characters: [slot, slot, slot] },
+			},
 			navigationPreferences: {
 				...DEFAULT_NAVIGATION_PREFERENCES,
 				showMonsterlingCatalog: false,
@@ -1067,6 +1076,10 @@ describe("Drive Monsterling backups", () => {
 				elemental_sanctum: { 3: 41 },
 			},
 		});
+		const snapshotId = useAppStore.getState().createLoadoutSnapshot({
+			loadoutId: "saved",
+			name: "Local clear",
+		}) as string;
 		const remoteBackup = {
 			backupUpdatedAt: 20,
 			monsterCodexCompleted: [],
@@ -1092,6 +1105,9 @@ describe("Drive Monsterling backups", () => {
 			38: { difficulty: "raging", level: 5 },
 		});
 		expect(uploaded.accountProgression.elemental_sanctum).toEqual({ 3: 41 });
+		expect(uploaded.loadoutSnapshots[snapshotId].elemental_sanctum).toEqual({
+			3: 41,
+		});
 		expect(uploaded).not.toHaveProperty("syncConflict");
 
 		expect(toast.loading).toHaveBeenCalledWith("Uploading data", {

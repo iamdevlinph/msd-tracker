@@ -38,6 +38,7 @@ const snapshotRenderData = (snapshot: LoadoutSnapshot): LoadoutRenderData => ({
 	monsterlingsOwned: snapshot.monsterlings_owned,
 	monsterlingLinkChainLevels: snapshot.monsterling_link_chain_levels,
 	artifactsOwned: snapshot.artifacts_owned,
+	elementalSanctum: snapshot.elemental_sanctum,
 });
 
 export const LoadoutSnapshotsList = () => {
