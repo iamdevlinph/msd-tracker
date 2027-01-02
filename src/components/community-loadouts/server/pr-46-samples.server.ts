@@ -56,7 +56,7 @@ function member(id: number, slot: number) {
 				crit_rate: 54 + (id % 16),
 				crit_dmg: 152 + id,
 				special_skill_cd: 16 + slot,
-				element_atk: 1320 + id * 15,
+				element_atk: 30 + (id % 11) * 1.5,
 			},
 		},
 	};
