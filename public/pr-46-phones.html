@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; frame-src https://feature-community-loadouts-msd-tracker.iamdevlinph.workers.dev">
+  <title>PR 46 mobile layout check</title>
+  <style>
+    body { margin: 0; color: white; background: #494c55; font: 14px system-ui; }
+    nav { display: flex; gap: 14px; align-items: center; height: 32px; padding-left: 6px; }
+    a { color: white; }
+    iframe { display:block; background: white; border:none; }
+    body:has(#w320:checked) iframe { width: 320px; height: 568px; }
+    body:has(#w360:checked) iframe { width: 360px; height: 740px; }
+    body:has(#w375:checked) iframe { width: 375px; height: 667px; }
+    body:has(#w390:checked) iframe { width: 390px; height: 844px; }
+    body:has(#w430:checked) iframe { width: 430px; height: 932px; }
+    body:has(#w844:checked) iframe { width: 844px; height: 390px; }
+    body:has(#w768:checked) iframe { width: 768px; height: 900px; }
+  </style>
+</head>
+<body>
+<nav>
+  <label><input id="w320" type="radio" name="size"> 320 × 568</label>
+  <label><input id="w360" type="radio" name="size"> 360 × 740</label>
+  <label><input id="w375" type="radio" name="size"> 375 × 667</label>
+  <label><input id="w390" type="radio" name="size" checked> 390 × 844</label>
+  <label><input id="w430" type="radio" name="size"> 430 × 932</label>
+  <label><input id="w844" type="radio" name="size"> 844 × 390</label>
+  <label><input id="w768" type="radio" name="size"> 768 × 900</label>
+</nav>
+<nav>
+  <a href="https://feature-community-loadouts-msd-tracker.iamdevlinph.workers.dev/community-loadouts" target="phone">Community</a>
+  <a href="https://feature-community-loadouts-msd-tracker.iamdevlinph.workers.dev/community-loadouts?loadoutId=fire-burst" target="phone">Loadout</a>
+  <a href="https://feature-community-loadouts-msd-tracker.iamdevlinph.workers.dev/community-loadouts?snapshotId=wind-rift" target="phone">Snapshot</a>
+  <a href="https://feature-community-loadouts-msd-tracker.iamdevlinph.workers.dev/loadout-snapshots" target="phone">Private snapshots</a>
+  <a href="https://feature-community-loadouts-msd-tracker.iamdevlinph.workers.dev/loadouts" target="phone">Private loadouts</a>
+</nav>
+<iframe name="phone" title="Responsive preview" src="https://feature-community-loadouts-msd-tracker.iamdevlinph.workers.dev/community-loadouts"></iframe>
+</body>
+</html>
