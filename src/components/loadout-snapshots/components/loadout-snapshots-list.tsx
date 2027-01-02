@@ -172,7 +172,7 @@ export const LoadoutSnapshotsList = () => {
 									notes={snapshot.notes}
 								/>
 							</div>
-							<div className="relative z-10 grid min-w-0 gap-2 sm:max-w-sm">
+							<div className="relative z-10 grid min-w-0 gap-2 sm:min-w-40 sm:max-w-sm">
 								<LoadoutActions
 									loadoutName={snapshot.name}
 									onPreview={() => {
@@ -202,10 +202,9 @@ export const LoadoutSnapshotsList = () => {
 						page={safePage}
 						pageCount={pageCount}
 						pageSize={pageSize}
-						onPageChange={setPage}
-						onPageSizeChange={(nextPageSize) => {
+						onPageChange={(nextPage, nextPageSize) => {
+							setPage(nextPage);
 							setPageSize(nextPageSize);
-							setPage(1);
 						}}
 					/>
 				</div>

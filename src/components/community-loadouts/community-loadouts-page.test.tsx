@@ -74,12 +74,13 @@ it("keeps the pager in place while changing pages or the number of teams per pag
 	const main = screen.getByRole("main");
 	main.scrollBy = vi.fn();
 	const results = screen.getByRole("region", { name: "Shared teams" });
-	// jsdom doesn't lay out the cards. Supply the old and new grid bounds.
-	const bounds = vi
-		.spyOn(results, "getBoundingClientRect")
-		.mockReturnValue(new DOMRect(0, 0, 960, 700));
 	const pager = screen.getByRole("group", { name: "Community pagination" });
+	// jsdom doesn't lay out the cards. Supply the pager position after each response.
+	const bounds = vi
+		.spyOn(pager, "getBoundingClientRect")
+		.mockReturnValue(new DOMRect(0, 700, 160, 44));
 	fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+	expect(results.getAttribute("aria-busy")).toBe("true");
 	expect(requests.at(-1)).toMatchObject({ page: 2, page_size: 12 });
 	expect(screen.getAllByRole("article")).toHaveLength(12);
 	expect(screen.getByText("Team 1")).toBeTruthy();
@@ -87,9 +88,10 @@ it("keeps the pager in place while changing pages or the number of teams per pag
 	expect(pager.isConnected).toBe(true);
 	expect(main.scrollBy).not.toHaveBeenCalled();
 
-	bounds.mockReturnValue(new DOMRect(0, 0, 960, 200));
+	bounds.mockReturnValue(new DOMRect(0, 200, 160, 44));
 	finishNext(page(items.slice(12)));
 	await screen.findByText("Team 13");
+	expect(results.getAttribute("aria-busy")).toBe("false");
 	expect(screen.getByText("Page 2 of 2")).toBeTruthy();
 	expect(screen.getAllByRole("article")).toHaveLength(1);
 	expect(pager.isConnected).toBe(true);
@@ -98,7 +100,7 @@ it("keeps the pager in place while changing pages or the number of teams per pag
 		key: "ArrowDown",
 	});
 	fireEvent.click(screen.getByRole("option", { name: "24" }));
-	bounds.mockReturnValue(new DOMRect(0, 0, 960, 860));
+	bounds.mockReturnValue(new DOMRect(0, 860, 160, 44));
 	await screen.findByText("Team 1");
 	expect(requests.at(-1)).toMatchObject({ page: 1, page_size: 24 });
 	expect(screen.getAllByRole("article")).toHaveLength(13);

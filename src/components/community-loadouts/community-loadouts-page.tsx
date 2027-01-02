@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { CollectionEmptyState } from "@/components/shared/collection-empty-state";
 import { CollectionPagination } from "@/components/shared/collection-pagination";
 import { PageTitle } from "@/components/shared/page-title";
@@ -34,8 +34,6 @@ export const CommunityLoadoutsPage = () => {
 	const roster = useAppStore((s) => s.charactersOwned);
 	const ownedIds = Object.keys(roster).map(Number);
 	const [filters, setFilters] = useState(DEFAULT_FILTERS);
-	const grid = useRef<HTMLElement>(null);
-	const pageBottom = useRef<number | undefined>(undefined);
 	const [query, setQuery] = useState("");
 	useEffect(() => {
 		const delay = setTimeout(() => setQuery(filters.query), 250);
@@ -59,20 +57,6 @@ export const CommunityLoadoutsPage = () => {
 			queryFn: ({ signal }) =>
 				communityRequest({ action: "feed", filters: requestFilters }, signal),
 		});
-	const handlePageChange = (page: number, pageSize = filters.page_size) => {
-		pageBottom.current = grid.current?.getBoundingClientRect().bottom;
-		setFilters((f) => ({ ...f, page, page_size: pageSize }));
-	};
-	// Keep the pager under the pointer when the number of rows changes.
-	useLayoutEffect(() => {
-		if (isPlaceholderData) return;
-		const current = grid.current;
-		if (data?.items.length && current && pageBottom.current !== undefined) {
-			const shift = current.getBoundingClientRect().bottom - pageBottom.current;
-			if (shift) current.closest("main")?.scrollBy(0, shift);
-		}
-		pageBottom.current = undefined;
-	}, [data, isPlaceholderData]);
 	const sharingDisabled = error instanceof CommunityDisabledError;
 	const pages = Math.max(1, Math.ceil((data?.total ?? 0) / filters.page_size));
 	useEffect(() => {
@@ -108,10 +92,9 @@ export const CommunityLoadoutsPage = () => {
 				)}
 				<CommunityFilters
 					filters={filters}
-					onChange={(patch) => {
-						pageBottom.current = undefined;
-						setFilters((current) => ({ ...current, ...patch, page: 1 }));
-					}}
+					onChange={(patch) =>
+						setFilters((current) => ({ ...current, ...patch, page: 1 }))
+					}
 					signedIn={!!account}
 					ownedIds={ownedIds}
 				/>
@@ -132,7 +115,6 @@ export const CommunityLoadoutsPage = () => {
 				) : data?.items.length ? (
 					<div className="grid min-w-0 gap-2">
 						<section
-							ref={grid}
 							aria-label="Shared teams"
 							aria-busy={isPlaceholderData}
 							className="grid min-w-0 grid-cols-1 gap-3 aria-busy:opacity-60 @xl:grid-cols-2 @4xl:grid-cols-3 @min-[75rem]:grid-cols-4 @min-[112rem]:grid-cols-6"
@@ -148,8 +130,10 @@ export const CommunityLoadoutsPage = () => {
 							page={Math.min(filters.page, pages)}
 							pageCount={pages}
 							pageSize={filters.page_size}
-							onPageChange={handlePageChange}
-							onPageSizeChange={(pageSize) => handlePageChange(1, pageSize)}
+							isPending={isPlaceholderData}
+							onPageChange={(page, pageSize) =>
+								setFilters((f) => ({ ...f, page, page_size: pageSize }))
+							}
 						/>
 					</div>
 				) : (

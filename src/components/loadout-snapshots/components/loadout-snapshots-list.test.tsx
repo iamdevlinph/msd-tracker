@@ -856,6 +856,37 @@ describe("LoadoutSnapshotsList", () => {
 		).toBe(true);
 	});
 
+	it("keeps the pager in view when returning from a single snapshot to a full page", () => {
+		useAppStore.setState({
+			loadoutSnapshots: Object.fromEntries(
+				Array.from({ length: 11 }, (_, index) => {
+					const id = String(index);
+					return [id, snapshot(id, `Clear ${index}`, "others", index)];
+				}),
+			),
+		});
+		render(
+			<main>
+				<LoadoutSnapshotsList />
+			</main>,
+		);
+		fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+		expect(
+			screen.getAllByRole("button", { name: /snapshot row$/ }),
+		).toHaveLength(1);
+		const main = screen.getByRole("main");
+		main.scrollBy = vi.fn();
+		const pager = screen.getByRole("group", { name: "Snapshot pagination" });
+		vi.spyOn(pager, "getBoundingClientRect")
+			.mockReturnValueOnce(new DOMRect(0, 404, 265, 44))
+			.mockReturnValue(new DOMRect(0, 1731, 265, 44));
+		fireEvent.click(screen.getByRole("button", { name: "Previous page" }));
+		expect(
+			screen.getAllByRole("button", { name: /snapshot row$/ }),
+		).toHaveLength(10);
+		expect(main.scrollBy).toHaveBeenCalledWith(0, 1327);
+	});
+
 	it("clamps after deletion and hides pagination only for empty results", () => {
 		useAppStore.setState({
 			loadoutSnapshots: Object.fromEntries(
