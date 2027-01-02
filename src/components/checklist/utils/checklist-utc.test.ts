@@ -6,7 +6,10 @@ import {
 	isWeekendChecklistDefinition,
 	occurrenceKey,
 } from "@/components/checklist/utils/checklist";
-import type { ChecklistDefinition } from "@/data/checklist/CHECKLIST_DATA";
+import {
+	CHECKLIST_AVAILABILITY,
+	type ChecklistDefinition,
+} from "@/data/checklist/CHECKLIST_DATA";
 
 const DAY = 86_400_000;
 const dailyEvent = {
@@ -84,6 +87,32 @@ describe("checklist UTC scheduling", () => {
 			"ending-soon",
 		);
 		expect(getChecklistStatus(season, occurrence, close, true)).toBe("expired");
+	});
+
+	it("switches between weekday and weekend events without overlap at UTC midnight", () => {
+		const weekdays = {
+			...dailyEvent,
+			weeklyAvailability: CHECKLIST_AVAILABILITY.WEEKDAYS,
+		};
+		const weekend = {
+			...dailyEvent,
+			id: "fixture-weekend-event",
+			weeklyAvailability: CHECKLIST_AVAILABILITY.WEEKEND,
+		};
+		const saturday = Date.parse("2026-08-01T00:00:00Z");
+		const monday = Date.parse("2026-08-03T00:00:00Z");
+		const statuses = (now: number) =>
+			[weekdays, weekend].map((event) =>
+				getChecklistStatus(event, getOccurrence(event, now), now),
+			);
+
+		expect(statuses(saturday - 1)).toEqual(["ending-soon", "unavailable"]);
+		expect(statuses(saturday)).toEqual(["unavailable", "ending-soon"]);
+		expect(getOccurrence(weekdays, saturday).availability?.nextOpensAt).toBe(
+			monday,
+		);
+		expect(statuses(monday - 1)).toEqual(["unavailable", "ending-soon"]);
+		expect(statuses(monday)).toEqual(["ending-soon", "unavailable"]);
 	});
 
 	it("restricts weekly completion to the weekend while retaining Monday keys", () => {

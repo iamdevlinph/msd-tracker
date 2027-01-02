@@ -4,7 +4,6 @@ import { ChecklistCompletionControls } from "@/components/checklist/components/c
 import { ChecklistStatusDisplay } from "@/components/checklist/components/checklist-status";
 import {
 	CHECKLIST_STATUSES,
-	type ChecklistOccurrence,
 	formatCountdown,
 	isChecklistTask,
 	isEventOrSeason,
@@ -40,21 +39,22 @@ type ChecklistItemRowProps = {
 	onEditPermanentNote: (definition: ChecklistDefinition) => void;
 };
 
-const getAvailabilityCountdown = (
-	occurrence: ChecklistOccurrence,
-	now: number,
-	isUnavailable: boolean,
-) => {
-	const { availability, nextResetAt } = occurrence;
-	if (!availability) return undefined;
-	if (isUnavailable) {
-		const remaining = formatCountdown(availability.nextOpensAt - now);
-		return { label: `Opens in ${remaining}`, text: `in ${remaining}` };
-	}
+const getAvailabilityCountdown = (item: ChecklistViewItem, now: number) => {
+	const { availability, nextResetAt, endAt } = item.occurrence;
+	if (!availability || item.fullyCompleted) return undefined;
+	const isUnavailable = item.status === CHECKLIST_STATUSES.UNAVAILABLE;
 	const resetsBeforeClose =
 		nextResetAt !== undefined && nextResetAt < availability.closesAt;
-	const boundary = resetsBeforeClose ? nextResetAt : availability.closesAt;
+	const boundary = isUnavailable
+		? availability.nextOpensAt
+		: resetsBeforeClose
+			? nextResetAt
+			: availability.closesAt;
+	// Let the event's own deadline take precedence over a later window or reset.
+	if (endAt !== undefined && endAt <= boundary) return undefined;
 	const remaining = formatCountdown(boundary - now);
+	if (isUnavailable)
+		return { label: `Opens in ${remaining}`, text: `in ${remaining}` };
 	return {
 		label: `${resetsBeforeClose ? "Resets" : "Closes"} in ${remaining}`,
 		text: remaining,
@@ -66,9 +66,6 @@ const getCompletedCountdown = (
 	now: number,
 ): { label: string; text: string } | undefined => {
 	const { definition, occurrence } = item;
-	if (occurrence.availability && occurrence.availability.closesAt > now) {
-		return getAvailabilityCountdown(occurrence, now, false);
-	}
 	if (item.fullyCompleted) {
 		if (!occurrence.endAt || occurrence.endAt <= now) return undefined;
 		const text = formatCountdown(occurrence.endAt - now);
@@ -124,9 +121,10 @@ export const ChecklistItemRow = ({
 }: ChecklistItemRowProps) => {
 	const { definition, occurrence, fullyCompleted, status } = item;
 	const customTask = isChecklistTask(definition);
+	const availabilityCountdown = getAvailabilityCountdown(item, now);
 	const completedCountdown =
 		status === CHECKLIST_STATUSES.COMPLETED
-			? getCompletedCountdown(item, now)
+			? (availabilityCountdown ?? getCompletedCountdown(item, now))
 			: undefined;
 	const resettingSoonAt =
 		status === CHECKLIST_STATUSES.ENDING_SOON &&
@@ -135,11 +133,6 @@ export const ChecklistItemRow = ({
 			occurrence.nextResetAt < occurrence.endAt)
 			? occurrence.nextResetAt
 			: undefined;
-	const availabilityCountdown = getAvailabilityCountdown(
-		occurrence,
-		now,
-		status === CHECKLIST_STATUSES.UNAVAILABLE,
-	);
 	const countdownLabel = fullyCompleted
 		? "Fully completed"
 		: status === CHECKLIST_STATUSES.COMPLETED

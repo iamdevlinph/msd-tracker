@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.1 — 2027-01-02
+
+- Limit Elemental Sanctum Daily Bonus to weekdays and keep Elemental Sanctum on weekends. Only one entry can be checked off each day. They switch at 00:00 UTC on Saturday and Monday.
+- Show the next opening on inactive checklist rows and respect limited events’ start and end times.
+
 ## 1.7.0 — 2027-01-01
 
 - See each character’s Elemental Sanctum level in the loadout editor. Previews and copied images show the highest recorded level once per team element, even when stats are hidden.
