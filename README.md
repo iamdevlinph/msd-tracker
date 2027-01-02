@@ -31,7 +31,7 @@ Never commit `.env.local` or expose `GOOGLE_CLIENT_SECRET` to the browser.
 
 ### Community Loadouts
 
-Run `pnpm exec wrangler d1 migrations apply COMMUNITY_DB --local` before starting `pnpm dev`. The local Worker uses the D1 binding in `wrangler.jsonc`. The all-zero database ID is a local placeholder. Before a release, configure a dedicated D1 database for the target environment and apply its migrations separately. Building this branch does not provision or migrate a live database.
+Run `pnpm exec wrangler d1 migrations apply COMMUNITY_DB --env local --local` before starting `pnpm dev`. The dev server uses the `local` environment in `wrangler.jsonc`. The all-zero D1 placeholder only runs locally and is excluded from the uploaded Worker. Before a release, configure a dedicated D1 database for the target environment and apply its migrations separately. Building this branch does not provision or migrate a live database.
 
 Visitors can open `/community-loadouts` or a shared link without signing in. Publishing, liking and managing a display name use the Google session established on Account, which also enables Drive sync. D1 stores community profiles, publications and likes separately from local progress and private Drive backups. Deleting a local copy leaves its public link active. Use **Mine** to find the post and unpublish it.
 
