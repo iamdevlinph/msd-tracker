@@ -110,13 +110,16 @@ export const LoadoutSnapshotRunFilters = ({
 				</Select>
 			)}
 			{hasSnapshotElementFilter(filters.tag) && (
-				<div className="flex flex-wrap items-center gap-2">
+				<div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-between">
 					{!levels && (
-						<span className="text-sm text-muted-foreground">
+						<span className="text-sm text-muted-foreground max-sm:w-25 max-sm:text-xs">
 							{isSanctum ? "Sanctum element" : "Boss element"}
 						</span>
 					)}
-					<FilterButtonGroup aria-label="Filter loadout snapshots by element">
+					<FilterButtonGroup
+						aria-label="Filter loadout snapshots by element"
+						className="max-sm:min-w-45 max-sm:flex-1 max-sm:flex-nowrap"
+					>
 						{LOADOUT_SNAPSHOT_ELEMENT_OPTIONS.map(
 							({ value: id, label: element }) => (
 								<FilterToggleButton
@@ -134,7 +137,11 @@ export const LoadoutSnapshotRunFilters = ({
 											? `${element} · Highest clear ${levels[id] ?? "not set"}`
 											: element
 									}
-									className={showLevels ? "gap-1 px-2 sm:px-3" : undefined}
+									className={
+										showLevels
+											? "gap-1 px-2 sm:px-3 max-sm:min-w-0 max-sm:flex-1 max-sm:px-0"
+											: "max-sm:h-10 max-sm:min-w-0 max-sm:flex-1 max-sm:px-0"
+									}
 									onClick={() =>
 										onChange({
 											run_elements: toggleValue(filters.run_elements, id),
@@ -161,7 +168,10 @@ export const LoadoutSnapshotRunFilters = ({
 
 			{isConquest && (
 				<>
-					<FilterButtonGroup aria-label="Filter loadout snapshots by boss">
+					<FilterButtonGroup
+						aria-label="Filter loadout snapshots by boss"
+						className="max-sm:w-full max-sm:flex-nowrap"
+					>
 						{LOADOUT_SNAPSHOT_CONQUEST_BOSS_IDS.map((id) => {
 							const boss = MONSTERLINGS_DATA[id];
 							return (
@@ -171,6 +181,7 @@ export const LoadoutSnapshotRunFilters = ({
 									isSelected={filters.boss_ids.includes(id)}
 									aria-label={boss.name}
 									title={boss.name}
+									className="max-sm:h-10 max-sm:min-w-0 max-sm:flex-1 max-sm:px-0"
 									onClick={() =>
 										onChange({
 											boss_ids: toggleValue(filters.boss_ids, id),

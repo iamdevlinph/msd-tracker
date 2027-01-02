@@ -43,7 +43,7 @@ export const CollectionPagination = ({
 	return (
 		<div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
 			<label
-				className="flex items-center gap-2 text-sm text-muted-foreground"
+				className="flex items-center gap-2 text-sm text-muted-foreground max-sm:text-xs"
 				htmlFor={pageSizeId}
 			>
 				<span>{pageSizeLabel}</span>
@@ -51,7 +51,12 @@ export const CollectionPagination = ({
 					value={pageSize.toString()}
 					onValueChange={(value) => onPageSizeChange(Number(value))}
 				>
-					<SelectTrigger id={pageSizeId} aria-label={pageSizeLabel} size="sm">
+					<SelectTrigger
+						id={pageSizeId}
+						aria-label={pageSizeLabel}
+						size="sm"
+						className="max-sm:h-10!"
+					>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -66,7 +71,10 @@ export const CollectionPagination = ({
 			<div aria-live="polite" className="text-sm text-muted-foreground">
 				Page {page} of {pageCount}
 			</div>
-			<ButtonGroup aria-label={label} className="ml-auto">
+			<ButtonGroup
+				aria-label={label}
+				className="ml-auto max-sm:w-full max-sm:[&>button]:h-11 max-sm:[&>button]:flex-1"
+			>
 				<Button
 					type="button"
 					variant="outline"

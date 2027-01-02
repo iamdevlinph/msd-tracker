@@ -66,9 +66,9 @@ export const LoadoutSanctumLevels = ({
 	}
 	if (!teamLevels.size) return null;
 	return (
-		<div className="mr-auto flex items-center gap-4 font-medium">
+		<div className="mr-auto flex flex-wrap items-center gap-4 font-medium">
 			Elemental Sanctum
-			<ul className="flex gap-5 text-foreground">
+			<ul className="flex flex-wrap gap-x-5 gap-y-2 text-foreground">
 				{Array.from(teamLevels, ([id, level]) => (
 					<li key={id} className="flex items-center gap-1.5 whitespace-nowrap">
 						<img src={ELEMENTS_DATA[id].image} alt="" className="size-5" />

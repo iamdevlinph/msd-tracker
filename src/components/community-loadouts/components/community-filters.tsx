@@ -74,6 +74,7 @@ export const CharacterFilter = ({
 			<div className="flex flex-wrap items-center gap-2">
 				<Button
 					ref={trigger}
+					className="max-sm:h-10 max-sm:flex-1 max-sm:gap-1 max-sm:px-2! max-sm:text-xs"
 					variant={count || open ? "secondary" : "outline"}
 					aria-expanded={open}
 					onClick={() => setOpen(!open)}
@@ -82,15 +83,21 @@ export const CharacterFilter = ({
 					Characters{count ? ` (${count})` : ""}
 					{open ? <ChevronUpIcon /> : <ChevronDownIcon />}
 				</Button>
-				<div className="flex flex-wrap items-center gap-2">
+				<div className="flex flex-wrap items-center justify-between gap-2 max-sm:grow">
 					{hasSnapshotElementFilter(f.tag) && (
-						<span className="text-sm text-muted-foreground">Team element</span>
+						<span className="text-sm text-muted-foreground max-sm:w-25 max-sm:text-xs">
+							Team element
+						</span>
 					)}
-					<FilterButtonGroup aria-label="Team elements">
+					<FilterButtonGroup
+						aria-label="Team elements"
+						className="max-sm:min-w-45 max-sm:flex-1 max-sm:flex-nowrap"
+					>
 						{Object.values(LOADOUT_SNAPSHOT_ELEMENTS).map((id) => (
 							<FilterToggleButton
 								key={id}
 								size="icon"
+								className="max-sm:h-10 max-sm:flex-1"
 								aria-label={ELEMENTS_DATA[id].element}
 								title={ELEMENTS_DATA[id].element}
 								isSelected={f.elements.includes(id)}
@@ -120,7 +127,10 @@ export const CharacterFilter = ({
 				<div
 					className={cn("grid gap-3", open && "rounded-lg border bg-card p-3")}
 				>
-					<FilterButtonGroup aria-label="Characters A to Z" className="gap-2">
+					<FilterButtonGroup
+						aria-label="Characters A to Z"
+						className="gap-2 max-sm:grid max-sm:w-full max-sm:grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))]"
+					>
 						{characters
 							.filter((c) => open || f.characters.includes(c.id))
 							.map((c) => {
@@ -140,7 +150,9 @@ export const CharacterFilter = ({
 												}
 												className={cn(
 													"relative rounded-md! border-0! p-0! bg-cover hover:ring-2 hover:ring-ring focus-visible:ring-offset-2",
-													open ? "size-12" : "size-10",
+													open
+														? "size-12 max-sm:aspect-square max-sm:size-auto max-sm:max-w-14"
+														: "size-10",
 													selected &&
 														"ring-2 ring-primary ring-offset-2 ring-offset-background",
 												)}
@@ -222,16 +234,20 @@ export const CommunityFilters = ({
 	return (
 		<div className="grid min-w-0 gap-3">
 			<div className="flex flex-wrap items-center gap-2">
-				<div className="min-w-48 flex-1">
+				<div className="min-w-48 flex-1 max-sm:basis-full">
 					<SearchInput
 						aria-label="Search community"
-						placeholder="Search by title, character or player"
+						placeholder="Title, character or player"
+						className="max-sm:placeholder:text-xs max-sm:placeholder-shown:pr-2"
 						maxLength={120}
 						value={f.query}
 						onValueChange={(query) => onChange({ query })}
 					/>
 				</div>
-				<FilterButtonGroup aria-label="Publication type">
+				<FilterButtonGroup
+					aria-label="Publication type"
+					className="max-sm:w-full max-sm:[&>button]:h-10 max-sm:[&>button]:flex-1 max-sm:[&>button]:px-2"
+				>
 					{(["all", "loadout", "snapshot"] as const).map((kind, i) => (
 						<FilterToggleButton
 							key={kind}
@@ -242,7 +258,10 @@ export const CommunityFilters = ({
 						</FilterToggleButton>
 					))}
 				</FilterButtonGroup>
-				<ButtonGroup aria-label="Sort publications">
+				<ButtonGroup
+					aria-label="Sort publications"
+					className="max-sm:min-w-0 max-sm:flex-1 max-sm:[&>button]:h-10 max-sm:[&>button]:w-full"
+				>
 					<SortSelect
 						ariaLabel="Sort publications"
 						value={f.sort}
@@ -258,6 +277,7 @@ export const CommunityFilters = ({
 						variant="secondary"
 						size="icon"
 						title="Clear filters"
+						className="max-sm:size-10"
 						aria-label="Clear filters"
 						onClick={() =>
 							onChange({ ...DEFAULT_FILTERS, page_size: f.page_size })
@@ -278,8 +298,12 @@ export const CommunityFilters = ({
 						}
 					/>
 				)}
-				<FilterButtonGroup aria-label="Team ownership">
+				<FilterButtonGroup
+					aria-label="Team ownership"
+					className="max-sm:flex-1"
+				>
 					<FilterToggleButton
+						className="max-sm:h-10 max-sm:flex-1"
 						isSelected={f.owned !== null}
 						onClick={() =>
 							onChange({ owned: f.owned === null ? ownedIds : null })
@@ -306,7 +330,7 @@ export const CommunityFilters = ({
 					</FilterButtonGroup>
 				)}
 			</div>
-			<div className="flex flex-wrap items-center gap-2 empty:hidden">
+			<div className="flex flex-wrap items-center gap-2 empty:hidden max-sm:[&>button]:h-10 max-sm:[&>button]:w-full">
 				<LoadoutSnapshotRunFilters filters={f} onChange={onChange} />
 			</div>
 			<CharacterFilter filters={f} onChange={onChange} />

@@ -62,7 +62,7 @@ export const LoadoutPreviewCharacter = ({
 				"grid h-[120px] items-center gap-2 rounded-lg border bg-card px-1 pr-0",
 				hideStatValues
 					? "grid-cols-[44px_120px]"
-					: "grid-cols-[44px_82px_120px]",
+					: "grid-cols-[44px_82px_120px] @max-[26rem]/preview:h-auto @max-[26rem]/preview:grid-cols-[44px_120px]",
 			)}
 		>
 			<div className="grid content-center gap-2">
@@ -101,7 +101,7 @@ export const LoadoutPreviewCharacter = ({
 				</div>
 			</div>
 			{!hideStatValues && (
-				<div className="grid h-[104px] content-center gap-1 border-l border-primary/60 pl-2">
+				<div className="grid h-[104px] content-center gap-1 border-l border-primary/60 pl-2 @max-[26rem]/preview:col-span-full @max-[26rem]/preview:row-start-2 @max-[26rem]/preview:h-auto @max-[26rem]/preview:grid-cols-2 @max-[26rem]/preview:border-l-0 @max-[26rem]/preview:pb-2 @max-[26rem]/preview:pl-0">
 					{STAT_ROWS.map((rowKey, index) => {
 						const key = orderedPinnedStatIds[index];
 						if (!key) return <span key={rowKey} className="h-4" />;

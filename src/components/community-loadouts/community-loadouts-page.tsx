@@ -90,11 +90,13 @@ export const CommunityLoadoutsPage = () => {
 				{!sharingDisabled && (
 					<div className="flex flex-wrap items-center justify-between gap-2">
 						{data?.sample ? (
-							<div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+							<div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground max-sm:contents">
 								<span className="rounded-full bg-primary/10 px-2 py-1 font-medium text-primary">
 									Sample teams
 								</span>
-								Publishing and likes are off in this preview.
+								<span className="max-sm:order-last max-sm:basis-full">
+									Publishing and likes are off in this preview.
+								</span>
 							</div>
 						) : (
 							<CommunityProfile key={account?.actor} />
