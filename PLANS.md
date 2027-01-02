@@ -6,7 +6,7 @@ MSD Tracker helps Mongil: Star Dive players track collections, loadouts and chec
 
 - [Inventory](.agents/plans/inventory.md): Characters and Monsterlings are available; Artifacts are available; owned Equipment inventory is pending.
 - [Assets](.agents/plans/assets.md): public Artifact, Character, Equipment, and Monsterling catalogs are available independently of owned inventory.
-- [Loadouts](.agents/plans/loadouts.md): Loadouts and inventory integration are available; portable loadout code sharing is deferred.
+- [Loadouts](.agents/plans/loadouts.md): Community Loadouts adds opt-in D1 publishing for saved teams and snapshots. Portable code sharing remains deferred.
 - [Checklist](.agents/plans/checklist.md): checklist and event tracking are available.
 - [Account](.agents/plans/account.md): account and Google Drive behavior are available, with automated verification of destructive confirmation behavior still pending.
 - [Site Experience](.agents/plans/site-experience.md): Home, SEO, and configurable navigation are available; application update detection and release versioning are implemented, with deployed verification pending; collection-grid standardization is pending.

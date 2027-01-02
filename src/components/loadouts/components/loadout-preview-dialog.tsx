@@ -34,6 +34,7 @@ type LoadoutPreviewDialogProps = {
 	metadata?: ReactNode;
 	metadataWithNotes?: ReactNode;
 	headerSupplement?: ReactNode;
+	sharingActions?: ReactNode;
 	showMetadataInHeader?: boolean;
 	typeLabel?: string;
 	target?: "loadout" | "snapshot";
@@ -54,6 +55,7 @@ export const LoadoutPreviewDialog = ({
 	metadata,
 	metadataWithNotes,
 	headerSupplement,
+	sharingActions,
 	showMetadataInHeader = true,
 	typeLabel = "Team Loadout",
 	target = "loadout",
@@ -212,6 +214,7 @@ export const LoadoutPreviewDialog = ({
 							itemType={target === "snapshot" ? "loadout snapshot" : undefined}
 						/>
 					)}
+					{sharingActions}
 				</div>
 				<div className="min-h-0 overflow-auto bg-muted/30 p-4">
 					{loadout && (

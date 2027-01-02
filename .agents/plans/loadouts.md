@@ -49,6 +49,14 @@ Read this plan for Loadouts, portable code sharing, snapshots, previews, exports
 
 - [x] Share the 120px portrait baseline across loadout previews and entity selection pickers using the common 12px-gap grid and 20px filter-to-grid spacing; retain specialized 112px saved/editor tiles and established preview widths.
 
+## Community Loadouts
+
+- [x] Browse shared builds without signing in. Support title, character and player searches, all visible character portraits in alphabetical order, any or all matches, team elements, owned roster, category, ranking and pagination. Open read-only links with `loadoutId` or `snapshotId`.
+- [x] Use the Google session for ownership, display names and likes. Keep D1 data separate from progress, backups and persisted query caches. Only send the public projection of a selected team. Exclude private notes, inventory instance IDs, hidden values and unrelated progress.
+- [x] Confirm the first publication. Copy an existing link without publishing private edits. Publish regular loadout changes explicitly. Update public snapshots on Save from their frozen build, including deliberate team corrections. Preserve the public link, likes and first publication date. Notes-only changes remain private.
+- [x] Allow owners to unpublish through Mine even after deleting their local copy. Check revisions and ownership on every update or removal.
+- [ ] Configure a live D1 binding, apply migrations and verify the Google session in the target environment before release.
+
 ## Loadout Code Sharing: Deferred
 
 Implementation is intentionally deferred. Keep every item unchecked until the complete vertical slice is implemented and verified.

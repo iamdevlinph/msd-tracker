@@ -1,4 +1,11 @@
 export const ANALYTICS_EVENTS = {
+	COMMUNITY_WRITE_ATTEMPT: "community_write_attempt",
+	COMMUNITY_WRITE_SUCCESS: "community_write_success",
+	COMMUNITY_WRITE_FAILURE: "community_write_failure",
+	COMMUNITY_SHARE_ATTEMPT: "community_share_attempt",
+	COMMUNITY_SHARE_SUCCESS: "community_share_success",
+	COMMUNITY_SHARE_FAILURE: "community_share_failure",
+	COMMUNITY_VIEW: "community_view",
 	APP_UPDATE_REFRESH: "app_update_refresh",
 	APP_UPDATE_LATER: "app_update_later",
 	CHARACTER_CREATE: "character_create",

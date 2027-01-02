@@ -1,3 +1,4 @@
+import { PublicationControls } from "@/components/community-loadouts/components/publication-controls";
 import { LoadoutActions } from "@/components/loadouts/components/loadout-actions";
 import { LoadoutCardCharacterRow } from "@/components/loadouts/components/loadout-card-character-row";
 import type { LoadoutImageAction } from "@/components/loadouts/components/loadout-image-actions";
@@ -110,6 +111,11 @@ export const LoadoutCard = ({
 					/>
 				))}
 			</CardContent>
+			{!renderData && (
+				<div className="px-3">
+					<PublicationControls source={{ loadout }} disabled={disabled} />
+				</div>
+			)}
 		</Card>
 	);
 };

@@ -1,5 +1,6 @@
 import { ArrowLeftIcon } from "lucide-react";
 import type { Dispatch, SetStateAction } from "react";
+import { PublicationControls } from "@/components/community-loadouts/components/publication-controls";
 import { LoadoutArtifactPicker } from "@/components/loadouts/components/loadout-artifact-picker";
 import { LoadoutCharacterPicker } from "@/components/loadouts/components/loadout-character-picker";
 import { LoadoutEditor } from "@/components/loadouts/components/loadout-editor";
@@ -177,6 +178,15 @@ export const LoadoutsDialog = ({
 							onUpdateSlot={controller.updateSlot}
 						/>
 					)}
+					{!controller.pickerTarget && (
+						<PublicationControls
+							source={{
+								loadout: { ...controller.draft, id: loadoutToEdit ?? "" },
+							}}
+							disabled={!controller.canSave}
+							onPublished={controller.submit}
+						/>
+					)}
 				</div>
 				<DialogFooter className="grid grid-cols-2 border-t p-4 sm:flex">
 					{controller.pickerTarget ? (
@@ -202,7 +212,7 @@ export const LoadoutsDialog = ({
 								type="button"
 								className="w-full"
 								disabled={!controller.canSave}
-								onClick={controller.submit}
+								onClick={() => controller.submit()}
 							>
 								{loadoutToEdit ? "Update" : "Create"}
 							</Button>

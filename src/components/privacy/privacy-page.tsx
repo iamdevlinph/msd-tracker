@@ -8,14 +8,14 @@ export const PrivacyPage = () => (
 	<article className="mx-auto max-w-3xl">
 		<PageTitle
 			title="Privacy Policy"
-			description="Last updated December 23, 2026"
+			description="Last updated January 2, 2027"
 		/>
 		<Card>
 			<CardContent className="space-y-6 text-sm leading-6 text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-2 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground [&_p+p]:mt-3">
 				<p className="text-base leading-7 text-foreground">
-					MSD Tracker saves your progress in this browser. Google Drive backup
-					and analytics are optional. You can decline analytics and still use
-					every feature, including backup.
+					MSD Tracker saves your progress in this browser. Google Drive backup,
+					community sharing and analytics are optional. You can decline
+					analytics and still use every feature, including backup.
 				</p>
 				<section>
 					<h2>Progress on your device</h2>
@@ -54,12 +54,39 @@ export const PrivacyPage = () => (
 						<a href="https://myaccount.google.com/connections">
 							Google Account
 						</a>
-						. We use Google account and Drive data only to provide sign-in and
-						sync, in line with the{" "}
+						. We use Google account data for sign-in, sync and community
+						ownership, and Drive access for backup and sync, in line with the{" "}
 						<a href="https://developers.google.com/terms/api-services-user-data-policy">
 							Google API Services User Data Policy
 						</a>{" "}
 						and its Limited Use requirements.
+					</p>
+				</section>
+				<section>
+					<h2>Community Loadouts</h2>
+					<p>
+						Anyone can browse shared teams. Signing in through Account also
+						connects Google Drive backup. We use a private identifier derived
+						from your Google account ID to manage your public name, publications
+						and likes in Cloudflare D1. We keep the link between each
+						publication and your saved item private. Other people see your
+						chosen or generated display name and like counts. We don’t display
+						your Google name, email or list of likes.
+					</p>
+					<p>
+						Publishing makes a copy of your title, description, team, run
+						details and selected build information public. Private notes stay
+						private. Saving edits to a published snapshot updates that copy.
+						Regular loadouts change publicly only when you publish again.
+						Selecting “Only characters I own” sends your owned character IDs to
+						the server to filter results.
+					</p>
+					<p>
+						Signing out, resetting local data or removing a Drive backup leaves
+						public copies online. Use Mine in{" "}
+						<Link to="/community-loadouts">Community Loadouts</Link> to
+						unpublish a team and remove its likes. Use Liked to undo a like.
+						Anyone who has already copied a build may retain that copy.
 					</p>
 				</section>
 				<section>

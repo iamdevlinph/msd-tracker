@@ -1,10 +1,10 @@
 import {
 	CameraIcon,
+	CopyIcon,
 	CopyPlusIcon,
 	EditIcon,
 	EyeIcon,
 	FileTextIcon,
-	ShareIcon,
 	Trash2Icon,
 } from "lucide-react";
 import type { LoadoutImageAction } from "@/components/loadouts/components/loadout-image-actions";
@@ -134,7 +134,7 @@ export const LoadoutActions = ({
 					{activeImageAction === LOADOUT_IMAGE_ACTIONS.COPY ? (
 						<Spinner />
 					) : (
-						<ShareIcon />
+						<CopyIcon />
 					)}
 				</Button>
 			)}
@@ -198,7 +198,8 @@ export const LoadoutActions = ({
 						<AlertDialogHeader>
 							<AlertDialogTitle>Delete {itemType}?</AlertDialogTitle>
 							<AlertDialogDescription>
-								This will permanently delete “{loadoutName}”.
+								This will permanently delete “{loadoutName}”. Any public copy
+								stays on Community Loadouts until you unpublish it under Mine.
 							</AlertDialogDescription>
 						</AlertDialogHeader>
 						<AlertDialogFooter>

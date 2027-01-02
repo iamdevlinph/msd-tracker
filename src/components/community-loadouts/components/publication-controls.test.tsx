@@ -1,0 +1,447 @@
+// @vitest-environment jsdom
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+	waitFor,
+	within,
+} from "@testing-library/react";
+import { Tooltip } from "radix-ui";
+import { type ReactNode, useState } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LoadoutSnapshotDialog } from "@/components/loadout-snapshots/components/create-loadout-snapshot-dialog";
+import { useAppStore } from "@/stores/app-store";
+import type { LoadoutSnapshot } from "@/stores/loadout-snapshots-slice";
+import {
+	emptyLoadoutCharacterSlot,
+	type LoadoutOwned,
+} from "@/stores/loadouts-slice";
+import {
+	type CommunityAccount,
+	type CommunityWrite,
+	DEFAULT_FILTERS,
+} from "../utils/community-contract";
+import { makePublicBuild, previewBuild } from "../utils/public-build";
+import { DEFAULT_SHARING } from "../utils/sharing-options";
+import { CharacterFilter } from "./community-filters";
+import { CommunityProvider } from "./community-provider";
+import { PublicationControls } from "./publication-controls";
+
+const { event, error, copy } = vi.hoisted(() => ({
+	event: vi.fn(),
+	error: vi.fn(),
+	copy: vi.fn(),
+}));
+vi.mock("tanstack-router-ga4", () => ({
+	useGoogleAnalytics: () => ({ event }),
+}));
+vi.mock("react-hot-toast", () => ({ default: { success: vi.fn(), error } }));
+vi.mock("@/data/characters/CHARACTERS_DATA", () => ({
+	CHARACTERS_DATA: Object.fromEntries(
+		["Rose", "Violet", "Indigo", "Amber"].map((name, index) => {
+			const id = 10 + index;
+			return [
+				id,
+				{
+					id,
+					name,
+					element_id: 1,
+					tier_id: 5,
+					portraitImage: "/portrait.webp",
+				},
+			];
+		}),
+	),
+}));
+
+const owned = (id: number, awakening = 0) => ({
+	id,
+	awakening,
+	skills: { basic: 1, switch: 2, special: 3, ultimate: 4 },
+});
+const slot = (id: number) => ({
+	...emptyLoadoutCharacterSlot(),
+	characterId: id,
+	stat_values: { atk: 50, hp: 12345 },
+	pinned_stat_ids: ["atk" as const],
+});
+const loadout: LoadoutOwned = {
+	id: "private-source",
+	name: "Personal team",
+	notes: "private team notes",
+	characters: [slot(10), slot(11), slot(12)],
+};
+const snapshot: LoadoutSnapshot = {
+	id: "private-snapshot",
+	name: "First clear",
+	created_at: 1,
+	tag: "others",
+	notes: "private notes",
+	loadout,
+	details: null,
+	characters_owned: { 10: owned(10, 2), 11: owned(11), 12: owned(12) },
+	monsterlings_owned: {},
+	monsterling_link_chain_levels: {},
+	artifacts_owned: {},
+	elemental_sanctum: { 1: 19, 3: 42 },
+};
+const source = { loadout, snapshot };
+const snapshotBuild = () => {
+	const result = makePublicBuild(
+		source,
+		useAppStore.getState(),
+		DEFAULT_SHARING,
+	);
+	if (!result) throw Error("Missing public team");
+	return result;
+};
+const writes: CommunityWrite[] = [];
+let account: CommunityAccount;
+let failed = false;
+function publishSnapshot() {
+	account.publications.push({
+		id: "shared",
+		kind: "snapshot",
+		source_id: snapshot.id,
+		display_name: account.display_name,
+		build: snapshotBuild(),
+		revision: 3,
+		likes: 5,
+		created_at: 1,
+		updated_at: 2,
+	});
+}
+function renderSignedIn(child: ReactNode) {
+	const client = new QueryClient();
+	return render(
+		<QueryClientProvider client={client}>
+			<CommunityProvider>{child}</CommunityProvider>
+		</QueryClientProvider>,
+	);
+}
+beforeEach(() => {
+	Element.prototype.scrollIntoView = vi.fn();
+	vi.stubGlobal(
+		"ResizeObserver",
+		class {
+			observe() {}
+			unobserve() {}
+			disconnect() {}
+		},
+	);
+	Object.defineProperty(navigator, "clipboard", {
+		value: { writeText: copy },
+		configurable: true,
+	});
+	useAppStore.setState({
+		charactersOwned: {
+			10: owned(10, 6),
+			11: owned(11),
+			12: owned(12),
+			13: owned(13),
+		},
+		loadoutSnapshots: { [snapshot.id]: snapshot },
+		loadouts: {
+			replacement: {
+				...loadout,
+				id: "replacement",
+				name: "New team",
+				characters: [slot(13), slot(12), slot(11)],
+			},
+		},
+		accountProgression: { conquest: {}, elemental_sanctum: { 1: 45 } },
+	});
+	failed = false;
+	writes.length = 0;
+	account = {
+		actor: "viewer",
+		display_name: "Blue Star",
+		liked: [],
+		publications: [],
+	};
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(async (_url: string, init: RequestInit) => {
+			const command = JSON.parse(String(init.body));
+			if (command.action === "account") return Response.json(account);
+			writes.push(command);
+			return failed
+				? Response.json(null, { status: 409 })
+				: Response.json({ ok: true, id: "shared", kind: "snapshot" });
+		}),
+	);
+});
+afterEach(() => {
+	cleanup();
+	vi.unstubAllGlobals();
+	vi.clearAllMocks();
+});
+
+describe("Personal and public builds", () => {
+	it("requires confirmation on first Share, publishes only visible frozen data, and then copies the link", async () => {
+		renderSignedIn(<PublicationControls source={source} />);
+		fireEvent.click(await screen.findByRole("button", { name: "Share" }));
+		expect(writes).toHaveLength(0);
+		expect(copy).not.toHaveBeenCalled();
+		fireEvent.change(screen.getByLabelText("Public description"), {
+			target: { value: "My rotation" },
+		});
+		fireEvent.click(screen.getByRole("checkbox", { name: "Equipment" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Publish and copy link" }),
+		);
+		await waitFor(() =>
+			expect(copy).toHaveBeenCalledWith(
+				expect.stringContaining("/community-loadouts?snapshotId=shared"),
+			),
+		);
+		const [command] = writes;
+		if (command.action !== "publish") throw Error("Expected publish");
+		expect(command).toMatchObject({
+			source_id: snapshot.id,
+			actor: "viewer",
+			previous: null,
+			build: {
+				title: "First clear",
+				sharing: { description: "My rotation", equipment: false },
+			},
+		});
+		expect(command.build.team[0]).toMatchObject({
+			character: { awakening: 2 },
+			sanctum: 19,
+			stats: { values: { atk: 50 } },
+		});
+		expect(command.build.team[0]).not.toHaveProperty("equipment");
+		expect(JSON.stringify(command.build)).not.toMatch(/private|12345|42/);
+		const preview = previewBuild(command.build, "shared");
+		expect(preview.renderData.charactersOwned[10].awakening).toBe(2);
+		expect(preview.renderData.elementalSanctum).toEqual({ 1: 19 });
+		expect(JSON.stringify(event.mock.calls)).not.toMatch(
+			/private|First clear|My rotation|Blue Star/,
+		);
+	});
+	it("copies the published loadout URL without exposing pending private edits", async () => {
+		account.publications = [
+			{
+				id: "stable",
+				kind: "loadout",
+				source_id: loadout.id,
+				display_name: account.display_name,
+				build: { ...snapshotBuild(), run: null, title: "Earlier" },
+				revision: 1,
+				likes: 3,
+				created_at: 1,
+				updated_at: 1,
+			},
+		];
+		renderSignedIn(<PublicationControls source={{ loadout }} />);
+		await screen.findByText("Unpublished changes");
+		fireEvent.click(screen.getByRole("button", { name: "Share" }));
+		expect(copy).toHaveBeenCalledWith(
+			expect.stringContaining("?loadoutId=stable"),
+		);
+		expect(writes).toHaveLength(0);
+	});
+	it("updates an already published snapshot on Save without recapturing live inventory", async () => {
+		publishSnapshot();
+		const onSubmit = vi.fn();
+		renderSignedIn(
+			<LoadoutSnapshotDialog
+				snapshot={snapshot}
+				loadout={null}
+				onOpenChange={vi.fn()}
+				onSubmit={onSubmit}
+			/>,
+		);
+		const save = await screen.findByRole("button", {
+			name: "Save & update public snapshot",
+		});
+		fireEvent.change(screen.getByLabelText("Name"), {
+			target: { value: "Better title" },
+		});
+		expect(writes).toHaveLength(0);
+		fireEvent.click(save);
+		await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+		expect(writes).toMatchObject([
+			{
+				action: "publish",
+				previous: { id: "shared", revision: 3 },
+				build: { ...snapshotBuild(), title: "Better title" },
+			},
+		]);
+	});
+	it("publishes the explicit replacement build and preserves the existing run", async () => {
+		publishSnapshot();
+		const onSubmit = vi.fn();
+		renderSignedIn(
+			<LoadoutSnapshotDialog
+				snapshot={snapshot}
+				loadout={null}
+				onOpenChange={vi.fn()}
+				onSubmit={onSubmit}
+			/>,
+		);
+		const save = await screen.findByRole("button", {
+			name: "Save & update public snapshot",
+		});
+		fireEvent.mouseDown(screen.getByRole("tab", { name: "Loadout" }), {
+			button: 0,
+		});
+		fireEvent.click(screen.getByRole("button", { name: /New team/ }));
+		expect(writes).toHaveLength(0);
+		fireEvent.click(save);
+		await waitFor(() =>
+			expect(onSubmit).toHaveBeenCalledWith({
+				replacementLoadoutId: "replacement",
+			}),
+		);
+		const [command] = writes;
+		if (command.action !== "publish") throw Error("Expected publish");
+		expect(command.build.team.map((m) => m.character.id)).toEqual([13, 12, 11]);
+		expect(command.build.run).toEqual(snapshotBuild().run);
+	});
+	it("saves visibility changes on the existing public snapshot", async () => {
+		publishSnapshot();
+		const onSubmit = vi.fn();
+		renderSignedIn(
+			<LoadoutSnapshotDialog
+				snapshot={snapshot}
+				loadout={null}
+				onOpenChange={vi.fn()}
+				onSubmit={onSubmit}
+			/>,
+		);
+		const save = await screen.findByRole("button", {
+			name: "Save & update public snapshot",
+		});
+		fireEvent.click(screen.getByText("Public sharing settings"));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Pinned stats" }));
+		fireEvent.change(screen.getByLabelText("Public description"), {
+			target: { value: "Rotate skills" },
+		});
+		fireEvent.click(save);
+		await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+		const [command] = writes;
+		if (command.action !== "publish") throw Error("Expected publish");
+		expect(command.previous).toEqual({ id: "shared", revision: 3 });
+		expect(command.build.sharing.description).toBe("Rotate skills");
+		expect(command.build.team[0]).not.toHaveProperty("stats");
+	});
+
+	it("never posts private note edits or updates the published timestamp for them", async () => {
+		publishSnapshot();
+		const onSubmit = vi.fn();
+		renderSignedIn(
+			<LoadoutSnapshotDialog
+				snapshot={snapshot}
+				loadout={null}
+				onOpenChange={vi.fn()}
+				onSubmit={onSubmit}
+			/>,
+		);
+		const save = await screen.findByRole("button", {
+			name: "Save & update public snapshot",
+		});
+		fireEvent.change(screen.getByLabelText(/Notes/), {
+			target: { value: "Personal memo" },
+		});
+		expect(save.textContent).toBe("Save private notes");
+		fireEvent.click(save);
+		expect(onSubmit).toHaveBeenCalledWith(
+			expect.objectContaining({ notes: "Personal memo" }),
+		);
+		expect(writes).toHaveLength(0);
+	});
+	it("preserves missing run data on private note edits to a published legacy Rift", async () => {
+		const legacy: LoadoutSnapshot = { ...snapshot, tag: "rift", details: null };
+		useAppStore.setState({ loadoutSnapshots: { [legacy.id]: legacy } });
+		publishSnapshot();
+		account.publications[0].build.run = { tag: "rift", details: null };
+		const onSubmit = vi.fn();
+		renderSignedIn(
+			<LoadoutSnapshotDialog
+				snapshot={legacy}
+				loadout={null}
+				onOpenChange={vi.fn()}
+				onSubmit={onSubmit}
+			/>,
+		);
+		await screen.findByRole("button", {
+			name: "Save & update public snapshot",
+		});
+		fireEvent.change(screen.getByLabelText(/Notes/), {
+			target: { value: "Keep this local" },
+		});
+		fireEvent.click(screen.getByRole("button", { name: "Save private notes" }));
+		expect(onSubmit).toHaveBeenCalledWith(
+			expect.objectContaining({
+				notes: "Keep this local",
+				details: null,
+				tag: "rift",
+			}),
+		);
+		expect(writes).toHaveLength(0);
+	});
+	it("keeps the edit form intact after a version conflict", async () => {
+		publishSnapshot();
+		failed = true;
+		const onSubmit = vi.fn();
+		renderSignedIn(
+			<LoadoutSnapshotDialog
+				snapshot={snapshot}
+				loadout={null}
+				onOpenChange={vi.fn()}
+				onSubmit={onSubmit}
+			/>,
+		);
+		const save = await screen.findByRole("button", {
+			name: "Save & update public snapshot",
+		});
+		fireEvent.change(screen.getByLabelText("Name"), {
+			target: { value: "Newer title" },
+		});
+		fireEvent.click(save);
+		await waitFor(() =>
+			expect(error).toHaveBeenCalledWith(expect.stringContaining("changed")),
+		);
+		expect(onSubmit).not.toHaveBeenCalled();
+		expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe(
+			"Newer title",
+		);
+	});
+});
+
+it("offers every catalog icon alphabetically, keeps selected icons visible and lets users change match mode", () => {
+	const TestFilter = () => {
+		const [current, set] = useState(DEFAULT_FILTERS);
+		return (
+			<Tooltip.Provider>
+				<CharacterFilter
+					filters={current}
+					onChange={(patch) => set({ ...current, ...patch })}
+				/>
+			</Tooltip.Provider>
+		);
+	};
+	render(<TestFilter />);
+	fireEvent.click(screen.getByRole("button", { name: "Characters" }));
+	const group = screen.getByRole("group", { name: "Characters A to Z" });
+	expect(
+		within(group)
+			.getAllByRole("button")
+			.map((node) => node.getAttribute("aria-label")),
+	).toEqual(["Amber", "Indigo", "Rose", "Violet"]);
+	fireEvent.click(screen.getByRole("button", { name: "Amber" }));
+	fireEvent.click(screen.getByRole("button", { name: "Violet" }));
+	fireEvent.click(screen.getByRole("button", { name: "Match all" }));
+	fireEvent.click(screen.getByRole("button", { name: "Done" }));
+	expect(
+		screen
+			.getByRole("button", { name: "Match all" })
+			.getAttribute("aria-pressed"),
+	).toBe("true");
+	expect(screen.getByRole("button", { name: "Remove Amber" })).toBeTruthy();
+	expect(screen.queryByRole("button", { name: "Indigo" })).toBeNull();
+});

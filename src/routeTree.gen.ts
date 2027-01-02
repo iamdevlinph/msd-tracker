@@ -16,6 +16,7 @@ import { Route as ArtifactsRouteImport } from './routes/artifacts'
 import { Route as CharacterCatalogRouteImport } from './routes/character-catalog'
 import { Route as CharactersRouteImport } from './routes/characters'
 import { Route as ChecklistRouteImport } from './routes/checklist'
+import { Route as CommunityLoadoutsRouteImport } from './routes/community-loadouts'
 import { Route as EquipmentsRouteImport } from './routes/equipments'
 import { Route as LinkChainsRouteImport } from './routes/link-chains'
 import { Route as LoadoutSnapshotsRouteImport } from './routes/loadout-snapshots'
@@ -62,6 +63,11 @@ const CharactersRoute = CharactersRouteImport.update({
 const ChecklistRoute = ChecklistRouteImport.update({
   id: '/checklist',
   path: '/checklist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityLoadoutsRoute = CommunityLoadoutsRouteImport.update({
+  id: '/community-loadouts',
+  path: '/community-loadouts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EquipmentsRoute = EquipmentsRouteImport.update({
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/character-catalog': typeof CharacterCatalogRoute
   '/characters': typeof CharactersRoute
   '/checklist': typeof ChecklistRoute
+  '/community-loadouts': typeof CommunityLoadoutsRoute
   '/equipments': typeof EquipmentsRoute
   '/link-chains': typeof LinkChainsRoute
   '/loadout-snapshots': typeof LoadoutSnapshotsRoute
@@ -154,6 +161,7 @@ export interface FileRoutesByTo {
   '/character-catalog': typeof CharacterCatalogRoute
   '/characters': typeof CharactersRoute
   '/checklist': typeof ChecklistRoute
+  '/community-loadouts': typeof CommunityLoadoutsRoute
   '/equipments': typeof EquipmentsRoute
   '/link-chains': typeof LinkChainsRoute
   '/loadout-snapshots': typeof LoadoutSnapshotsRoute
@@ -176,6 +184,7 @@ export interface FileRoutesById {
   '/character-catalog': typeof CharacterCatalogRoute
   '/characters': typeof CharactersRoute
   '/checklist': typeof ChecklistRoute
+  '/community-loadouts': typeof CommunityLoadoutsRoute
   '/equipments': typeof EquipmentsRoute
   '/link-chains': typeof LinkChainsRoute
   '/loadout-snapshots': typeof LoadoutSnapshotsRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/character-catalog'
     | '/characters'
     | '/checklist'
+    | '/community-loadouts'
     | '/equipments'
     | '/link-chains'
     | '/loadout-snapshots'
@@ -220,6 +230,7 @@ export interface FileRouteTypes {
     | '/character-catalog'
     | '/characters'
     | '/checklist'
+    | '/community-loadouts'
     | '/equipments'
     | '/link-chains'
     | '/loadout-snapshots'
@@ -241,6 +252,7 @@ export interface FileRouteTypes {
     | '/character-catalog'
     | '/characters'
     | '/checklist'
+    | '/community-loadouts'
     | '/equipments'
     | '/link-chains'
     | '/loadout-snapshots'
@@ -263,6 +275,7 @@ export interface RootRouteChildren {
   CharacterCatalogRoute: typeof CharacterCatalogRoute
   CharactersRoute: typeof CharactersRoute
   ChecklistRoute: typeof ChecklistRoute
+  CommunityLoadoutsRoute: typeof CommunityLoadoutsRoute
   EquipmentsRoute: typeof EquipmentsRoute
   LinkChainsRoute: typeof LinkChainsRoute
   LoadoutSnapshotsRoute: typeof LoadoutSnapshotsRoute
@@ -326,6 +339,13 @@ declare module '@tanstack/react-router' {
       path: '/checklist'
       fullPath: '/checklist'
       preLoaderRoute: typeof ChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community-loadouts': {
+      id: '/community-loadouts'
+      path: '/community-loadouts'
+      fullPath: '/community-loadouts'
+      preLoaderRoute: typeof CommunityLoadoutsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/equipments': {
@@ -423,6 +443,7 @@ const rootRouteChildren: RootRouteChildren = {
   CharacterCatalogRoute: CharacterCatalogRoute,
   CharactersRoute: CharactersRoute,
   ChecklistRoute: ChecklistRoute,
+  CommunityLoadoutsRoute: CommunityLoadoutsRoute,
   EquipmentsRoute: EquipmentsRoute,
   LinkChainsRoute: LinkChainsRoute,
   LoadoutSnapshotsRoute: LoadoutSnapshotsRoute,

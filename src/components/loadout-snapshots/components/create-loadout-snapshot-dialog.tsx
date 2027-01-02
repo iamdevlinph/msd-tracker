@@ -2,6 +2,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ClipboardListIcon, UsersIcon } from "lucide-react";
 import { type FormEvent, useId, useState } from "react";
 import { useForm } from "react-hook-form";
+import { SharingFields } from "@/components/community-loadouts/components/sharing-fields";
+import { useSnapshotPublication } from "@/components/community-loadouts/hooks/use-snapshot-publication";
 import {
 	LOADOUT_SNAPSHOT_TAGS,
 	type LoadoutSnapshotTag,
@@ -75,6 +77,8 @@ const SnapshotForm = ({
 	onSubmit,
 }: SnapshotDialogProps) => {
 	const formId = useId();
+	const { community, item, busy, save, sharingChanged, control } =
+		useSnapshotPublication(snapshot, onSubmit);
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 	const replacement = useAppStore((s) =>
 		selectedId ? s.loadouts[selectedId] : undefined,
@@ -94,24 +98,43 @@ const SnapshotForm = ({
 		tag === LOADOUT_SNAPSHOT_TAGS.RIFT ||
 		tag === LOADOUT_SNAPSHOT_TAGS.CONQUEST ||
 		tag === LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM;
-	const { isDirty } = form.formState;
+	const { isDirty, dirtyFields } = form.formState;
+	const onlyNotes =
+		!!dirtyFields.notes &&
+		!sharingChanged &&
+		!selectedId &&
+		Object.keys(dirtyFields).length === 1;
+	const hasRunChanges = Object.keys(dirtyFields).some(
+		(field) => field !== "name" && field !== "notes",
+	);
 	const buildOnly = !!snapshot && !!selectedId && !isDirty;
 	const isValid =
 		!missing &&
 		(buildOnly ||
-			((!snapshot || isDirty) &&
+			(!!snapshot && onlyNotes) ||
+			((!snapshot || isDirty || sharingChanged) &&
 				snapshotFormSchema.safeParse(watchedValues).success));
 	const submit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		if (!isValid) return;
+		if (!isValid || busy) return;
+		if (snapshot && onlyNotes) {
+			// Older clears may have no run data. Form defaults are not recorded results.
+			onSubmit({
+				name: snapshot.name,
+				tag: snapshot.tag,
+				notes: form.getValues("notes"),
+				details: snapshot.details ?? null,
+			});
+			return;
+		}
 		if (buildOnly && selectedId) {
-			onSubmit({ replacementLoadoutId: selectedId });
+			void save({ replacementLoadoutId: selectedId });
 			return;
 		}
 		const parsed = snapshotFormSchema.safeParse(form.getValues());
 		if (!parsed.success) return;
 		const value = parsed.data;
-		onSubmit({
+		void save({
 			...(selectedId && { replacementLoadoutId: selectedId }),
 			name:
 				snapshot && snapshot.tag !== value.tag
@@ -119,7 +142,10 @@ const SnapshotForm = ({
 					: value.name.trim(),
 			tag: value.tag,
 			notes: value.notes,
-			details: snapshotDetailsFor(value),
+			details:
+				snapshot && !hasRunChanges
+					? (snapshot.details ?? null)
+					: snapshotDetailsFor(value),
 		});
 	};
 	const details = (
@@ -130,6 +156,16 @@ const SnapshotForm = ({
 				loadout={loadout}
 				snapshot={snapshot}
 			/>
+			{item && (
+				<details className="min-w-0 rounded-lg border p-3">
+					<summary className="cursor-pointer text-sm font-medium">
+						Public sharing settings
+					</summary>
+					<div className="mt-3 grid gap-4">
+						<SharingFields control={control} />
+					</div>
+				</details>
+			)}
 		</form>
 	);
 	return (
@@ -207,6 +243,20 @@ const SnapshotForm = ({
 					undo the selection.
 				</p>
 			)}
+			{item ? (
+				<p className="rounded-md bg-muted p-3 text-sm">
+					{onlyNotes
+						? "Only your private notes will change."
+						: "Saving updates this public snapshot immediately. Its link and likes stay the same. Notes stay private."}
+				</p>
+			) : snapshot && community && !busy && !community.account ? (
+				<p className="text-sm text-muted-foreground">
+					This save only changes your personal copy.{" "}
+					{community.hasError
+						? "Community Loadouts is unavailable."
+						: "Sign in to update public snapshots."}
+				</p>
+			) : null}
 			<DialogFooter className="flex-row flex-wrap justify-end">
 				<Button
 					type="button"
@@ -215,8 +265,14 @@ const SnapshotForm = ({
 				>
 					Cancel
 				</Button>
-				<Button type="submit" form={formId} disabled={!isValid}>
-					{snapshot ? "Save changes" : "Create snapshot"}
+				<Button type="submit" form={formId} disabled={!isValid || busy}>
+					{item
+						? onlyNotes
+							? "Save private notes"
+							: "Save & update public snapshot"
+						: snapshot
+							? "Save changes"
+							: "Create snapshot"}
 				</Button>
 			</DialogFooter>
 		</>

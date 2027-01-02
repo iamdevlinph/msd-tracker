@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
 import { EditArtifactDetailsDialog } from "@/components/artifacts/components/edit-artifact-details-dialog";
 import { EditCharacterDetailsDialog } from "@/components/characters/components/edit-character-details-dialog";
+import { PublicationControls } from "@/components/community-loadouts/components/publication-controls";
 import { CreateLoadoutSnapshotDialog } from "@/components/loadout-snapshots/components/create-loadout-snapshot-dialog";
 import { LoadoutCard } from "@/components/loadouts/components/loadout-card";
 import {
@@ -233,6 +234,11 @@ export const LoadoutsList = () => {
 			/>
 			<LoadoutPreviewDialog
 				loadout={previewLoadout}
+				sharingActions={
+					previewLoadout ? (
+						<PublicationControls source={{ loadout: previewLoadout }} />
+					) : null
+				}
 				onOpenChange={(next) =>
 					!next && editorTarget === null && setLoadoutToPreview(null)
 				}

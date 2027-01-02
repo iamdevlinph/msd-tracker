@@ -1,0 +1,120 @@
+import { z } from "zod";
+import {
+	LOADOUT_SNAPSHOT_ELEMENTS,
+	LOADOUT_SNAPSHOT_TAGS,
+} from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
+import { type PublicBuild, publicBuildSchema } from "./public-build";
+
+export const COMMUNITY_API = "/api/community";
+export const COMMUNITY_PATH = "/community-loadouts";
+export const PAGE_SIZE = 6;
+export const NAME_LIMIT = 24;
+export const idSchema = z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/);
+const kindSchema = z.enum(["loadout", "snapshot"]);
+export type PublicationKind = z.infer<typeof kindSchema>;
+export const SORTS = {
+	likes: "Most liked",
+	newest: "Newest",
+	updated: "Recently updated",
+	time: "Fastest clear",
+	score: "Highest score",
+} as const;
+export const searchParams = (
+	search: Record<string, unknown>,
+): { loadoutId?: string; snapshotId?: string } => {
+	const loadoutId = idSchema.safeParse(search.loadoutId).data;
+	const snapshotId = idSchema.safeParse(search.snapshotId).data;
+	return { loadoutId, snapshotId: loadoutId ? undefined : snapshotId };
+};
+export function publicationSearch(item: { id: string; kind: PublicationKind }) {
+	return item.kind === "loadout"
+		? { loadoutId: item.id }
+		: { snapshotId: item.id };
+}
+export const publicationUrl = (item: { id: string; kind: PublicationKind }) => {
+	const url = new URL(COMMUNITY_PATH, window.location.origin);
+	url.searchParams.set(
+		item.kind === "snapshot" ? "snapshotId" : "loadoutId",
+		item.id,
+	);
+	return url.href;
+};
+const charIds = z.array(z.int().positive()).max(512);
+const filtersSchema = z.object({
+	query: z.string().max(120),
+	kind: z.union([kindSchema, z.literal("all")]),
+	tag: z.enum(LOADOUT_SNAPSHOT_TAGS).nullable(),
+	characters: charIds,
+	match: z.enum(["any", "all"]),
+	elements: z.array(z.literal(Object.values(LOADOUT_SNAPSHOT_ELEMENTS))).max(5),
+	owned: charIds.nullable(),
+	liked: z.boolean(),
+	mine: z.boolean(),
+	sort: z.enum(["likes", "newest", "updated", "time", "score"]),
+	page: z.int().min(1).max(100000),
+});
+export type CommunityFilters = z.infer<typeof filtersSchema>;
+export const DEFAULT_FILTERS: CommunityFilters = {
+	query: "",
+	kind: "all",
+	tag: null,
+	characters: [],
+	match: "any",
+	elements: [],
+	owned: null,
+	liked: false,
+	mine: false,
+	sort: "likes",
+	page: 1,
+};
+const version = z.object({ id: idSchema, revision: z.int().positive() });
+export const requestSchema = z.discriminatedUnion("action", [
+	z.object({ action: z.literal("feed"), filters: filtersSchema }),
+	z.object({ action: z.literal("view"), kind: kindSchema, id: idSchema }),
+	z.object({ action: z.literal("account") }),
+	z.object({
+		action: z.literal("publish"),
+		actor: idSchema,
+		source_id: idSchema,
+		previous: version.nullable(),
+		build: publicBuildSchema,
+	}),
+	z.object({
+		action: z.literal("like"),
+		actor: idSchema,
+		id: idSchema,
+		liked: z.boolean(),
+	}),
+	z.object({
+		action: z.literal("unpublish"),
+		actor: idSchema,
+		...version.shape,
+	}),
+	z.object({
+		action: z.literal("profile"),
+		actor: idSchema,
+		display_name: z.string().trim().min(1).max(NAME_LIMIT),
+	}),
+]);
+export type CommunityRequest = z.output<typeof requestSchema>;
+export type CommunityWrite = Extract<CommunityRequest, { actor: string }>;
+export type Publication = {
+	id: string;
+	kind: PublicationKind;
+	display_name: string;
+	created_at: number;
+	updated_at: number;
+	likes: number;
+	build: PublicBuild;
+};
+export type OwnedPublication = Publication & {
+	source_id: string;
+	revision: number;
+};
+export type CommunityAccount = {
+	actor: string;
+	display_name: string;
+	liked: string[];
+	publications: OwnedPublication[];
+};
+export type CommunityPage = { items: Publication[]; total: number };

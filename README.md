@@ -19,7 +19,7 @@ pnpm install
 pnpm dev
 ```
 
-Copy `.env.sample` to `.env.local` for local environment values. Google OAuth variables are only needed when testing Google Drive backup and sync:
+Copy `.env.sample` to `.env.local` for local environment values. Google OAuth variables are needed for Google Drive sync and signed-in community actions.
 
 ```dotenv
 VITE_GOOGLE_CLIENT_ID=your-client-id
@@ -28,6 +28,14 @@ VITE_NODE_ENV=development
 ```
 
 Never commit `.env.local` or expose `GOOGLE_CLIENT_SECRET` to the browser.
+
+### Community Loadouts
+
+Run `pnpm exec wrangler d1 migrations apply COMMUNITY_DB --local` before starting `pnpm dev`. The local Worker uses the D1 binding in `wrangler.jsonc`. The all-zero database ID is a local placeholder. Before a release, configure a dedicated D1 database for the target environment and apply its migrations separately. Building this branch does not provision or migrate a live database.
+
+Visitors can open `/community-loadouts` or a shared link without signing in. Publishing, liking and managing a display name use the Google session established on Account, which also enables Drive sync. D1 stores community profiles, publications and likes separately from local progress and private Drive backups. Deleting a local copy leaves its public link active. Use **Mine** to find the post and unpublish it.
+
+Run `pnpm exec vitest run src/components/community-loadouts` to test the migration and API with in-memory SQLite, simulated Google responses and the sharing UI.
 
 ## Stack
 

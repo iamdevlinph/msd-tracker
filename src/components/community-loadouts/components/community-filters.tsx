@@ -1,0 +1,315 @@
+import {
+	CheckIcon,
+	ChevronDownIcon,
+	ChevronUpIcon,
+	HeartIcon,
+	UsersIcon,
+	XIcon,
+} from "lucide-react";
+import { Tooltip } from "radix-ui";
+import { useRef, useState } from "react";
+import {
+	characterDisplayName,
+	isCharacterVisible,
+} from "@/components/characters/utils/character-utils";
+import {
+	LOADOUT_SNAPSHOT_ELEMENTS,
+	LOADOUT_SNAPSHOT_TAG_LABELS,
+	LOADOUT_SNAPSHOT_TAGS,
+} from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+import {
+	FilterButtonGroup,
+	FilterToggleButton,
+} from "@/components/ui/filter-button-group";
+import { SearchInput } from "@/components/ui/search-input";
+import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
+import { ELEMENTS_DATA } from "@/data/elements/ELEMENTS_DATA";
+import { TIERS_DATA } from "@/data/tiers/TIERS_DATA";
+import { cn } from "@/lib/utils";
+import {
+	DEFAULT_FILTERS,
+	type CommunityFilters as Filters,
+	SORTS,
+} from "../utils/community-contract";
+
+const toggle = <T,>(items: T[], id: T) =>
+	items.includes(id) ? items.filter((item) => item !== id) : [...items, id];
+const characters = Object.values(CHARACTERS_DATA)
+	.filter(isCharacterVisible)
+	.sort((a, b) =>
+		characterDisplayName(a).localeCompare(characterDisplayName(b), "en", {
+			ignorePunctuation: true,
+			sensitivity: "base",
+		}),
+	);
+type FilterProps = {
+	filters: Filters;
+	onChange: (patch: Partial<Filters>) => void;
+};
+export const CharacterFilter = ({
+	filters: f,
+	onChange,
+}: {
+	filters: Filters;
+	onChange: FilterProps["onChange"];
+}) => {
+	const [open, setOpen] = useState(false);
+	const trigger = useRef<HTMLButtonElement>(null);
+	const close = () => {
+		setOpen(false);
+		trigger.current?.focus();
+	};
+	const count = f.characters.length;
+	return (
+		<div className="grid min-w-0 gap-2">
+			<div className="flex flex-wrap items-center gap-2">
+				<Button
+					ref={trigger}
+					variant={count || open ? "secondary" : "outline"}
+					aria-expanded={open}
+					onClick={() => setOpen(!open)}
+				>
+					<UsersIcon />
+					Characters{count ? ` (${count})` : ""}
+					{open ? <ChevronUpIcon /> : <ChevronDownIcon />}
+				</Button>
+				<FilterButtonGroup aria-label="Team elements">
+					{Object.values(LOADOUT_SNAPSHOT_ELEMENTS).map((id) => (
+						<FilterToggleButton
+							key={id}
+							size="icon"
+							aria-label={ELEMENTS_DATA[id].element}
+							title={ELEMENTS_DATA[id].element}
+							isSelected={f.elements.includes(id)}
+							onClick={() => onChange({ elements: toggle(f.elements, id) })}
+						>
+							<img className="size-6" src={ELEMENTS_DATA[id].image} alt="" />
+						</FilterToggleButton>
+					))}
+				</FilterButtonGroup>
+				{(open || count > 1) && (
+					<FilterButtonGroup aria-label="Character matching">
+						{(["any", "all"] as const).map((mode) => (
+							<FilterToggleButton
+								key={mode}
+								size="sm"
+								isSelected={f.match === mode}
+								onClick={() => onChange({ match: mode })}
+							>
+								Match {mode}
+							</FilterToggleButton>
+						))}
+					</FilterButtonGroup>
+				)}
+			</div>
+			{(open || count > 0) && (
+				<div
+					className={cn("grid gap-3", open && "rounded-lg border bg-card p-3")}
+				>
+					<FilterButtonGroup aria-label="Characters A to Z" className="gap-2">
+						{characters
+							.filter((c) => open || f.characters.includes(c.id))
+							.map((c) => {
+								const name = characterDisplayName(c),
+									selected = f.characters.includes(c.id);
+								return (
+									<Tooltip.Root key={c.id}>
+										<Tooltip.Trigger asChild>
+											<FilterToggleButton
+												isSelected={selected}
+												onKeyDown={(e) => {
+													if (open && e.key === "Escape") close();
+												}}
+												aria-label={open ? name : `Remove ${name}`}
+												onClick={() =>
+													onChange({ characters: toggle(f.characters, c.id) })
+												}
+												className={cn(
+													"relative rounded-md! border-0! p-0! bg-cover hover:ring-2 hover:ring-ring focus-visible:ring-offset-2",
+													open ? "size-12" : "size-10",
+													selected &&
+														"ring-2 ring-primary ring-offset-2 ring-offset-background",
+												)}
+												style={{
+													backgroundImage: `url(${TIERS_DATA[c.tier_id].base})`,
+												}}
+											>
+												<img
+													src={c.portraitImage}
+													alt=""
+													className="size-full rounded-md object-contain object-bottom"
+												/>
+												{selected && (
+													<span className="absolute -right-1 -bottom-1 rounded-full bg-primary p-0.5 text-primary-foreground">
+														{open ? (
+															<CheckIcon className="size-3" />
+														) : (
+															<XIcon className="size-3" />
+														)}
+													</span>
+												)}
+											</FilterToggleButton>
+										</Tooltip.Trigger>
+										<Tooltip.Portal>
+											<Tooltip.Content
+												sideOffset={6}
+												className="z-50 rounded bg-foreground px-2 py-1 text-xs text-background"
+											>
+												{name}
+											</Tooltip.Content>
+										</Tooltip.Portal>
+									</Tooltip.Root>
+								);
+							})}
+					</FilterButtonGroup>
+					{open && (
+						<div className="flex flex-wrap items-center justify-between gap-2">
+							<span className="text-xs text-muted-foreground">
+								{count
+									? `${count} selected`
+									: `${characters.length} characters`}
+							</span>
+							<div className="flex gap-2">
+								<Button
+									size="sm"
+									variant="ghost"
+									disabled={!count}
+									onClick={() => onChange({ characters: [] })}
+								>
+									Clear characters
+								</Button>
+								<Button size="sm" onClick={close}>
+									Done
+								</Button>
+							</div>
+						</div>
+					)}
+				</div>
+			)}
+		</div>
+	);
+};
+const selectStyle =
+	"h-9 max-w-full rounded-md border bg-background px-2 text-sm";
+export const CommunityFilters = ({
+	filters: f,
+	onChange,
+	ownedIds,
+	signedIn,
+}: FilterProps & { ownedIds: number[]; signedIn: boolean }) => {
+	const isTime =
+		f.tag === LOADOUT_SNAPSHOT_TAGS.CONQUEST ||
+		f.tag === LOADOUT_SNAPSHOT_TAGS.RIFT ||
+		f.tag === LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM;
+	const isScore = f.tag === LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST;
+	const commonSort = f.sort === "time" || f.sort === "score" ? "likes" : f.sort;
+	return (
+		<div className="grid min-w-0 gap-3">
+			<div className="flex flex-wrap items-center gap-2">
+				<div className="min-w-48 flex-1">
+					<SearchInput
+						aria-label="Search community"
+						placeholder="Search by title, character or player"
+						maxLength={120}
+						value={f.query}
+						onValueChange={(query) => onChange({ query })}
+					/>
+				</div>
+				<FilterButtonGroup aria-label="Publication type">
+					{(["all", "loadout", "snapshot"] as const).map((kind, i) => (
+						<FilterToggleButton
+							key={kind}
+							isSelected={f.kind === kind}
+							onClick={() => onChange({ kind, tag: null, sort: commonSort })}
+						>
+							{["All", "Loadouts", "Snapshots"][i]}
+						</FilterToggleButton>
+					))}
+				</FilterButtonGroup>
+				<ButtonGroup aria-label="Sort publications">
+					<select
+						aria-label="Sort publications"
+						className={selectStyle}
+						value={f.sort}
+						onChange={(e) =>
+							onChange({ sort: e.target.value as Filters["sort"] })
+						}
+					>
+						{Object.entries(SORTS)
+							.filter(([sort]) =>
+								sort === "time" ? isTime : sort === "score" ? isScore : true,
+							)
+							.map(([sort, label]) => (
+								<option key={sort} value={sort}>
+									{label}
+								</option>
+							))}
+					</select>
+				</ButtonGroup>
+			</div>
+			<div className="flex flex-wrap items-center gap-2">
+				{f.kind !== "loadout" && (
+					<select
+						className={selectStyle}
+						aria-label="Content category"
+						value={f.tag ?? ""}
+						onChange={(e) =>
+							onChange({
+								tag: (e.target.value || null) as Filters["tag"],
+								kind: e.target.value ? "snapshot" : f.kind,
+								sort: commonSort,
+							})
+						}
+					>
+						<option value="">All content</option>
+						{Object.entries(LOADOUT_SNAPSHOT_TAG_LABELS).map(([tag, label]) => (
+							<option key={tag} value={tag}>
+								{label}
+							</option>
+						))}
+					</select>
+				)}
+				<label className="flex items-center gap-2 text-sm">
+					<input
+						type="checkbox"
+						checked={f.owned !== null}
+						onChange={(e) =>
+							onChange({ owned: e.target.checked ? ownedIds : null })
+						}
+					/>
+					Only characters I own
+				</label>
+				{signedIn && (
+					<FilterButtonGroup aria-label="Personal filters">
+						<FilterToggleButton
+							isSelected={f.liked}
+							onClick={() => onChange({ liked: !f.liked })}
+						>
+							<HeartIcon />
+							Liked
+						</FilterToggleButton>
+						<FilterToggleButton
+							isSelected={f.mine}
+							onClick={() => onChange({ mine: !f.mine })}
+						>
+							Mine
+						</FilterToggleButton>
+					</FilterButtonGroup>
+				)}
+				<ButtonGroup aria-label="Reset filters">
+					<Button
+						variant="ghost"
+						size="sm"
+						onClick={() => onChange(DEFAULT_FILTERS)}
+					>
+						<XIcon />
+						Clear filters
+					</Button>
+				</ButtonGroup>
+			</div>
+			<CharacterFilter filters={f} onChange={onChange} />
+		</div>
+	);
+};

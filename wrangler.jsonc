@@ -7,6 +7,14 @@
   // NOTE: fix for `createStartHandler is not a function`
   // https://github.com/TanStack/router/issues/7285
   "main": "src/server.ts",
+  "d1_databases": [
+    {
+      "binding": "COMMUNITY_DB",
+      "database_name": "msd-community",
+      // Local development only. Configure a dedicated database before deploying.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
   "routes": [
     {
       "pattern": "msd-tracker.debu.games",

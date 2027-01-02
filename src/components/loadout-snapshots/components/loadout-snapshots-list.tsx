@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import toast from "react-hot-toast";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
+import { PublicationControls } from "@/components/community-loadouts/components/publication-controls";
 import { LoadoutSnapshotDialog } from "@/components/loadout-snapshots/components/create-loadout-snapshot-dialog";
 import { LoadoutSnapshotFilter } from "@/components/loadout-snapshots/components/loadout-snapshot-filter";
 import { LoadoutSnapshotMetadata } from "@/components/loadout-snapshots/components/loadout-snapshot-metadata";
@@ -184,21 +185,27 @@ export const LoadoutSnapshotsList = () => {
 									notes={snapshot.notes}
 								/>
 							</div>
-							<LoadoutActions
-								loadoutName={snapshot.name}
-								onPreview={() => {
-									ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOT_PREVIEW);
-									setPreviewId(snapshot.id);
-								}}
-								onEdit={() => setEditId(snapshot.id)}
-								onCopy={() => void copy(snapshot)}
-								onDelete={() => remove(snapshot.id)}
-								activeImageAction={
-									exportId === snapshot.id ? imageActions.activeAction : null
-								}
-								disabled={imageActions.activeAction !== null}
-								itemType="loadout snapshot"
-							/>
+							<div className="relative z-10 grid min-w-0 gap-2 sm:max-w-sm">
+								<LoadoutActions
+									loadoutName={snapshot.name}
+									onPreview={() => {
+										ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOT_PREVIEW);
+										setPreviewId(snapshot.id);
+									}}
+									onEdit={() => setEditId(snapshot.id)}
+									onCopy={() => void copy(snapshot)}
+									onDelete={() => remove(snapshot.id)}
+									activeImageAction={
+										exportId === snapshot.id ? imageActions.activeAction : null
+									}
+									disabled={imageActions.activeAction !== null}
+									itemType="loadout snapshot"
+								/>
+								<PublicationControls
+									source={{ snapshot, loadout: snapshot.loadout }}
+									disabled={imageActions.activeAction !== null}
+								/>
+							</div>
 						</div>
 					))}
 					<LoadoutSnapshotPagination
@@ -239,6 +246,13 @@ export const LoadoutSnapshotsList = () => {
 					) : null
 				}
 				typeLabel="Loadout Snapshot"
+				sharingActions={
+					preview ? (
+						<PublicationControls
+							source={{ loadout: preview.loadout, snapshot: preview }}
+						/>
+					) : null
+				}
 				headerSupplement={
 					preview ? (
 						<time
