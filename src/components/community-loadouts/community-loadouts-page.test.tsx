@@ -20,7 +20,7 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-it("keeps the community grid and pager mounted during a page change and resets to page one when the page size changes", async () => {
+it("keeps the pager in place while changing pages or the number of teams per page", async () => {
 	Element.prototype.scrollIntoView = vi.fn();
 	const items = Array.from({ length: 13 }, (_, i) => ({
 		id: String(i),
@@ -50,11 +50,20 @@ it("keeps the community grid and pager mounted during a page change and resets t
 	});
 	render(
 		<QueryClientProvider client={new QueryClient()}>
-			<CommunityLoadoutsPage />
+			<main>
+				<CommunityLoadoutsPage />
+			</main>
 		</QueryClientProvider>,
 	);
 
 	await screen.findByText("Team 1");
+	const main = screen.getByRole("main");
+	main.scrollBy = vi.fn();
+	const results = screen.getByRole("region", { name: "Shared teams" });
+	// jsdom doesn't lay out the cards. Supply the old and new grid bounds.
+	const bounds = vi
+		.spyOn(results, "getBoundingClientRect")
+		.mockReturnValue(new DOMRect(0, 0, 960, 700));
 	const pager = screen.getByRole("group", { name: "Community pagination" });
 	fireEvent.click(screen.getByRole("button", { name: "Next page" }));
 	expect(requests.at(-1)).toMatchObject({ page: 2, page_size: 12 });
@@ -62,20 +71,25 @@ it("keeps the community grid and pager mounted during a page change and resets t
 	expect(screen.getByText("Team 1")).toBeTruthy();
 	expect(screen.getByText("Sample teams")).toBeTruthy();
 	expect(pager.isConnected).toBe(true);
+	expect(main.scrollBy).not.toHaveBeenCalled();
 
+	bounds.mockReturnValue(new DOMRect(0, 0, 960, 200));
 	finishNext(page(items.slice(12)));
 	await screen.findByText("Team 13");
 	expect(screen.getByText("Page 2 of 2")).toBeTruthy();
 	expect(screen.getAllByRole("article")).toHaveLength(1);
 	expect(pager.isConnected).toBe(true);
+	expect(main.scrollBy).toHaveBeenLastCalledWith(0, -500);
 	fireEvent.keyDown(screen.getByRole("combobox", { name: "Teams per page" }), {
 		key: "ArrowDown",
 	});
 	fireEvent.click(screen.getByRole("option", { name: "24" }));
+	bounds.mockReturnValue(new DOMRect(0, 0, 960, 860));
 	await screen.findByText("Team 1");
 	expect(requests.at(-1)).toMatchObject({ page: 1, page_size: 24 });
 	expect(screen.getAllByRole("article")).toHaveLength(13);
 	expect(screen.getByText("Page 1 of 1")).toBeTruthy();
+	expect(main.scrollBy).toHaveBeenLastCalledWith(0, 660);
 });
 
 it("limits clear-time sorting to the appropriate snapshot categories", async () => {
