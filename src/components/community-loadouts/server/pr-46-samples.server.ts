@@ -1,6 +1,10 @@
 // Temporary, read-only public examples for the feature/community-loadouts PR.
 import { characterDisplayName } from "@/components/characters/utils/character-utils";
-import { LOADOUT_SNAPSHOT_TAG_LABELS } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
+import {
+	LOADOUT_SNAPSHOT_SORTS,
+	LOADOUT_SNAPSHOT_TAG_LABELS,
+} from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
+import { matchesSnapshotRun } from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
 import { ARTIFACTS_DATA } from "@/data/artifacts/ARTIFACTS_DATA";
 import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
 import { matchesSearchText } from "@/lib/search";
@@ -280,13 +284,21 @@ export const samples = [
 	),
 	example(
 		"frost",
-		"Frost break",
+		"Amon · Frost break",
 		"Mist",
 		26,
 		72,
 		[12, 18, 26],
 		"Save Sera’s ultimate for the final phase.",
-		{ tag: "others", details: null },
+		{
+			tag: "conquest",
+			details: {
+				boss_id: 67,
+				difficulty: "void",
+				level: 6,
+				clear_time: "01:49.02",
+			},
+		},
 	),
 	example(
 		"night",
@@ -354,13 +366,21 @@ export const samples = [
 	),
 	example(
 		"practice",
-		"First clear practice",
+		"The Great Unknown · Practice",
 		"SkyDiver",
 		3,
 		13,
 		[19, 5, 6],
 		"Try the rotation without spending the first ultimate.",
-		{ tag: "others", details: null },
+		{
+			tag: "conquest",
+			details: {
+				boss_id: 192,
+				difficulty: "normal",
+				level: 12,
+				clear_time: "02:22.36",
+			},
+		},
 	),
 ];
 
@@ -378,7 +398,12 @@ const sortBy: Record<
 > = {
 	likes: (a, b) => b.likes - a.likes,
 	newest: (a, b) => b.created_at - a.created_at,
+	oldest: (a, b) => a.created_at - b.created_at,
 	updated: (a, b) => b.updated_at - a.updated_at,
+	[LOADOUT_SNAPSHOT_SORTS.NAME_ASC]: (a, b) =>
+		a.build.title.localeCompare(b.build.title),
+	[LOADOUT_SNAPSHOT_SORTS.NAME_DESC]: (a, b) =>
+		b.build.title.localeCompare(a.build.title),
 	time: (a, b) => clearTime(a).localeCompare(clearTime(b)),
 	score: (a, b) => score(b) - score(a),
 };
@@ -386,7 +411,7 @@ const sortBy: Record<
 export function sampleFeed(f: CommunityFilters): CommunityPage {
 	const filtered = samples.filter(({ build, kind, display_name }) => {
 		if (f.kind !== "all" && f.kind !== kind) return false;
-		if (f.tag && build.run?.tag !== f.tag) return false;
+		if (!matchesSnapshotRun(build.run, f)) return false;
 		const team = build.team.map((m) => CHARACTERS_DATA[m.character.id]);
 		if (f.owned && !team.every((c) => f.owned?.includes(c.id))) return false;
 		if (

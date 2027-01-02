@@ -52,9 +52,9 @@ describe("matchesLoadoutSnapshotFilters", () => {
 		const filters = {
 			search: "run",
 			tag: LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST,
-			selectedElementIds: [1, 2] as const,
-			selectedBossIds: [],
-			selectedMonsterlingId: null,
+			run_elements: [1, 2] as const,
+			boss_ids: [],
+			legendary_boss_id: null,
 			difficulty: null,
 		};
 
@@ -62,23 +62,23 @@ describe("matchesLoadoutSnapshotFilters", () => {
 			snapshots.filter((item) =>
 				matchesLoadoutSnapshotFilters(item, {
 					...filters,
-					selectedElementIds: [...filters.selectedElementIds],
+					run_elements: [...filters.run_elements],
 				}),
 			),
 		).toHaveLength(2);
 		expect(
 			matchesLoadoutSnapshotFilters(snapshots[3], {
 				...filters,
-				selectedElementIds: [2],
+				run_elements: [2],
 			}),
 		).toBe(false);
 		expect(
 			matchesLoadoutSnapshotFilters(snapshots[0], {
 				search: "",
 				tag: LOADOUT_SNAPSHOT_ALL_TAGS,
-				selectedElementIds: [],
-				selectedBossIds: [],
-				selectedMonsterlingId: null,
+				run_elements: [],
+				boss_ids: [],
+				legendary_boss_id: null,
 				difficulty: null,
 			}),
 		).toBe(true);
@@ -114,9 +114,9 @@ describe("matchesLoadoutSnapshotFilters", () => {
 		const base: LoadoutSnapshotFilters = {
 			search: "",
 			tag: LOADOUT_SNAPSHOT_TAGS.CONQUEST,
-			selectedElementIds: [],
-			selectedBossIds: [38, 67],
-			selectedMonsterlingId: null,
+			run_elements: [],
+			boss_ids: [38, 67],
+			legendary_boss_id: null,
 			difficulty: null,
 		};
 
@@ -129,13 +129,13 @@ describe("matchesLoadoutSnapshotFilters", () => {
 		expect(
 			matchesLoadoutSnapshotFilters(missingBoss, {
 				...base,
-				selectedBossIds: [],
+				boss_ids: [],
 			}),
 		).toBe(true);
 		expect(
 			matchesLoadoutSnapshotFilters(incompatibleDetails, {
 				...base,
-				selectedBossIds: [],
+				boss_ids: [],
 			}),
 		).toBe(true);
 	});
@@ -176,9 +176,9 @@ describe("matchesLoadoutSnapshotFilters", () => {
 		const base: LoadoutSnapshotFilters = {
 			search: "",
 			tag: LOADOUT_SNAPSHOT_TAGS.CONQUEST,
-			selectedElementIds: [],
-			selectedBossIds: [38],
-			selectedMonsterlingId: null,
+			run_elements: [],
+			boss_ids: [38],
+			legendary_boss_id: null,
 			difficulty: "normal",
 		};
 
@@ -192,7 +192,7 @@ describe("matchesLoadoutSnapshotFilters", () => {
 		).toBe(true);
 	});
 
-	it("matches the selected Legendary Monsterling", () => {
+	it("matches the selected Legendary Conquest boss", () => {
 		const reginula = snapshot(
 			"Reginula",
 			LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST,
@@ -206,9 +206,9 @@ describe("matchesLoadoutSnapshotFilters", () => {
 		const filters: LoadoutSnapshotFilters = {
 			search: "",
 			tag: LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST,
-			selectedElementIds: [],
-			selectedBossIds: [],
-			selectedMonsterlingId: 100_002,
+			run_elements: [],
+			boss_ids: [],
+			legendary_boss_id: 100_002,
 			difficulty: null,
 		};
 
@@ -217,7 +217,7 @@ describe("matchesLoadoutSnapshotFilters", () => {
 		expect(
 			matchesLoadoutSnapshotFilters(reginula, {
 				...filters,
-				selectedMonsterlingId: null,
+				legendary_boss_id: null,
 			}),
 		).toBe(true);
 	});

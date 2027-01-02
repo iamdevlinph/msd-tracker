@@ -1,6 +1,11 @@
 import { nanoid } from "nanoid";
 import { characterDisplayName } from "@/components/characters/utils/character-utils";
-import { LOADOUT_SNAPSHOT_TAG_LABELS } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
+import {
+	LOADOUT_SNAPSHOT_SORTS,
+	LOADOUT_SNAPSHOT_TAG_LABELS,
+	LOADOUT_SNAPSHOT_TAGS,
+} from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
+import { hasSnapshotElementFilter } from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
 import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
 import { normalizeSearchText } from "@/lib/search";
 import type {
@@ -33,10 +38,14 @@ const COLUMNS = `p.id,p.kind,p.build,p.created_at,p.updated_at,u.display_name,
  (SELECT count(*) FROM community_likes WHERE publication_id=p.id) AS likes`;
 const PUBLICATIONS =
 	"community_publications p JOIN community_profiles u ON p.owner_key=u.owner_key";
-const ORDER = {
+const TITLE = "json_extract(p.build,'$.title') COLLATE NOCASE";
+const ORDER: Record<CommunityFilters["sort"], string> = {
 	likes: "likes DESC",
 	newest: "p.created_at DESC",
+	oldest: "p.created_at ASC",
 	updated: "p.updated_at DESC",
+	[LOADOUT_SNAPSHOT_SORTS.NAME_ASC]: `${TITLE} ASC`,
+	[LOADOUT_SNAPSHOT_SORTS.NAME_DESC]: `${TITLE} DESC`,
 	time: "NULLIF(json_extract(p.build,'$.run.details.clear_time'),'00:00.00') ASC NULLS LAST",
 	score: "json_extract(p.build,'$.run.details.score') DESC NULLS LAST",
 };
@@ -54,6 +63,28 @@ export async function feed(
 	};
 	if (f.kind !== "all") where("p.kind=?", f.kind);
 	if (f.tag) where("json_extract(p.build,'$.run.tag')=?", f.tag);
+	if (f.tag === LOADOUT_SNAPSHOT_TAGS.CONQUEST) {
+		if (f.boss_ids.length)
+			where(
+				"json_extract(p.build,'$.run.details.boss_id') IN (SELECT value FROM json_each(?))",
+				JSON.stringify(f.boss_ids),
+			);
+		if (f.difficulty)
+			where("json_extract(p.build,'$.run.details.difficulty')=?", f.difficulty);
+	}
+	if (
+		f.tag === LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST &&
+		f.legendary_boss_id !== null
+	)
+		where(
+			"json_extract(p.build,'$.run.details.monsterling_id')=?",
+			f.legendary_boss_id,
+		);
+	if (hasSnapshotElementFilter(f.tag) && f.run_elements.length)
+		where(
+			"json_extract(p.build,'$.run.details.element_id') IN (SELECT value FROM json_each(?))",
+			JSON.stringify(f.run_elements),
+		);
 	const search = normalizeSearchText(f.query);
 	if (search)
 		where(

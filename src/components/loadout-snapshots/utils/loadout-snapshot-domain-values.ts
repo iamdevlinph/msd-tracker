@@ -102,3 +102,8 @@ export const LOADOUT_SNAPSHOT_SORTS = {
 } as const;
 export type LoadoutSnapshotSort =
 	(typeof LOADOUT_SNAPSHOT_SORTS)[keyof typeof LOADOUT_SNAPSHOT_SORTS];
+
+export const LOADOUT_NAME_SORT_OPTIONS = [
+	{ label: "Name: A–Z", value: LOADOUT_SNAPSHOT_SORTS.NAME_ASC },
+	{ label: "Name: Z–A", value: LOADOUT_SNAPSHOT_SORTS.NAME_DESC },
+] as const;

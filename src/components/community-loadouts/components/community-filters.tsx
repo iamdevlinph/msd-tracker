@@ -12,12 +12,17 @@ import {
 	characterDisplayName,
 	isCharacterVisible,
 } from "@/components/characters/utils/character-utils";
+import { LoadoutSnapshotRunFilters } from "@/components/loadout-snapshots/components/loadout-snapshot-run-filters";
 import { LoadoutSnapshotTagFilter } from "@/components/loadout-snapshots/components/loadout-snapshot-tag-filter";
 import {
 	LOADOUT_SNAPSHOT_ELEMENTS,
 	LOADOUT_SNAPSHOT_TAGS,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
-import { LOADOUT_SNAPSHOT_ALL_TAGS } from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
+import {
+	DEFAULT_RUN_FILTERS,
+	hasSnapshotElementFilter,
+	LOADOUT_SNAPSHOT_ALL_TAGS,
+} from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
 import { SortSelect } from "@/components/shared/sort-select";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
@@ -31,9 +36,9 @@ import { ELEMENTS_DATA } from "@/data/elements/ELEMENTS_DATA";
 import { TIERS_DATA } from "@/data/tiers/TIERS_DATA";
 import { cn } from "@/lib/utils";
 import {
+	COMMUNITY_SORT_OPTIONS,
 	DEFAULT_FILTERS,
 	type CommunityFilters as Filters,
-	SORTS,
 } from "../utils/community-contract";
 
 const toggle = <T,>(items: T[], id: T) =>
@@ -77,20 +82,25 @@ export const CharacterFilter = ({
 					Characters{count ? ` (${count})` : ""}
 					{open ? <ChevronUpIcon /> : <ChevronDownIcon />}
 				</Button>
-				<FilterButtonGroup aria-label="Team elements">
-					{Object.values(LOADOUT_SNAPSHOT_ELEMENTS).map((id) => (
-						<FilterToggleButton
-							key={id}
-							size="icon"
-							aria-label={ELEMENTS_DATA[id].element}
-							title={ELEMENTS_DATA[id].element}
-							isSelected={f.elements.includes(id)}
-							onClick={() => onChange({ elements: toggle(f.elements, id) })}
-						>
-							<img className="size-6" src={ELEMENTS_DATA[id].image} alt="" />
-						</FilterToggleButton>
-					))}
-				</FilterButtonGroup>
+				<div className="flex flex-wrap items-center gap-2">
+					{hasSnapshotElementFilter(f.tag) && (
+						<span className="text-sm text-muted-foreground">Team element</span>
+					)}
+					<FilterButtonGroup aria-label="Team elements">
+						{Object.values(LOADOUT_SNAPSHOT_ELEMENTS).map((id) => (
+							<FilterToggleButton
+								key={id}
+								size="icon"
+								aria-label={ELEMENTS_DATA[id].element}
+								title={ELEMENTS_DATA[id].element}
+								isSelected={f.elements.includes(id)}
+								onClick={() => onChange({ elements: toggle(f.elements, id) })}
+							>
+								<img className="size-6" src={ELEMENTS_DATA[id].image} alt="" />
+							</FilterToggleButton>
+						))}
+					</FilterButtonGroup>
+				</div>
 				{(open || count > 1) && (
 					<FilterButtonGroup aria-label="Character matching">
 						{(["any", "all"] as const).map((mode) => (
@@ -193,10 +203,6 @@ export const CharacterFilter = ({
 		</div>
 	);
 };
-const SORT_OPTIONS = (Object.keys(SORTS) as Filters["sort"][]).map((value) => ({
-	value,
-	label: SORTS[value],
-}));
 export const CommunityFilters = ({
 	filters: f,
 	onChange,
@@ -209,6 +215,10 @@ export const CommunityFilters = ({
 		f.tag === LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM;
 	const isScore = f.tag === LOADOUT_SNAPSHOT_TAGS.LEGENDARY_CONQUEST;
 	const commonSort = f.sort === "time" || f.sort === "score" ? "likes" : f.sort;
+	const handleCategoryChange = (
+		kind: Filters["kind"],
+		tag: Filters["tag"] = null,
+	) => onChange({ ...DEFAULT_RUN_FILTERS, kind, tag, sort: commonSort });
 	return (
 		<div className="grid min-w-0 gap-3">
 			<div className="flex flex-wrap items-center gap-2">
@@ -226,7 +236,7 @@ export const CommunityFilters = ({
 						<FilterToggleButton
 							key={kind}
 							isSelected={f.kind === kind}
-							onClick={() => onChange({ kind, tag: null, sort: commonSort })}
+							onClick={() => handleCategoryChange(kind)}
 						>
 							{["All", "Loadouts", "Snapshots"][i]}
 						</FilterToggleButton>
@@ -236,7 +246,7 @@ export const CommunityFilters = ({
 					<SortSelect
 						ariaLabel="Sort publications"
 						value={f.sort}
-						options={SORT_OPTIONS.filter(({ value }) =>
+						options={COMMUNITY_SORT_OPTIONS.filter(({ value }) =>
 							value === "time" ? isTime : value === "score" ? isScore : true,
 						)}
 						onValueChange={(sort) => onChange({ sort })}
@@ -262,11 +272,9 @@ export const CommunityFilters = ({
 					<LoadoutSnapshotTagFilter
 						tag={f.tag ?? LOADOUT_SNAPSHOT_ALL_TAGS}
 						onChange={(tag) =>
-							onChange({
-								tag: tag === LOADOUT_SNAPSHOT_ALL_TAGS ? null : tag,
-								kind: tag === LOADOUT_SNAPSHOT_ALL_TAGS ? f.kind : "snapshot",
-								sort: commonSort,
-							})
+							tag === LOADOUT_SNAPSHOT_ALL_TAGS
+								? handleCategoryChange(f.kind)
+								: handleCategoryChange("snapshot", tag)
 						}
 					/>
 				)}
@@ -297,6 +305,9 @@ export const CommunityFilters = ({
 						</FilterToggleButton>
 					</FilterButtonGroup>
 				)}
+			</div>
+			<div className="flex flex-wrap items-center gap-2 empty:hidden">
+				<LoadoutSnapshotRunFilters filters={f} onChange={onChange} />
 			</div>
 			<CharacterFilter filters={f} onChange={onChange} />
 		</div>

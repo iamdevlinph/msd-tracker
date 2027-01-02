@@ -1,8 +1,13 @@
 import { z } from "zod";
 import {
-	LOADOUT_SNAPSHOT_ELEMENTS,
+	LOADOUT_NAME_SORT_OPTIONS,
 	LOADOUT_SNAPSHOT_TAGS,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
+import {
+	DEFAULT_RUN_FILTERS,
+	snapshotElementIdsSchema,
+	snapshotRunFiltersSchema,
+} from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
 import { type PublicBuild, publicBuildSchema } from "./public-build";
 
 export const COMMUNITY_API = "/api/community";
@@ -15,13 +20,15 @@ export const NAME_LIMIT = 24;
 export const idSchema = z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/);
 const kindSchema = z.enum(["loadout", "snapshot"]);
 export type PublicationKind = z.infer<typeof kindSchema>;
-export const SORTS = {
-	likes: "Most liked",
-	newest: "Newest",
-	updated: "Recently updated",
-	time: "Fastest clear",
-	score: "Highest score",
-} as const;
+export const COMMUNITY_SORT_OPTIONS = [
+	{ value: "likes", label: "Most liked" },
+	{ value: "newest", label: "Newest" },
+	{ value: "oldest", label: "Oldest" },
+	{ value: "updated", label: "Recently updated" },
+	...LOADOUT_NAME_SORT_OPTIONS,
+	{ value: "time", label: "Fastest clear" },
+	{ value: "score", label: "Highest score" },
+] as const;
 export const searchParams = (
 	search: Record<string, unknown>,
 ): { loadoutId?: string; snapshotId?: string } => {
@@ -43,17 +50,17 @@ export const publicationUrl = (item: { id: string; kind: PublicationKind }) => {
 	return url.href;
 };
 const charIds = z.array(z.int().positive()).max(512);
-const filtersSchema = z.object({
+const filtersSchema = snapshotRunFiltersSchema.extend({
 	query: z.string().max(120),
 	kind: z.union([kindSchema, z.literal("all")]),
 	tag: z.enum(LOADOUT_SNAPSHOT_TAGS).nullable(),
 	characters: charIds,
 	match: z.enum(["any", "all"]),
-	elements: z.array(z.literal(Object.values(LOADOUT_SNAPSHOT_ELEMENTS))).max(5),
+	elements: snapshotElementIdsSchema,
 	owned: charIds.nullable(),
 	liked: z.boolean(),
 	mine: z.boolean(),
-	sort: z.enum(["likes", "newest", "updated", "time", "score"]),
+	sort: z.enum(COMMUNITY_SORT_OPTIONS.map(({ value }) => value)),
 	page: z.int().min(1).max(100000),
 	page_size: z
 		.int()
@@ -62,6 +69,7 @@ const filtersSchema = z.object({
 });
 export type CommunityFilters = z.infer<typeof filtersSchema>;
 export const DEFAULT_FILTERS: CommunityFilters = {
+	...DEFAULT_RUN_FILTERS,
 	query: "",
 	kind: "all",
 	tag: null,

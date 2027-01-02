@@ -11,8 +11,7 @@ import {
 	type LoadoutSnapshotSort,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
 import {
-	LOADOUT_SNAPSHOT_ALL_TAGS,
-	type LoadoutSnapshotFilters,
+	DEFAULT_SNAPSHOT_FILTERS,
 	matchesLoadoutSnapshotFilters,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
 import { LoadoutActions } from "@/components/loadouts/components/loadout-actions";
@@ -56,14 +55,7 @@ export const LoadoutSnapshotsList = () => {
 	const updateLoadoutSnapshot = useAppStore(
 		(state) => state.updateLoadoutSnapshot,
 	);
-	const [filters, setFilters] = useState<LoadoutSnapshotFilters>({
-		search: "",
-		tag: LOADOUT_SNAPSHOT_ALL_TAGS,
-		selectedElementIds: [],
-		selectedBossIds: [],
-		selectedMonsterlingId: null,
-		difficulty: null,
-	});
+	const [filters, setFilters] = useState(DEFAULT_SNAPSHOT_FILTERS);
 	const [sort, setSort] = useState<LoadoutSnapshotSort>(
 		LOADOUT_SNAPSHOT_SORTS.CREATED_DESC,
 	);
@@ -136,14 +128,7 @@ export const LoadoutSnapshotsList = () => {
 						setPage(1);
 					}}
 					onClear={() => {
-						setFilters({
-							search: "",
-							tag: LOADOUT_SNAPSHOT_ALL_TAGS,
-							selectedElementIds: [],
-							selectedBossIds: [],
-							selectedMonsterlingId: null,
-							difficulty: null,
-						});
+						setFilters(DEFAULT_SNAPSHOT_FILTERS);
 						setSort(LOADOUT_SNAPSHOT_SORTS.CREATED_DESC);
 						setPage(1);
 					}}

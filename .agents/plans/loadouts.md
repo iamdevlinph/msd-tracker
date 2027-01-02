@@ -37,7 +37,7 @@ Read this plan for Loadouts, portable code sharing, snapshots, previews, exports
 - [x] Paginate filtered and sorted loadout snapshots with selectable page sizes and accessible boundary navigation.
 - [x] Emphasize loadout snapshot field values while keeping creation timestamps only in interactive preview headers.
 - [x] Arrange Conquest snapshot metadata responsively in a two-column mobile, three-column small-and-up, two-row grid across saved cards, previews, and generated images, preserving reserved RES Element space and accessible Difficulty labels (verified with focused snapshot tests and repository formatting).
-- [x] Record Reginula or Sorin for Legendary Conquest snapshots, default legacy records to Reginula, show the selected Monsterling across snapshot metadata, and filter Legendary snapshots by Monsterling.
+- [x] Record Reginula or Sorin for Legendary Conquest snapshots, default legacy records to Reginula, show the selected Monsterling across snapshot metadata, and label the filter “Boss” on both the private and community pages.
 - [x] Show optional Conquest scores with digit grouping on cards, previews and exported images. Prefill each new snapshot from the selected boss’s highest difficulty and level.
 - [x] Record Elemental Sanctum clears by element, level (1–50) and elapsed time. Show the corresponding dungeon, prefill and filter by element, and let players edit account records for both Sanctum and Conquest.
 - [x] Show live Sanctum levels beside the selected character in the editor and once per team element in preview and image footers. Freeze recorded levels before applying a new clear, retain them through team corrections and Drive restores, and omit unknown levels on older snapshots.
@@ -52,6 +52,7 @@ Read this plan for Loadouts, portable code sharing, snapshots, previews, exports
 ## Community Loadouts
 
 - [x] Browse shared builds without signing in. Support title, character and player searches, all visible character portraits in alphabetical order, any or all matches, team elements, owned roster, category, ranking and pagination. Open read-only links with `loadoutId` or `snapshotId`.
+- [x] Share the snapshot filters for Conquest bosses and difficulty, Legendary Conquest boss and element, and Elemental Sanctum element. Match any selected boss within the chosen difficulty. Keep team elements independent and reset category-specific filters on tag or publication type changes. Support name sorting in both directions and newest or oldest first by publication date.
 - [x] Reuse the snapshot tag filter, sort selector and pagination controls for Community Loadouts. Offer 12, 24 or 48 teams per page so full pages fill every grid row. Keep results in place during fetches and the pager in view when changing pages or page size.
 - [x] Reuse the loadout preview dialog for shared teams and snapshots. The page gear edits the same defaults as Settings. In-dialog changes last only for that preview and respect the author’s visibility choices.
 - [x] Use the Google session for ownership, display names and likes. Keep D1 data separate from progress, backups and persisted query caches. Only send the public projection of a selected team. Exclude private notes, inventory instance IDs, hidden values and unrelated progress.

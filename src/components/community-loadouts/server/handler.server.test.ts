@@ -298,6 +298,110 @@ describe("Community API using the D1 migration", () => {
 			),
 		).toEqual(["00:09.30", "01:10.00", "00:00.00"]);
 	});
+	it("orders filtered titles alphabetically or by first publication", async () => {
+		const { actor } = await account("owner");
+		const now = vi.spyOn(Date, "now");
+		const titles = ["Rose build", "zulu", "alpha"];
+		for (const [index, title] of titles.entries()) {
+			now.mockReturnValue(1000 + index);
+			await request(
+				{
+					...publish(actor),
+					source_id: String(index),
+					build: { ...build(), title },
+				},
+				"owner",
+			);
+		}
+		const sorted = async (sort: typeof DEFAULT_FILTERS.sort) =>
+			(await feed({ sort, query: "rose" })).items.map(
+				(item) => item.build.title,
+			);
+		expect(await sorted("name-asc")).toEqual(["alpha", "Rose build", "zulu"]);
+		expect(await sorted("name-desc")).toEqual(["zulu", "Rose build", "alpha"]);
+		expect(await sorted("oldest")).toEqual(titles);
+	});
+
+	it("combines boss and run filters before counting the results, independently of team elements", async () => {
+		const { actor } = await account("owner");
+		const clear = { level: 3, clear_time: "00:25.00" };
+		const runs = [
+			{
+				tag: "conquest",
+				details: { ...clear, boss_id: 38, difficulty: "abyss" },
+			},
+			{
+				tag: "conquest",
+				details: { ...clear, boss_id: 67, difficulty: "void" },
+			},
+			{ tag: "conquest", details: { ...clear, difficulty: "void" } },
+			{
+				tag: "legendary_conquest",
+				details: { monsterling_id: 100_001, element_id: 4, score: 100 },
+			},
+			{
+				tag: "legendary_conquest",
+				details: { monsterling_id: 100_002, element_id: 5, score: 200 },
+			},
+			{ tag: "elemental_sanctum", details: { ...clear, element_id: 4 } },
+		];
+		for (const [index, run] of runs.entries()) {
+			await request(
+				{
+					...publish(actor),
+					source_id: String(index),
+					build: { ...build(), run },
+				},
+				"owner",
+			);
+		}
+		const conquest: Partial<typeof DEFAULT_FILTERS> = {
+			tag: "conquest",
+			boss_ids: [38, 67],
+		};
+		expect((await feed({ tag: "conquest" })).total).toBe(3);
+		expect((await feed(conquest)).total).toBe(2);
+		expect(await feed({ ...conquest, difficulty: "void" })).toMatchObject({
+			total: 1,
+			items: [{ build: { run: { details: { boss_id: 67 } } } }],
+		});
+		const legendary = {
+			tag: "legendary_conquest",
+			legendary_boss_id: 100_002,
+		} as const;
+		expect((await feed({ ...legendary, run_elements: [4] })).total).toBe(0);
+		expect(
+			await feed({ ...legendary, run_elements: [4, 5], elements: [1] }),
+		).toMatchObject({
+			total: 1,
+			items: [{ build: { run: { details: { monsterling_id: 100_002 } } } }],
+		});
+		expect(
+			(await feed({ tag: "elemental_sanctum", run_elements: [1] })).total,
+		).toBe(0);
+		expect(
+			(await feed({ tag: "elemental_sanctum", run_elements: [4] })).total,
+		).toBe(1);
+	});
+
+	it("rejects boss IDs from the wrong category and unknown run values", async () => {
+		for (const filters of [
+			{ tag: "conquest", boss_ids: [100_001] },
+			{ tag: "conquest", difficulty: "impossible" },
+			{ tag: "legendary_conquest", legendary_boss_id: 38 },
+			{ tag: "elemental_sanctum", run_elements: [999] },
+		]) {
+			expect(
+				(
+					await send({
+						action: "feed",
+						filters: { ...DEFAULT_FILTERS, ...filters },
+					})
+				).status,
+			).toBe(400);
+		}
+	});
+
 	it("paginates without gaps and rejects unsupported page sizes", async () => {
 		const { actor } = await account("owner");
 		for (let i = 0; i < 13; i++) {
