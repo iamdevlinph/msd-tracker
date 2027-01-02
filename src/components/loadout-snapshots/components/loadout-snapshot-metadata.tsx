@@ -60,17 +60,17 @@ const ConquestSnapshotMetadata = ({
 		<div className="min-w-0">
 			<LoadoutSnapshotTagBadge tag="conquest" />
 		</div>
-		<div className="inline-flex min-w-0 items-center gap-1 text-foreground">
+		<div className="inline-flex min-w-0 items-center gap-1 text-foreground max-sm:gap-0.5">
 			{details.boss_id !== undefined ? (
 				<>
-					<span className="text-muted-foreground">Boss</span>
+					<span className="shrink-0 text-muted-foreground">Boss</span>
 					<img
 						src={MONSTERLINGS_DATA[details.boss_id].image}
 						width="20"
 						height="20"
 						alt={`${MONSTERLINGS_DATA[details.boss_id].name} icon`}
 					/>
-					<span className="truncate font-semibold">
+					<span className="min-w-0 font-semibold">
 						{MONSTERLINGS_DATA[details.boss_id].name}
 					</span>
 				</>

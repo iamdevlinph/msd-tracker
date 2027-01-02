@@ -224,7 +224,7 @@ describe("LoadoutSnapshotsList", () => {
 		const tag = screen.getByRole("button", { name: "Elemental Sanctum" });
 		fireEvent.click(tag);
 		expect(
-			screen.queryByRole("combobox", { name: /by Monsterling|by Difficulty/ }),
+			screen.queryByRole("combobox", { name: /by boss|by Difficulty/ }),
 		).toBeNull();
 		fireEvent.click(screen.getByRole("button", { name: "Ice" }));
 		expect(screen.queryByText("Fire run")).toBeNull();
@@ -525,21 +525,21 @@ describe("LoadoutSnapshotsList", () => {
 		fireEvent.click(
 			within(tagGroup).getByRole("button", { name: "Legendary Conquest" }),
 		);
-		const monsterling = screen.getByRole("combobox", {
-			name: "Filter loadout snapshots by Monsterling",
+		const boss = screen.getByRole("combobox", {
+			name: "Filter loadout snapshots by boss",
 		});
-		expect(monsterling.textContent).toContain("All Monsterlings");
-		fireEvent.keyDown(monsterling, { key: "ArrowDown" });
+		expect(boss.textContent).toContain("All Bosses");
+		fireEvent.keyDown(boss, { key: "ArrowDown" });
 		expect(
 			screen.getAllByRole("option").map((option) => option.textContent),
-		).toEqual(["All Monsterlings", "Reginula", "Sorin"]);
+		).toEqual(["All Bosses", "Reginula", "Sorin"]);
 		expect(screen.getAllByAltText("Reginula icon")).toHaveLength(2);
 		expect(screen.getAllByAltText("Sorin icon")).toHaveLength(2);
 		fireEvent.click(screen.getByRole("option", { name: /Sorin/ }));
 		expect(screen.getByText("Earth run")).toBeTruthy();
 		expect(screen.queryByText("Fire run")).toBeNull();
-		fireEvent.keyDown(monsterling, { key: "ArrowDown" });
-		fireEvent.click(screen.getByRole("option", { name: "All Monsterlings" }));
+		fireEvent.keyDown(boss, { key: "ArrowDown" });
+		fireEvent.click(screen.getByRole("option", { name: "All Bosses" }));
 		const elementGroup = screen.getByRole("group", {
 			name: "Filter loadout snapshots by element",
 		});
@@ -555,7 +555,7 @@ describe("LoadoutSnapshotsList", () => {
 		fireEvent.click(within(tagGroup).getByRole("button", { name: "Conquest" }));
 		expect(
 			screen.queryByRole("combobox", {
-				name: "Filter loadout snapshots by Monsterling",
+				name: "Filter loadout snapshots by boss",
 			}),
 		).toBeNull();
 		expect(
@@ -574,9 +574,9 @@ describe("LoadoutSnapshotsList", () => {
 		);
 		expect(
 			screen.getByRole("combobox", {
-				name: "Filter loadout snapshots by Monsterling",
+				name: "Filter loadout snapshots by boss",
 			}).textContent,
-		).toContain("All Monsterlings");
+		).toContain("All Bosses");
 		const resetElementGroup = screen.getByRole("group", {
 			name: "Filter loadout snapshots by element",
 		});
@@ -854,6 +854,37 @@ describe("LoadoutSnapshotsList", () => {
 			(screen.getByRole("button", { name: "First page" }) as HTMLButtonElement)
 				.disabled,
 		).toBe(true);
+	});
+
+	it("keeps the pager in view when returning from a single snapshot to a full page", () => {
+		useAppStore.setState({
+			loadoutSnapshots: Object.fromEntries(
+				Array.from({ length: 11 }, (_, index) => {
+					const id = String(index);
+					return [id, snapshot(id, `Clear ${index}`, "others", index)];
+				}),
+			),
+		});
+		render(
+			<main>
+				<LoadoutSnapshotsList />
+			</main>,
+		);
+		fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+		expect(
+			screen.getAllByRole("button", { name: /snapshot row$/ }),
+		).toHaveLength(1);
+		const main = screen.getByRole("main");
+		main.scrollBy = vi.fn();
+		const pager = screen.getByRole("group", { name: "Snapshot pagination" });
+		vi.spyOn(pager, "getBoundingClientRect")
+			.mockReturnValueOnce(new DOMRect(0, 404, 265, 44))
+			.mockReturnValue(new DOMRect(0, 1731, 265, 44));
+		fireEvent.click(screen.getByRole("button", { name: "Previous page" }));
+		expect(
+			screen.getAllByRole("button", { name: /snapshot row$/ }),
+		).toHaveLength(10);
+		expect(main.scrollBy).toHaveBeenCalledWith(0, 1327);
 	});
 
 	it("clamps after deletion and hides pagination only for empty results", () => {

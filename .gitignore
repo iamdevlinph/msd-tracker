@@ -5,6 +5,8 @@ dist-ssr
 *.local
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 !.env.sample
 .nitro
 .tanstack

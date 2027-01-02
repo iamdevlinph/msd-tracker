@@ -4,6 +4,7 @@ import {
 	CalendarCheck2,
 	Camera,
 	Gem,
+	Globe,
 	PawPrint,
 	ShieldCheck,
 	UserRoundCheck,
@@ -69,6 +70,12 @@ const features: HomeFeature[] = [
 		description: "Record and share the loadout state used for a clear.",
 		to: "/loadout-snapshots",
 		icon: Camera,
+	},
+	{
+		title: "Community Loadouts",
+		description: "Find shared teams and snapshots by character or encounter.",
+		to: "/community-loadouts",
+		icon: Globe,
 	},
 	{
 		title: "Artifacts",

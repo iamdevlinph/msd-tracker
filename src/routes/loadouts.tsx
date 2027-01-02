@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CommunityProvider } from "@/components/community-loadouts/components/community-provider";
 import { LoadoutsPage } from "@/components/loadouts/loadouts-page";
 import { createSeoHead, PUBLIC_PAGE_TITLES } from "@/lib/seo";
 
@@ -14,5 +15,9 @@ export const Route = createFileRoute("/loadouts")({
 });
 
 function RouteComponent() {
-	return <LoadoutsPage />;
+	return (
+		<CommunityProvider>
+			<LoadoutsPage />
+		</CommunityProvider>
+	);
 }

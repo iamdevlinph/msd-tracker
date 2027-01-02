@@ -1,5 +1,6 @@
 import { googleLogout, useGoogleLogin } from "@react-oauth/google";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
 import {
 	initSync,
@@ -33,7 +34,12 @@ export function useGoogleAuth(props?: UseGoogleAuthProps) {
 					body: JSON.stringify({ code: tokenResponse.code }),
 				});
 
-				if (!res.ok) throw new Error("Google token exchange failed");
+				if (!res.ok) {
+					toast.error(
+						"Google sign-in didn’t finish. Sign in again and grant access.",
+					);
+					throw new Error("Google token exchange failed");
+				}
 
 				const tokens = await res.json();
 

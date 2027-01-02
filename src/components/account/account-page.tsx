@@ -128,7 +128,7 @@ export const AccountPage = () => {
 						</ClearDataButton>
 
 						<ClearDataButton
-							description="This permanently clears your loadouts and cannot be undone. If Google Drive sync is active, the cleared data will be included in the next backup."
+							description="This permanently clears your loadouts and cannot be undone. Unpublish public copies separately under Mine in Community Loadouts. If Google Drive sync is active, the cleared data will be included in the next backup."
 							onConfirm={() => {
 								resetLoadoutsSlice();
 								ga.event(ANALYTICS_EVENTS.LOADOUTS_RESET);

@@ -16,10 +16,31 @@ export type {
 
 const imageBlob = async (node: HTMLElement | null) => {
 	if (!node) throw new Error("Preview is not ready.");
-	return renderElementToPngBlob(node, {
+	const options = {
 		backgroundColor: getComputedStyle(node).backgroundColor,
-		exportProperties: [["--loadout-export-variant-background", "#18181b"]],
-	});
+		exportProperties: [
+			["--loadout-export-variant-background", "#18181b"],
+		] as const,
+	};
+	if (
+		!node.parentElement ||
+		getComputedStyle(node.parentElement).containerName !== "preview"
+	)
+		return renderElementToPngBlob(node, options);
+
+	// Capture outside the phone layout without resizing the visible dialog.
+	const host = document.createElement("div");
+	host.inert = true;
+	host.className = "fixed top-0 left-full";
+	const sheet = node.cloneNode(true) as HTMLElement;
+	for (const image of sheet.querySelectorAll("img")) image.loading = "eager";
+	host.append(sheet);
+	document.body.append(host);
+	try {
+		return await renderElementToPngBlob(sheet, options);
+	} finally {
+		host.remove();
+	}
 };
 
 const safeFilename = (name: string) =>

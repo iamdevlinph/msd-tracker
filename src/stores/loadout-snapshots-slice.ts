@@ -208,7 +208,7 @@ export type LoadoutSnapshot = SnapshotBuild & {
 	details?: LoadoutSnapshotDetails | null;
 };
 
-type SnapshotUpdate =
+export type SnapshotUpdate =
 	| { replacementLoadoutId: string }
 	| {
 			replacementLoadoutId?: string;
@@ -293,6 +293,50 @@ export const normalizeLoadoutSnapshots = (
 	);
 };
 
+export function prepareSnapshotUpdate(
+	state: StoreState,
+	id: string,
+	input: SnapshotUpdate,
+) {
+	const current = state.loadoutSnapshots[id];
+	if (!current) return null;
+
+	let next = current;
+	if (input.replacementLoadoutId !== undefined) {
+		const source = state.loadouts[input.replacementLoadoutId];
+		if (!source || replacementProblem(source, state)) return null;
+		next = {
+			...current,
+			...structuredClone(selectSnapshotBuild(source, state)),
+		};
+	}
+
+	// A build-only correction must also work on older clears with missing metadata.
+	let accountProgression = state.accountProgression;
+	if ("name" in input) {
+		const name = input.name.trim();
+		if (!name) return null;
+		const tag = LOADOUT_SNAPSHOT_TAG_VALUES.includes(input.tag)
+			? input.tag
+			: LOADOUT_SNAPSHOT_TAGS.OTHERS;
+		const details = normalizeLoadoutSnapshotDetails(tag, input.details);
+		accountProgression = progressionAfterClear(
+			accountProgression,
+			details,
+			current.details,
+		);
+		next = {
+			...next,
+			name:
+				tag === current.tag ? name : formatLoadoutSnapshotNameForTag(name, tag),
+			tag,
+			notes: normalizeLoadoutSnapshotNotes(input.notes),
+			details,
+		};
+	}
+	return { next, accountProgression };
+}
+
 export const createLoadoutSnapshotsSlice: StateCreator<
 	StoreState,
 	[],
@@ -354,44 +398,9 @@ export const createLoadoutSnapshotsSlice: StateCreator<
 	},
 	updateLoadoutSnapshot: (id, input) => {
 		const state = get();
-		const current = state.loadoutSnapshots[id];
-		if (!current) return false;
-
-		let next = current;
-		if (input.replacementLoadoutId !== undefined) {
-			const source = state.loadouts[input.replacementLoadoutId];
-			if (!source || replacementProblem(source, state)) return false;
-			next = {
-				...current,
-				...structuredClone(selectSnapshotBuild(source, state)),
-			};
-		}
-
-		// A build-only correction must also work on older clears with missing metadata.
-		let accountProgression = state.accountProgression;
-		if ("name" in input) {
-			const name = input.name.trim();
-			if (!name) return false;
-			const tag = LOADOUT_SNAPSHOT_TAG_VALUES.includes(input.tag)
-				? input.tag
-				: LOADOUT_SNAPSHOT_TAGS.OTHERS;
-			const details = normalizeLoadoutSnapshotDetails(tag, input.details);
-			accountProgression = progressionAfterClear(
-				accountProgression,
-				details,
-				current.details,
-			);
-			next = {
-				...next,
-				name:
-					tag === current.tag
-						? name
-						: formatLoadoutSnapshotNameForTag(name, tag),
-				tag,
-				notes: normalizeLoadoutSnapshotNotes(input.notes),
-				details,
-			};
-		}
+		const prepared = prepareSnapshotUpdate(state, id, input);
+		if (!prepared) return false;
+		const { next, accountProgression } = prepared;
 		set({
 			accountProgression,
 			loadoutSnapshots: { ...state.loadoutSnapshots, [id]: next },

@@ -1,3 +1,5 @@
+import { handleCommunity } from "@/components/community-loadouts/server/handler.server";
+import { COMMUNITY_API } from "@/components/community-loadouts/utils/community-contract";
 import { APP_BUILD_ID, APP_UPDATE_PATH } from "@/lib/app-update/app-info";
 import {
 	createAppUpdateResponse,
@@ -27,6 +29,8 @@ if (import.meta.hot) {
 
 export default {
 	async fetch(request: Request, env: unknown, ctx: unknown) {
+		if (new URL(request.url).pathname === COMMUNITY_API)
+			return handleCommunity(request, env);
 		if (new URL(request.url).pathname === APP_UPDATE_PATH) {
 			return createAppUpdateResponse(request, APP_BUILD_ID);
 		}

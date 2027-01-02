@@ -1,6 +1,6 @@
 {
   "name": "msd-tracker",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
@@ -8,7 +8,7 @@
     "@/*": "./src/*"
   },
   "scripts": {
-    "dev": "pnpm images:check && vite dev --port 3000",
+    "dev": "pnpm images:check && CLOUDFLARE_ENV=local vite dev --port 3000",
     "build": "pnpm images:check && rm -rf dist && vite build && tsc --noEmit",
     "images:convert": "node scripts/convert-images.mjs",
     "images:check": "node scripts/convert-images.mjs --check",

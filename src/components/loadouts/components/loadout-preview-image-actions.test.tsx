@@ -132,6 +132,29 @@ describe("LoadoutPreviewDialog image export", () => {
 		vi.clearAllMocks();
 	});
 
+	it("copies the wide image without moving the visible phone preview", async () => {
+		const write = vi.fn().mockResolvedValue(undefined);
+		setClipboard(write);
+		renderPreview();
+		const visible = screen.getByTestId("loadout-share-surface");
+		const phone = visible.parentElement as HTMLElement;
+		phone.style.containerName = "preview";
+		fireEvent.click(screen.getByRole("checkbox", { name: "Hide stat values" }));
+		toBlob.mockImplementation((sheet: HTMLElement) => {
+			expect(sheet.isConnected).toBe(true);
+			expect(phone.contains(sheet)).toBe(false);
+			expect(phone.contains(visible)).toBe(true);
+			expect(sheet.textContent).toContain("12,345");
+			return Promise.resolve(new Blob(["png"], { type: "image/png" }));
+		});
+		fireEvent.click(
+			screen.getByRole("button", { name: "Copy Boss / Team image" }),
+		);
+		await waitFor(() => expect(write).toHaveBeenCalledOnce());
+		expect(toBlob.mock.calls[0][0].isConnected).toBe(false);
+		expect(screen.getByTestId("loadout-share-surface")).toBe(visible);
+	});
+
 	it("captures the current stat-value override", async () => {
 		toBlob.mockImplementation((node: HTMLElement) => {
 			expect(node.textContent).toContain("12,345");

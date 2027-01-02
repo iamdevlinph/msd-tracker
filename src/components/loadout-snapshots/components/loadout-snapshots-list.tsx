@@ -2,17 +2,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import toast from "react-hot-toast";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
+import { PublicationControls } from "@/components/community-loadouts/components/publication-controls";
 import { LoadoutSnapshotDialog } from "@/components/loadout-snapshots/components/create-loadout-snapshot-dialog";
 import { LoadoutSnapshotFilter } from "@/components/loadout-snapshots/components/loadout-snapshot-filter";
 import { LoadoutSnapshotMetadata } from "@/components/loadout-snapshots/components/loadout-snapshot-metadata";
-import { LoadoutSnapshotPagination } from "@/components/loadout-snapshots/components/loadout-snapshot-pagination";
 import {
 	LOADOUT_SNAPSHOT_SORTS,
 	type LoadoutSnapshotSort,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
 import {
-	LOADOUT_SNAPSHOT_ALL_TAGS,
-	type LoadoutSnapshotFilters,
+	DEFAULT_SNAPSHOT_FILTERS,
 	matchesLoadoutSnapshotFilters,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
 import { LoadoutActions } from "@/components/loadouts/components/loadout-actions";
@@ -22,9 +21,12 @@ import { LoadoutPreviewSurface } from "@/components/loadouts/components/loadout-
 import type { LoadoutRenderData } from "@/components/loadouts/components/loadout-render-data";
 import { LOADOUT_ACTION_SOURCES } from "@/components/loadouts/loadout-constants";
 import { CollectionEmptyState } from "@/components/shared/collection-empty-state";
+import { CollectionPagination } from "@/components/shared/collection-pagination";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { useAppStore } from "@/stores/app-store";
 import type { LoadoutSnapshot } from "@/stores/loadout-snapshots-slice";
+
+const PAGE_SIZES = [10, 20, 50];
 
 const snapshotLoadout = (snapshot: LoadoutSnapshot) => ({
 	...snapshot.loadout,
@@ -53,19 +55,12 @@ export const LoadoutSnapshotsList = () => {
 	const updateLoadoutSnapshot = useAppStore(
 		(state) => state.updateLoadoutSnapshot,
 	);
-	const [filters, setFilters] = useState<LoadoutSnapshotFilters>({
-		search: "",
-		tag: LOADOUT_SNAPSHOT_ALL_TAGS,
-		selectedElementIds: [],
-		selectedBossIds: [],
-		selectedMonsterlingId: null,
-		difficulty: null,
-	});
+	const [filters, setFilters] = useState(DEFAULT_SNAPSHOT_FILTERS);
 	const [sort, setSort] = useState<LoadoutSnapshotSort>(
 		LOADOUT_SNAPSHOT_SORTS.CREATED_DESC,
 	);
 	const [page, setPage] = useState(1);
-	const [pageSize, setPageSize] = useState(10);
+	const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
 	const [previewId, setPreviewId] = useState<string | null>(null);
 	const [exportId, setExportId] = useState<string | null>(null);
 	const [editId, setEditId] = useState<string | null>(null);
@@ -133,14 +128,7 @@ export const LoadoutSnapshotsList = () => {
 						setPage(1);
 					}}
 					onClear={() => {
-						setFilters({
-							search: "",
-							tag: LOADOUT_SNAPSHOT_ALL_TAGS,
-							selectedElementIds: [],
-							selectedBossIds: [],
-							selectedMonsterlingId: null,
-							difficulty: null,
-						});
+						setFilters(DEFAULT_SNAPSHOT_FILTERS);
 						setSort(LOADOUT_SNAPSHOT_SORTS.CREATED_DESC);
 						setPage(1);
 					}}
@@ -184,31 +172,39 @@ export const LoadoutSnapshotsList = () => {
 									notes={snapshot.notes}
 								/>
 							</div>
-							<LoadoutActions
-								loadoutName={snapshot.name}
-								onPreview={() => {
-									ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOT_PREVIEW);
-									setPreviewId(snapshot.id);
-								}}
-								onEdit={() => setEditId(snapshot.id)}
-								onCopy={() => void copy(snapshot)}
-								onDelete={() => remove(snapshot.id)}
-								activeImageAction={
-									exportId === snapshot.id ? imageActions.activeAction : null
-								}
-								disabled={imageActions.activeAction !== null}
-								itemType="loadout snapshot"
-							/>
+							<div className="relative z-10 grid min-w-0 gap-2 sm:min-w-40 sm:max-w-sm">
+								<LoadoutActions
+									loadoutName={snapshot.name}
+									onPreview={() => {
+										ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOT_PREVIEW);
+										setPreviewId(snapshot.id);
+									}}
+									onEdit={() => setEditId(snapshot.id)}
+									onCopy={() => void copy(snapshot)}
+									onDelete={() => remove(snapshot.id)}
+									activeImageAction={
+										exportId === snapshot.id ? imageActions.activeAction : null
+									}
+									disabled={imageActions.activeAction !== null}
+									itemType="loadout snapshot"
+								/>
+								<PublicationControls
+									source={{ snapshot, loadout: snapshot.loadout }}
+									disabled={imageActions.activeAction !== null}
+								/>
+							</div>
 						</div>
 					))}
-					<LoadoutSnapshotPagination
+					<CollectionPagination
+						label="Snapshot pagination"
+						pageSizeLabel="Rows per page"
+						pageSizeOptions={PAGE_SIZES}
 						page={safePage}
 						pageCount={pageCount}
 						pageSize={pageSize}
-						onPageChange={setPage}
-						onPageSizeChange={(nextPageSize) => {
+						onPageChange={(nextPage, nextPageSize) => {
+							setPage(nextPage);
 							setPageSize(nextPageSize);
-							setPage(1);
 						}}
 					/>
 				</div>
@@ -239,10 +235,17 @@ export const LoadoutSnapshotsList = () => {
 					) : null
 				}
 				typeLabel="Loadout Snapshot"
+				sharingActions={
+					preview ? (
+						<PublicationControls
+							source={{ loadout: preview.loadout, snapshot: preview }}
+						/>
+					) : null
+				}
 				headerSupplement={
 					preview ? (
 						<time
-							className="border-b px-4 py-1 text-[10px] leading-relaxed text-muted-foreground"
+							className="block border-b px-4 py-1 text-[10px] leading-relaxed text-muted-foreground max-lg:px-3 max-lg:text-xs"
 							dateTime={new Date(preview.created_at).toISOString()}
 						>
 							Created {new Date(preview.created_at).toLocaleString()}
@@ -270,7 +273,7 @@ export const LoadoutSnapshotsList = () => {
 						toast.success("Snapshot loadout updated");
 					}
 					ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOT_UPDATE);
-					setEditId(null);
+					setEditId((id) => (id === editing.id ? null : id));
 				}}
 			/>
 

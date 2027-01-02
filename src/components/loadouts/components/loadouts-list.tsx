@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
 import { EditArtifactDetailsDialog } from "@/components/artifacts/components/edit-artifact-details-dialog";
 import { EditCharacterDetailsDialog } from "@/components/characters/components/edit-character-details-dialog";
+import { PublicationControls } from "@/components/community-loadouts/components/publication-controls";
 import { CreateLoadoutSnapshotDialog } from "@/components/loadout-snapshots/components/create-loadout-snapshot-dialog";
 import { LoadoutCard } from "@/components/loadouts/components/loadout-card";
 import {
@@ -149,6 +150,7 @@ export const LoadoutsList = () => {
 				<SearchInput
 					aria-label="Search saved loadouts"
 					placeholder="Search loadouts or characters"
+					className="max-sm:placeholder:text-xs max-sm:placeholder-shown:pr-2"
 					value={search}
 					onValueChange={setSearch}
 				/>
@@ -166,58 +168,50 @@ export const LoadoutsList = () => {
 				/>
 			) : null}
 
-			<div className="overflow-x-auto pb-2">
-				<div className="grid min-w-[18rem] grid-cols-[repeat(auto-fill,minmax(18rem,1fr))] gap-3">
-					{loadoutEntries.map((loadout) => (
-						<LoadoutCard
-							key={loadout.id}
-							loadout={loadout}
-							onPreview={(source) => {
-								ga.event(ANALYTICS_EVENTS.LOADOUT_PREVIEW, { source });
-								setLoadoutToPreview(loadout.id);
-							}}
-							onEdit={() => {
-								edit(loadout.id, LOADOUT_ACTION_SOURCES.CARD);
-							}}
-							onDuplicate={() =>
-								duplicate(loadout, LOADOUT_ACTION_SOURCES.CARD)
-							}
-							onCopy={() =>
-								void exportImage(LOADOUT_IMAGE_ACTIONS.COPY, loadout)
-							}
-							onDownload={() =>
-								void exportImage(LOADOUT_IMAGE_ACTIONS.DOWNLOAD, loadout)
-							}
-							onNotes={() => setLoadoutForNotes(loadout.id)}
-							onCreateSnapshot={() => setLoadoutToSnapshot(loadout.id)}
-							onDelete={() => remove(loadout.id, LOADOUT_ACTION_SOURCES.CARD)}
-							onEditCharacter={(id) =>
-								openEntityEditor(
-									{ type: LOADOUT_TARGET_TYPES.CHARACTER, id },
-									LOADOUT_ACTION_SOURCES.CARD,
-								)
-							}
-							onEditMonsterling={(id) =>
-								openEntityEditor(
-									{ type: LOADOUT_TARGET_TYPES.MONSTERLING, id },
-									LOADOUT_ACTION_SOURCES.CARD,
-								)
-							}
-							onEditArtifact={(id) =>
-								openEntityEditor(
-									{ type: LOADOUT_TARGET_TYPES.ARTIFACT, id },
-									LOADOUT_ACTION_SOURCES.CARD,
-								)
-							}
-							activeImageAction={
-								loadoutToExport === loadout.id
-									? imageActions.activeAction
-									: null
-							}
-							disabled={imageActions.activeAction !== null}
-						/>
-					))}
-				</div>
+			<div className="grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3 pb-2">
+				{loadoutEntries.map((loadout) => (
+					<LoadoutCard
+						key={loadout.id}
+						loadout={loadout}
+						onPreview={(source) => {
+							ga.event(ANALYTICS_EVENTS.LOADOUT_PREVIEW, { source });
+							setLoadoutToPreview(loadout.id);
+						}}
+						onEdit={() => {
+							edit(loadout.id, LOADOUT_ACTION_SOURCES.CARD);
+						}}
+						onDuplicate={() => duplicate(loadout, LOADOUT_ACTION_SOURCES.CARD)}
+						onCopy={() => void exportImage(LOADOUT_IMAGE_ACTIONS.COPY, loadout)}
+						onDownload={() =>
+							void exportImage(LOADOUT_IMAGE_ACTIONS.DOWNLOAD, loadout)
+						}
+						onNotes={() => setLoadoutForNotes(loadout.id)}
+						onCreateSnapshot={() => setLoadoutToSnapshot(loadout.id)}
+						onDelete={() => remove(loadout.id, LOADOUT_ACTION_SOURCES.CARD)}
+						onEditCharacter={(id) =>
+							openEntityEditor(
+								{ type: LOADOUT_TARGET_TYPES.CHARACTER, id },
+								LOADOUT_ACTION_SOURCES.CARD,
+							)
+						}
+						onEditMonsterling={(id) =>
+							openEntityEditor(
+								{ type: LOADOUT_TARGET_TYPES.MONSTERLING, id },
+								LOADOUT_ACTION_SOURCES.CARD,
+							)
+						}
+						onEditArtifact={(id) =>
+							openEntityEditor(
+								{ type: LOADOUT_TARGET_TYPES.ARTIFACT, id },
+								LOADOUT_ACTION_SOURCES.CARD,
+							)
+						}
+						activeImageAction={
+							loadoutToExport === loadout.id ? imageActions.activeAction : null
+						}
+						disabled={imageActions.activeAction !== null}
+					/>
+				))}
 			</div>
 
 			<LoadoutsDialog
@@ -233,6 +227,11 @@ export const LoadoutsList = () => {
 			/>
 			<LoadoutPreviewDialog
 				loadout={previewLoadout}
+				sharingActions={
+					previewLoadout ? (
+						<PublicationControls source={{ loadout: previewLoadout }} />
+					) : null
+				}
 				onOpenChange={(next) =>
 					!next && editorTarget === null && setLoadoutToPreview(null)
 				}

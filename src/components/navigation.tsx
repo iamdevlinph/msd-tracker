@@ -6,6 +6,7 @@ import {
 	CalendarCheck2,
 	Camera,
 	Gem,
+	Globe,
 	type LucideIcon,
 	PawPrint,
 	Settings,
@@ -33,7 +34,8 @@ type Tab =
 	| "monsterlings"
 	| "link-chains"
 	| "loadouts"
-	| "loadout-snapshots";
+	| "loadout-snapshots"
+	| "community-loadouts";
 
 type NavItem = {
 	id: Tab;
@@ -74,6 +76,12 @@ const navSections: NavSection[] = [
 				label: "Loadout Snapshots",
 				icon: { type: "lucide", icon: Camera },
 				link: "/loadout-snapshots",
+			},
+			{
+				id: "community-loadouts",
+				label: "Community Loadouts",
+				icon: { type: "lucide", icon: Globe },
+				link: "/community-loadouts",
 			},
 		],
 	},

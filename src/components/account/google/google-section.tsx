@@ -38,7 +38,8 @@ export const GoogleSection = () => {
 				</CardTitle>
 				<CardDescription>
 					Sign in to sync your progress and notes. MSD Tracker can only access
-					its own app data in Google Drive.{" "}
+					its own app data in Google Drive. This Google sign-in also lets you
+					publish and like teams.{" "}
 					<Link
 						to="/privacy"
 						className="text-foreground underline underline-offset-2"
@@ -52,6 +53,12 @@ export const GoogleSection = () => {
 					{!!email && (
 						<div>
 							Logged in as <strong className="underline">{email}</strong>
+							<Link
+								to="/community-loadouts"
+								className="block text-sm text-primary underline underline-offset-2"
+							>
+								Manage your public name and shared teams
+							</Link>
 							<div className="text-xs">Last change: {fmt(backupUpdatedAt)}</div>
 						</div>
 					)}

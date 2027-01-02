@@ -84,13 +84,16 @@ export const LoadoutPreviewSurface = ({
 		<div
 			ref={ref}
 			data-testid="loadout-share-surface"
-			className={cn("grid gap-4 bg-background p-3 text-foreground", className)}
+			className={cn(
+				"grid gap-4 bg-background p-3 text-foreground @max-5xl/preview:mx-auto @max-5xl/preview:w-full! @max-5xl/preview:max-w-3xl @max-5xl/preview:grid-cols-1 @max-5xl/preview:px-2",
+				className,
+			)}
 			style={{ width }}
 		>
-			<header className="flex items-baseline justify-between gap-4 border-b border-primary/60 px-1 pb-3">
+			<header className="flex items-baseline justify-between gap-4 border-b border-primary/60 px-1 pb-3 @max-lg/preview:flex-col-reverse @max-lg/preview:items-stretch @max-lg/preview:gap-1">
 				<div className="min-w-0 flex-1">
 					<h2
-						className="min-w-0 flex-1 truncate text-2xl font-bold"
+						className="min-w-0 flex-1 truncate text-2xl font-bold @max-lg/preview:text-xl @max-lg/preview:whitespace-normal @max-lg/preview:wrap-anywhere"
 						title={loadout.name}
 					>
 						{loadout.name}
@@ -122,7 +125,7 @@ export const LoadoutPreviewSurface = ({
 					showEquipmentSetNames={showEquipmentSetNames}
 				/>
 			))}
-			<footer className="flex items-center justify-end gap-4 px-1 pb-1 pt-2 text-sm text-muted-foreground">
+			<footer className="flex flex-wrap items-center justify-end gap-4 px-1 pb-1 pt-2 text-sm text-muted-foreground">
 				<LoadoutSanctumLevels
 					loadout={loadout}
 					charactersOwned={charactersOwned}

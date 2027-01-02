@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 — 2027-01-03
+
+- Browse Community Loadouts without signing in. Sign in with Google to publish a team or snapshot, choose what to show, like builds and manage shared links.
+- Saving a published snapshot updates its existing link and keeps its likes. Regular loadouts update only when you publish again. Private notes stay private.
+- Filter snapshots by boss, difficulty and element. Use the same preview settings across shared and saved teams, with a more compact layout and steadier pagination on phones.
+
 ## 1.7.1 — 2027-01-02
 
 - Limit Elemental Sanctum Daily Bonus to weekdays and keep Elemental Sanctum on weekends. Only one entry can be checked off each day. They switch at 00:00 UTC on Saturday and Monday.

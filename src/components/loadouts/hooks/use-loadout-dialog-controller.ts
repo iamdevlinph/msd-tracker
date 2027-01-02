@@ -525,7 +525,7 @@ export function useLoadoutDialogController(
 				.filter((id): id is string => id !== null),
 		).size ===
 			draft.characters.filter((s) => s.artifactInstanceId !== null).length;
-	const submit = () => {
+	const submit = (newId?: string) => {
 		if (!canSave) return;
 		setLoadout(
 			{
@@ -538,7 +538,7 @@ export function useLoadoutDialogController(
 					equipment_ids: [...(s.equipment_ids ?? [null, null, null, null])],
 				})) as LoadoutOwned["characters"],
 			},
-			loadoutToEdit ?? undefined,
+			loadoutToEdit ?? newId,
 		);
 		ga.event(
 			loadoutToEdit

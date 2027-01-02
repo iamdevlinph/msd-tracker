@@ -7,6 +7,18 @@
   // NOTE: fix for `createStartHandler is not a function`
   // https://github.com/TanStack/router/issues/7285
   "main": "src/server.ts",
+  // Local development uses the binding name for storage, with no remote ID.
+  "env": {
+    "local": {
+      "routes": [],
+      "d1_databases": [
+        {
+          "binding": "COMMUNITY_DB",
+          "database_name": "msd-community"
+        }
+      ]
+    }
+  },
   "routes": [
     {
       "pattern": "msd-tracker.debu.games",

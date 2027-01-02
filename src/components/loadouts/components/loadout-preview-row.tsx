@@ -6,6 +6,7 @@ import {
 } from "@/components/monsterlings/components/monsterling-constants";
 import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
 import { EQUIPMENT_PART_TYPES } from "@/data/equipment/EQUIPMENT_DATA";
+import { cn } from "@/lib/utils";
 import type { StoreState } from "@/stores/app-store";
 import type { LoadoutCharacterSlot } from "@/stores/loadouts-slice";
 import { deriveActiveEquipmentSets } from "../utils/equipment-set-effects";
@@ -68,38 +69,18 @@ export const LoadoutPreviewRow = ({
 		: `${characterSlotWidth}px repeat(4, ${monsterlingCardWidth}px)`;
 	const equipmentIds = slot.equipment_ids ?? [null, null, null, null];
 	const activeEquipmentSets = deriveActiveEquipmentSets(equipmentIds);
-	const monsterlingSlots = (
-		<div className="contents">
-			{MONSTERLING_SLOT_INDEXES.map((index) => (
-				<LoadoutPreviewMonsterling
-					key={index}
-					id={slot.monsterlingIds[index]}
-					owned={monsterlingsOwned}
-					levels={monsterlingLinkChainLevels}
-					label={
-						index === 0
-							? "Link Chain unavailable"
-							: `Monsterling ${index + 1} unavailable`
-					}
-					statsDisplay={monsterlingStatsDisplay}
-					onEdit={onEditMonsterling}
-				/>
-			))}
-			<div>
-				<LoadoutPreviewMonsterling
-					id={slot.legendaryMonsterlingId ?? null}
-					owned={monsterlingsOwned}
-					levels={monsterlingLinkChainLevels}
-					label="Legendary unavailable"
-					statsDisplay={monsterlingStatsDisplay}
-					onEdit={onEditMonsterling}
-				/>
-			</div>
-		</div>
-	);
+
 	return (
-		<section className="grid gap-3 border-b border-border/70 pb-4 last:border-0 last:pb-0">
-			<div className="grid items-center gap-3" style={{ gridTemplateColumns }}>
+		<section
+			className="grid items-center gap-3 border-b border-border/70 pb-4 last:border-0 last:pb-0 @max-5xl/preview:grid-cols-1! @max-5xl/preview:justify-items-center"
+			style={{ gridTemplateColumns }}
+		>
+			<div
+				className="contents items-center gap-3 @max-5xl/preview:grid @max-[26rem]/preview:grid-cols-[178px_120px]! @max-[20.5rem]/preview:[zoom:0.9]"
+				style={{
+					gridTemplateColumns: `${characterSlotWidth}px ${LOADOUT_PREVIEW_PORTRAIT_SIZE}px`,
+				}}
+			>
 				{character && characterOwned ? (
 					<LoadoutPreviewCharacter
 						character={
@@ -120,31 +101,59 @@ export const LoadoutPreviewRow = ({
 				) : (
 					<LoadoutPreviewPlaceholder label="Character unavailable" />
 				)}
-				{hideEquipment ? (
-					<>
-						<LoadoutPreviewArtifact
-							id={slot.artifactInstanceId}
-							owned={artifactsOwned}
-							onEdit={onEditArtifact}
-						/>
-						{monsterlingSlots}
-					</>
-				) : (
-					monsterlingSlots
+				<div
+					className={cn(
+						"flex justify-end",
+						!hideEquipment &&
+							"col-start-1 row-start-2 @max-5xl/preview:col-auto @max-5xl/preview:row-auto",
+					)}
+				>
+					<LoadoutPreviewArtifact
+						id={slot.artifactInstanceId}
+						owned={artifactsOwned}
+						onEdit={onEditArtifact}
+					/>
+				</div>
+			</div>
+			<div
+				className={cn(
+					"contents gap-3 @max-5xl/preview:grid @max-[22rem]/preview:[zoom:0.9] @max-[20rem]/preview:[zoom:0.84]",
+					monsterlingStatsDisplay === "icons"
+						? "@max-[44rem]/preview:grid-cols-2!"
+						: "@max-[44rem]/preview:grid-cols-1!",
 				)}
+				style={{
+					gridTemplateColumns: `repeat(${monsterlingStatsDisplay === "icons" ? 4 : 2}, ${monsterlingCardWidth}px)`,
+				}}
+			>
+				{MONSTERLING_SLOT_INDEXES.map((index) => (
+					<LoadoutPreviewMonsterling
+						key={index}
+						id={slot.monsterlingIds[index]}
+						owned={monsterlingsOwned}
+						levels={monsterlingLinkChainLevels}
+						label={
+							index === 0
+								? "Link Chain unavailable"
+								: `Monsterling ${index + 1} unavailable`
+						}
+						statsDisplay={monsterlingStatsDisplay}
+						onEdit={onEditMonsterling}
+					/>
+				))}
+				<div>
+					<LoadoutPreviewMonsterling
+						id={slot.legendaryMonsterlingId ?? null}
+						owned={monsterlingsOwned}
+						levels={monsterlingLinkChainLevels}
+						label="Legendary unavailable"
+						statsDisplay={monsterlingStatsDisplay}
+						onEdit={onEditMonsterling}
+					/>
+				</div>
 			</div>
 			{!hideEquipment && (
-				<div
-					className="grid items-center gap-3"
-					style={{ gridTemplateColumns }}
-				>
-					<div className="flex justify-end">
-						<LoadoutPreviewArtifact
-							id={slot.artifactInstanceId}
-							owned={artifactsOwned}
-							onEdit={onEditArtifact}
-						/>
-					</div>
+				<div className="contents gap-3 @max-5xl/preview:grid @max-5xl/preview:grid-cols-4 @max-[34rem]/preview:grid-cols-2 @max-5xl/preview:[&>div]:w-[120px]">
 					{equipmentIds.map((equipmentId, index) => (
 						<div key={EQUIPMENT_PART_TYPES[index]}>
 							<LoadoutPreviewEquipment

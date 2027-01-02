@@ -90,7 +90,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 							>
 								<PersistQueryClientProvider
 									client={queryClient}
-									persistOptions={{ persister: asyncStoragePersister }}
+									persistOptions={{
+										persister: asyncStoragePersister,
+										dehydrateOptions: {
+											shouldDehydrateQuery: (query) =>
+												query.queryKey[0] !== "community-loadouts" &&
+												query.state.status === "success",
+										},
+									}}
 								>
 									<SyncConflictDialog />
 									<AppUpdateBanner />
