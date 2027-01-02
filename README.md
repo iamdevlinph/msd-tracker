@@ -33,7 +33,7 @@ Never commit `.env.local` or expose `GOOGLE_CLIENT_SECRET` to the browser.
 
 Run `pnpm exec wrangler d1 migrations apply COMMUNITY_DB --env local --local` before starting `pnpm dev`. The dev server uses a local D1 binding with no remote ID.
 
-Production uses a separate D1 database named `msd-tracker-community-production`. Apply the migrations in `migrations/` before release. Set its database ID as the non-public Workers Builds variable `COMMUNITY_D1_ID`. Only builds from `main` attach the production binding. The build stops if the ID is missing. PR builds omit the binding and deployed preview URLs cannot use the production API.
+Production uses a separate D1 database named `msd-tracker-community-production`. Follow the [D1 operations guide](docs/community-d1.md) for migrations and release checks. The main Workers Builds trigger holds the database ID as the masked build secret `COMMUNITY_D1_ID`. Only builds from `main` attach the production binding. The build stops if the ID is missing. PR builds omit the binding and deployed preview URLs cannot use the production API.
 
 A Worker without `COMMUNITY_DB` shows that sharing is off. You can still use the private loadout and snapshot editors and explore the community filters.
 

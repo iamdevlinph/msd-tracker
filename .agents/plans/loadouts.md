@@ -62,7 +62,8 @@ Read this plan for Loadouts, portable code sharing, snapshots, previews, exports
 - [x] Allow owners to unpublish through Mine even after deleting their local copy. Check revisions and ownership on every update or removal.
 - [x] Keep development storage local and isolate Worker previews from production D1. Without a database, show that sharing is off and keep private editing available.
 - [x] Apply `0001_community.sql` to `msd-tracker-community-production` and verify the empty schema. Keep `COMMUNITY_D1_ID` masked on the main build trigger only.
-- [ ] Verify the public feed and Google sign-in on the live site.
+- [x] Verify the production feed, the unbound PR preview and the bound version URL against the [D1 operations guide](../../docs/community-d1.md).
+- [ ] Verify interactive Google sign-in on the live site.
 
 ## Loadout Code Sharing: Deferred
 
