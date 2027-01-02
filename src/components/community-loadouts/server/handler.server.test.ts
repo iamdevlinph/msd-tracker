@@ -45,7 +45,12 @@ const env = {
 		},
 	},
 };
-const send = (command: unknown, user?: string, from = origin) =>
+const send = (
+	command: unknown,
+	user?: string,
+	from = origin,
+	bindings: Partial<typeof env> = env,
+) =>
 	handleCommunity(
 		new Request(`${origin}/api/community`, {
 			method: "POST",
@@ -56,7 +61,7 @@ const send = (command: unknown, user?: string, from = origin) =>
 			},
 			body: JSON.stringify(command),
 		}),
-		env,
+		bindings,
 	);
 async function request<T>(command: unknown, user?: string) {
 	const response = await send(command, user);
@@ -135,6 +140,16 @@ afterEach(() => {
 });
 
 describe("Community API using the D1 migration", () => {
+	it("reports disabled reads and rejects writes without a database or a Google request", async () => {
+		const unbound = (command: unknown) => send(command, "viewer", origin, {});
+		expect((await unbound({ action: "account" })).status).toBe(204);
+		expect(
+			(await unbound({ action: "feed", filters: DEFAULT_FILTERS })).status,
+		).toBe(204);
+		expect((await unbound(publish("viewer"))).status).toBe(503);
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
 	it("serves anonymous reads and checks the current Google session for every private action", async () => {
 		expect(await feed()).toEqual({ total: 0, items: [] });
 		expect(await request({ action: "account" })).toBeNull();

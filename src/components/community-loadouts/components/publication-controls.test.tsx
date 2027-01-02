@@ -180,6 +180,20 @@ afterEach(() => {
 });
 
 describe("Personal and public builds", () => {
+	it("distinguishes disabled sharing from a temporary outage", async () => {
+		vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 204 }));
+		const view = renderSignedIn(<PublicationControls source={source} />);
+		await screen.findByText("Sharing off");
+		expect(screen.queryByRole("button", { name: "Retry sharing" })).toBeNull();
+		view.unmount();
+		vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 503 }));
+		renderSignedIn(<PublicationControls source={source} />);
+		fireEvent.click(
+			await screen.findByRole("button", { name: "Retry sharing" }),
+		);
+		await screen.findByRole("button", { name: "Share" });
+	});
+
 	it("requires confirmation on first Share, publishes only visible frozen data, and then copies the link", async () => {
 		renderSignedIn(<PublicationControls source={source} />);
 		fireEvent.click(await screen.findByRole("button", { name: "Share" }));

@@ -7,6 +7,9 @@ import { type PublicBuild, publicBuildSchema } from "./public-build";
 
 export const COMMUNITY_API = "/api/community";
 export const COMMUNITY_PATH = "/community-loadouts";
+// An unbound Worker has no community content. A bound database with no
+// publications still returns a regular 200 response with an empty page.
+export const COMMUNITY_DISABLED_STATUS = 204;
 export const PAGE_SIZE = 6;
 export const NAME_LIMIT = 24;
 export const idSchema = z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/);

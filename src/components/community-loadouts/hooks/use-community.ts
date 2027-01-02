@@ -5,6 +5,7 @@ import { useGoogleAnalytics } from "tanstack-router-ga4";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import {
 	COMMUNITY_API,
+	COMMUNITY_DISABLED_STATUS,
 	type CommunityAccount,
 	type CommunityRequest,
 	type CommunityWrite,
@@ -14,6 +15,7 @@ import {
 import { sourceKey, type TeamSource } from "../utils/public-build";
 
 export const COMMUNITY_QUERY = "community-loadouts";
+export class CommunityDisabledError extends Error {}
 export const communityQueryOptions = {
 	enabled: typeof window !== "undefined",
 	retry: false,
@@ -31,6 +33,8 @@ export async function communityRequest<T>(
 		signal,
 		cache: "no-store",
 	});
+	if (response.status === COMMUNITY_DISABLED_STATUS)
+		throw new CommunityDisabledError("Community sharing is off.");
 	if (!response.ok) {
 		if (response.status === 401 || response.status === 403)
 			throw Error("Sign in again from Account to continue.");
@@ -103,6 +107,7 @@ export function useCommunitySession() {
 	return {
 		account: account.data,
 		isLoading: account.isLoading,
+		sharingDisabled: account.error instanceof CommunityDisabledError,
 		hasError: account.isError,
 		retry: account.refetch,
 		write,

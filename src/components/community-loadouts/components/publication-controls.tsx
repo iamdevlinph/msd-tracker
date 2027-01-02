@@ -326,6 +326,13 @@ function SignedInControls(props: ControlsProps & { actor: string }) {
 export const PublicationControls = (props: ControlsProps) => {
 	const community = useCommunity();
 	if (!community || community.isLoading) return null;
+	if (community.sharingDisabled)
+		return (
+			<span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+				<LockKeyholeIcon className="size-3.5" />
+				Sharing off
+			</span>
+		);
 	if (community.hasError)
 		return (
 			<Button

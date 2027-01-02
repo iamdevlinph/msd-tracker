@@ -1,4 +1,7 @@
-import { requestSchema } from "../utils/community-contract";
+import {
+	COMMUNITY_DISABLED_STATUS,
+	requestSchema,
+} from "../utils/community-contract";
 import {
 	type CommunityDatabase,
 	feed,
@@ -41,8 +44,12 @@ export async function handleCommunity(request: Request, env: unknown) {
 	);
 	if (!parsed.success) return respond(null, 400);
 	const db = (env as { COMMUNITY_DB?: CommunityDatabase })?.COMMUNITY_DB;
-	if (!db) return respond(null, 503);
 	const command = parsed.data;
+	if (!db) {
+		// Never acknowledge a write when storage is unavailable.
+		if ("actor" in command) return respond(null, 503);
+		return new Response(null, { status: COMMUNITY_DISABLED_STATUS, headers });
+	}
 	try {
 		if (command.action === "view") {
 			const item = await viewPublication(db, command.kind, command.id);

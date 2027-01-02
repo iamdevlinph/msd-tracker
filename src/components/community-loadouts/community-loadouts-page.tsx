@@ -12,6 +12,7 @@ import { PublicationCard } from "./components/publication-card";
 import { PublicationDialog } from "./components/publication-dialog";
 import {
 	COMMUNITY_QUERY,
+	CommunityDisabledError,
 	communityQueryOptions,
 	communityRequest,
 	useCommunity,
@@ -28,7 +29,8 @@ export const CommunityLoadoutsPage = () => {
 	const { loadoutId, snapshotId } = route.useSearch();
 	const navigate = route.useNavigate();
 	const id = loadoutId ?? snapshotId;
-	const account = useCommunity()?.account;
+	const community = useCommunity();
+	const account = community?.account;
 	const roster = useAppStore((s) => s.charactersOwned);
 	const ownedIds = Object.keys(roster).map(Number);
 	const [filters, setFilters] = useState(DEFAULT_FILTERS);
@@ -46,6 +48,7 @@ export const CommunityLoadoutsPage = () => {
 	};
 	const { data, error, isPending, refetch } = useQuery({
 		...communityQueryOptions,
+		enabled: communityQueryOptions.enabled && !community?.sharingDisabled,
 		queryKey: [
 			COMMUNITY_QUERY,
 			"feed",
@@ -58,6 +61,8 @@ export const CommunityLoadoutsPage = () => {
 				signal,
 			),
 	});
+	const sharingDisabled =
+		community?.sharingDisabled || error instanceof CommunityDisabledError;
 	const pages = Math.max(1, Math.ceil((data?.total ?? 0) / PAGE_SIZE));
 	useEffect(() => {
 		if (data && filters.page > pages)
@@ -70,12 +75,14 @@ export const CommunityLoadoutsPage = () => {
 				description="Explore shared builds and snapshots from other players."
 			/>
 			<div className="grid min-w-0 gap-5">
-				<div className="flex flex-wrap items-center justify-between gap-2">
-					<CommunityProfile key={account?.actor} />
-					<span className="text-sm text-muted-foreground" aria-live="polite">
-						{data && `${data.total} ${data.total === 1 ? "team" : "teams"}`}
-					</span>
-				</div>
+				{!sharingDisabled && (
+					<div className="flex flex-wrap items-center justify-between gap-2">
+						<CommunityProfile key={account?.actor} />
+						<span className="text-sm text-muted-foreground" aria-live="polite">
+							{data && `${data.total} ${data.total === 1 ? "team" : "teams"}`}
+						</span>
+					</div>
+				)}
 				<CommunityFilters
 					filters={filters}
 					onChange={(patch) =>
@@ -84,7 +91,12 @@ export const CommunityLoadoutsPage = () => {
 					signedIn={!!account}
 					ownedIds={ownedIds}
 				/>
-				{error ? (
+				{sharingDisabled ? (
+					<CollectionEmptyState
+						title="Community sharing is off"
+						description="You can still create and edit private loadouts and snapshots. Publishing and likes are unavailable here."
+					/>
+				) : error ? (
 					<div role="alert" className="grid justify-items-center gap-2 py-10">
 						<p>Couldn’t load shared teams.</p>
 						<Button variant="outline" onClick={() => void refetch()}>
@@ -109,7 +121,7 @@ export const CommunityLoadoutsPage = () => {
 						description="Try a different team or clear the filters."
 					/>
 				)}
-				{pages > 1 && (
+				{!sharingDisabled && pages > 1 && (
 					<nav
 						aria-label="Community pages"
 						className="flex flex-wrap items-center justify-center gap-3"
@@ -136,7 +148,7 @@ export const CommunityLoadoutsPage = () => {
 					</nav>
 				)}
 			</div>
-			{id && (
+			{id && !sharingDisabled && (
 				<PublicationDialog
 					id={id}
 					kind={loadoutId ? "loadout" : "snapshot"}
