@@ -68,14 +68,14 @@ export const LoadoutActions = ({
 	return (
 		<div
 			className={cn(
-				"relative z-20 flex flex-wrap justify-end gap-1",
+				"relative z-20 flex flex-wrap justify-end gap-1 @max-[17rem]/card-header:gap-0.5",
 				className,
 			)}
 		>
 			{onPreview && (
 				<button
 					type="button"
-					className="min-w-4 flex-1 cursor-pointer self-stretch rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					className="min-w-4 flex-1 cursor-pointer self-stretch rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring @max-[17rem]/card-header:hidden"
 					onClick={onPreview}
 					disabled={busy}
 					aria-label={`Preview ${loadoutName} from action row`}

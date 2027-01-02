@@ -246,7 +246,7 @@ export const LoadoutSnapshotsList = () => {
 				headerSupplement={
 					preview ? (
 						<time
-							className="border-b px-4 py-1 text-[10px] leading-relaxed text-muted-foreground"
+							className="block border-b px-4 py-1 text-[10px] leading-relaxed text-muted-foreground max-lg:px-3 max-lg:text-xs"
 							dateTime={new Date(preview.created_at).toISOString()}
 						>
 							Created {new Date(preview.created_at).toLocaleString()}

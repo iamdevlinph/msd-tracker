@@ -50,6 +50,7 @@ export const LoadoutSnapshotFilter = ({
 			<SearchInput
 				aria-label="Search loadout snapshots"
 				placeholder="Search loadout snapshots"
+				className="max-sm:placeholder:text-xs max-sm:placeholder-shown:pr-2"
 				value={filters.search}
 				onValueChange={(search) => onFiltersChange({ ...filters, search })}
 			/>
