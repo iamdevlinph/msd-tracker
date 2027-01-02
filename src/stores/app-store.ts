@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, subscribeWithSelector } from "zustand/middleware";
 import { normalizeChecklistPersistedState } from "@/components/checklist/utils/checklist-persistence";
+import { normalizeSharingVisibility } from "@/components/community-loadouts/utils/sharing-options";
 import {
 	type AccountProgression,
 	normalizeAccountProgression,
@@ -149,6 +150,9 @@ export const migrateAppStore = (persistedState: unknown) => {
 		),
 		loadoutPreviewPreferences: normalizeLoadoutPreviewPreferences(
 			state.loadoutPreviewPreferences,
+		),
+		loadoutSharingVisibility: normalizeSharingVisibility(
+			state.loadoutSharingVisibility,
 		),
 		showEquipmentSetNames: state.showEquipmentSetNames === true,
 		loadoutSnapshots,

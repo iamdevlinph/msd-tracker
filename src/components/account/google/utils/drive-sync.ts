@@ -7,6 +7,7 @@ import {
 	normalizeChecklistPersistedState,
 	normalizeChecklistPreferences,
 } from "@/components/checklist/utils/checklist-persistence";
+import { normalizeSharingVisibility } from "@/components/community-loadouts/utils/sharing-options";
 import { normalizeAccountProgression } from "@/components/loadout-snapshots/utils/account-progression";
 import { consolidateMonsterlingLinkChainLevels } from "@/components/monsterlings/components/monsterling-link-chain-utils";
 import { type StoreState, useAppStore } from "@/stores/app-store";
@@ -57,6 +58,7 @@ type Backup = Pick<
 	| "loadouts"
 	| "loadoutCardPreferences"
 	| "loadoutPreviewPreferences"
+	| "loadoutSharingVisibility"
 	| "showEquipmentSetNames"
 	| "loadoutSnapshots"
 	| "accountProgression"
@@ -88,6 +90,9 @@ export function select(state: StoreState): Backup {
 		),
 		loadoutPreviewPreferences: normalizeLoadoutPreviewPreferences(
 			state.loadoutPreviewPreferences,
+		),
+		loadoutSharingVisibility: normalizeSharingVisibility(
+			state.loadoutSharingVisibility,
 		),
 		showEquipmentSetNames: state.showEquipmentSetNames === true,
 		loadoutSnapshots: state.loadoutSnapshots,
@@ -328,6 +333,9 @@ export async function download(signal?: AbortSignal): Promise<Backup | null> {
 				),
 				loadoutPreviewPreferences: normalizeLoadoutPreviewPreferences(
 					readRecordField(backup, "loadoutPreviewPreferences", {}),
+				),
+				loadoutSharingVisibility: normalizeSharingVisibility(
+					readRecordField(backup, "loadoutSharingVisibility", {}),
 				),
 				showEquipmentSetNames: backup.showEquipmentSetNames === true,
 				loadoutSnapshots,

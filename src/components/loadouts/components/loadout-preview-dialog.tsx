@@ -38,6 +38,7 @@ type LoadoutPreviewDialogProps = {
 	metadata?: ReactNode;
 	metadataWithNotes?: ReactNode;
 	headerSupplement?: ReactNode;
+	headerActions?: ReactNode;
 	sharingActions?: ReactNode;
 	showMetadataInHeader?: boolean;
 	typeLabel?: string;
@@ -63,6 +64,7 @@ export const LoadoutPreviewDialog = ({
 	metadata,
 	metadataWithNotes,
 	headerSupplement,
+	headerActions,
 	sharingActions,
 	showMetadataInHeader = true,
 	typeLabel = "Team Loadout",
@@ -130,10 +132,13 @@ export const LoadoutPreviewDialog = ({
 			>
 				<div className="contents max-lg:block max-lg:h-full max-lg:overflow-y-auto max-lg:overscroll-contain">
 					<DialogHeader className="min-w-0 border-b p-4 pr-14 wrap-anywhere [contain:inline-size] max-lg:contents max-lg:text-left">
-						<div className="max-lg:sticky max-lg:top-0 max-lg:z-30 max-lg:border-b max-lg:bg-background max-lg:py-3.5 max-lg:pr-14 max-lg:pl-3">
-							<DialogTitle>
-								{headerTitle ?? loadout?.name ?? "Loadout preview"}
-							</DialogTitle>
+						<div className="max-lg:sticky max-lg:top-0 max-lg:z-30 max-lg:border-b max-lg:bg-background max-lg:py-3.5 max-lg:pr-12 max-lg:pl-3">
+							<div className="@container/sharing flex min-w-0 items-center justify-between gap-2">
+								<DialogTitle className="min-w-0 max-lg:line-clamp-2 max-lg:text-base">
+									{headerTitle ?? loadout?.name ?? "Loadout preview"}
+								</DialogTitle>
+								{headerActions}
+							</div>
 							{showMetadataInHeader && metadata}
 						</div>
 						<DialogDescription className="max-lg:border-b max-lg:px-3 max-lg:py-2 max-lg:text-xs">

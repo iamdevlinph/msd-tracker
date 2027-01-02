@@ -149,11 +149,11 @@ export const LoadoutSnapshotsList = () => {
 					}
 				/>
 			) : (
-				<div className="grid gap-2">
+				<div className="@container/snapshots grid min-w-0 grid-cols-1 gap-2">
 					{paginatedEntries.map((snapshot) => (
 						<div
 							key={snapshot.id}
-							className="relative flex cursor-pointer flex-col gap-3 rounded-lg border bg-card p-4 transition-colors hover:border-primary focus-within:border-primary sm:flex-row sm:items-center sm:justify-between"
+							className="relative flex min-w-0 cursor-pointer flex-col gap-3 rounded-lg border bg-card p-3 transition-colors hover:border-primary focus-within:border-primary sm:p-4 @min-[45rem]/snapshots:flex-row @min-[45rem]/snapshots:items-center @min-[45rem]/snapshots:justify-between"
 						>
 							<button
 								type="button"
@@ -164,7 +164,7 @@ export const LoadoutSnapshotsList = () => {
 									setPreviewId(snapshot.id);
 								}}
 							/>
-							<div className="pointer-events-none relative z-10 min-w-0">
+							<div className="pointer-events-none relative z-10 min-w-0 wrap-anywhere">
 								<h3 className="font-semibold">{snapshot.name}</h3>
 								<LoadoutSnapshotMetadata
 									tag={snapshot.tag}
@@ -172,8 +172,9 @@ export const LoadoutSnapshotsList = () => {
 									notes={snapshot.notes}
 								/>
 							</div>
-							<div className="relative z-10 grid min-w-0 gap-2 sm:min-w-40 sm:max-w-sm">
+							<div className="@container/sharing relative z-10 flex min-w-0 flex-wrap items-center justify-between gap-2 @min-[45rem]/snapshots:w-76 @min-[45rem]/snapshots:shrink-0 @min-[45rem]/snapshots:justify-end">
 								<LoadoutActions
+									className="shrink-0 @min-[45rem]/snapshots:not-only:border-r @min-[45rem]/snapshots:not-only:pr-3"
 									loadoutName={snapshot.name}
 									onPreview={() => {
 										ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOT_PREVIEW);
@@ -235,7 +236,7 @@ export const LoadoutSnapshotsList = () => {
 					) : null
 				}
 				typeLabel="Loadout Snapshot"
-				sharingActions={
+				headerActions={
 					preview ? (
 						<PublicationControls
 							source={{ loadout: preview.loadout, snapshot: preview }}

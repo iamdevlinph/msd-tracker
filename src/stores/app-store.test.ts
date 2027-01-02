@@ -39,6 +39,7 @@ afterEach(() => {
 		monsterlingLinkChainLevels: {},
 		loadouts: {},
 		loadoutCardPreferences: { showArtifactsAndEquipment: true },
+		loadoutSharingVisibility: { stats: true, equipment: true, sanctum: true },
 		loadoutPreviewPreferences: {
 			hideEquipment: true,
 			hideStatValues: true,
@@ -146,6 +147,31 @@ describe("Monsterling Link Chain persistence", () => {
 			hideStatValues: false,
 		});
 		expect(useAppStore.getState().backupUpdatedAt).toBe(123);
+	});
+
+	it("persists only confirmed sharing flags and updates the backup time only when they change", () => {
+		const defaults = { stats: true, equipment: true, sanctum: true };
+		const visibility = { stats: false, equipment: false, sanctum: true };
+		const sharing = { ...visibility, description: "Only for this team" };
+		expect(migrateAppStore({}).loadoutSharingVisibility).toEqual(defaults);
+		expect(
+			migrateAppStore({ loadoutSharingVisibility: sharing })
+				.loadoutSharingVisibility,
+		).toEqual(visibility);
+		useAppStore.setState({
+			backupUpdatedAt: 10,
+			loadoutSharingVisibility: defaults,
+		});
+		vi.spyOn(Date, "now").mockReturnValue(99);
+		const { setLoadoutSharingVisibility } = useAppStore.getState();
+		setLoadoutSharingVisibility(sharing);
+		expect(useAppStore.getState().backupUpdatedAt).toBe(99);
+		expect(
+			JSON.parse(localStorage.getItem("msd-tracker") ?? "{}").state
+				.loadoutSharingVisibility,
+		).toEqual(visibility);
+		setLoadoutSharingVisibility(sharing);
+		expect(useAppStore.getState().backupUpdatedAt).toBe(99);
 	});
 
 	it("updates the backup timestamp when card visibility changes", () => {

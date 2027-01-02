@@ -227,7 +227,7 @@ export const LoadoutsList = () => {
 			/>
 			<LoadoutPreviewDialog
 				loadout={previewLoadout}
-				sharingActions={
+				headerActions={
 					previewLoadout ? (
 						<PublicationControls source={{ loadout: previewLoadout }} />
 					) : null
