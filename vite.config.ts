@@ -58,6 +58,14 @@ const config = defineConfig(({ command, mode }) => {
 					//  childEnvironments: ["rsc"]
 				},
 			}),
+			{
+				name: "exclude-local-worker-secrets",
+				enforce: "post",
+				generateBundle(_, bundle) {
+					// Cloudflare copies local credentials into the Worker for preview.
+					delete bundle[".dev.vars"];
+				},
+			},
 			tailwindcss(),
 			tanstackStart({
 				// rsc: {
