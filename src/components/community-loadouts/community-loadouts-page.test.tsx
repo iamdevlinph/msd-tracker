@@ -42,7 +42,6 @@ it("keeps the pager in place while changing pages or the number of teams per pag
 		display_name: "Sky",
 		updated_at: 1,
 		likes: 0,
-		sample: true,
 		build: {
 			title: `Team ${i + 1}`,
 			team: [1, 2, 3].map((id) => ({ character: { id } })),
@@ -50,7 +49,7 @@ it("keeps the pager in place while changing pages or the number of teams per pag
 		},
 	}));
 	const page = (teams: typeof items) =>
-		Response.json({ items: teams, total: items.length, sample: true });
+		Response.json({ items: teams, total: items.length });
 	let finishNext!: (response: Response) => void;
 	const nextPage = new Promise<Response>((resolve) => {
 		finishNext = resolve;
@@ -84,7 +83,7 @@ it("keeps the pager in place while changing pages or the number of teams per pag
 	expect(requests.at(-1)).toMatchObject({ page: 2, page_size: 12 });
 	expect(screen.getAllByRole("article")).toHaveLength(12);
 	expect(screen.getByText("Team 1")).toBeTruthy();
-	expect(screen.getByText("Sample teams")).toBeTruthy();
+	expect(screen.getByText("13 teams")).toBeTruthy();
 	expect(pager.isConnected).toBe(true);
 	expect(main.scrollBy).not.toHaveBeenCalled();
 
@@ -113,14 +112,14 @@ async function renderFilters() {
 	const requests: CommunityFilters[] = [];
 	vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
 		requests.push(JSON.parse(String(init.body)).filters);
-		return Response.json({ items: [], total: 0, sample: true });
+		return Response.json({ items: [], total: 0 });
 	});
 	render(
 		<QueryClientProvider client={new QueryClient()}>
 			<CommunityLoadoutsPage />
 		</QueryClientProvider>,
 	);
-	await screen.findByText("Sample teams");
+	await screen.findByText("No shared teams yet");
 	return requests;
 }
 
@@ -135,6 +134,7 @@ it("shares boss controls and clears category filters without losing team filters
 		fireEvent.click(screen.getByRole("option", { name: option }));
 	};
 	click("Conquest");
+	await screen.findByText("No matching snapshots");
 	click("Boss 38");
 	click("Boss 67");
 	select("Filter loadout snapshots by Difficulty", /Void/);

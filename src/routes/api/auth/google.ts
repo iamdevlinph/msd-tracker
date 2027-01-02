@@ -6,8 +6,17 @@ export const Route = createFileRoute("/api/auth/google")({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {
+				if (request.headers.get("origin") !== new URL(request.url).origin)
+					return new Response(null, { status: 403 });
+				if (
+					request.headers.get("content-type")?.split(";")[0] !==
+					"application/json"
+				)
+					return new Response(null, { status: 415 });
 				try {
 					const { code } = await request.json();
+					if (typeof code !== "string" || !code)
+						return new Response(null, { status: 400 });
 
 					const res = await fetch("https://oauth2.googleapis.com/token", {
 						method: "POST",
@@ -15,7 +24,7 @@ export const Route = createFileRoute("/api/auth/google")({
 							"Content-Type": "application/x-www-form-urlencoded",
 						},
 						body: new URLSearchParams({
-							code: code as string,
+							code,
 							client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID as string,
 							client_secret: process.env.GOOGLE_CLIENT_SECRET as string,
 							redirect_uri: "postmessage",
@@ -23,22 +32,28 @@ export const Route = createFileRoute("/api/auth/google")({
 						}),
 					});
 
-					const tokens = await res.json();
-
-					const { access_token, refresh_token } = tokens;
-
-					const headers = new Headers();
-					headers.append(
-						"Set-Cookie",
-						setSession(G_REFRESH_TOKEN_COOKIE, refresh_token),
+					if (!res.ok) return new Response(null, { status: 401 });
+					const { access_token, refresh_token } = await res.json();
+					// Drive and community ownership must use the same Google grant.
+					if (
+						typeof access_token !== "string" ||
+						!access_token ||
+						typeof refresh_token !== "string" ||
+						!refresh_token
+					) {
+						return new Response(null, { status: 401 });
+					}
+					return Response.json(
+						{ access_token },
+						{
+							headers: {
+								"Cache-Control": "no-store",
+								"Set-Cookie": setSession(G_REFRESH_TOKEN_COOKIE, refresh_token),
+							},
+						},
 					);
-
-					return new Response(JSON.stringify({ access_token }), {
-						headers,
-					});
-				} catch (e) {
-					console.log("/api/auth/google", e);
-					return new Response("Something went wrong");
+				} catch {
+					return new Response(null, { status: 502 });
 				}
 			},
 		},

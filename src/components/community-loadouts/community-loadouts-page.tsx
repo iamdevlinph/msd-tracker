@@ -58,6 +58,14 @@ export const CommunityLoadoutsPage = () => {
 				communityRequest({ action: "feed", filters: requestFilters }, signal),
 		});
 	const sharingDisabled = error instanceof CommunityDisabledError;
+	const filtered =
+		requestFilters.kind !== "all" ||
+		requestFilters.query.trim() ||
+		requestFilters.characters.length ||
+		requestFilters.elements.length ||
+		requestFilters.owned !== null ||
+		requestFilters.liked ||
+		requestFilters.mine;
 	const pages = Math.max(1, Math.ceil((data?.total ?? 0) / filters.page_size));
 	useEffect(() => {
 		if (data && !isPlaceholderData && filters.page > pages)
@@ -73,18 +81,7 @@ export const CommunityLoadoutsPage = () => {
 			<div className="@container grid min-w-0 gap-5">
 				{!sharingDisabled && (
 					<div className="flex flex-wrap items-center justify-between gap-2">
-						{data?.sample ? (
-							<div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground max-sm:contents">
-								<span className="rounded-full bg-primary/10 px-2 py-1 font-medium text-primary">
-									Sample teams
-								</span>
-								<span className="max-sm:order-last max-sm:basis-full">
-									Publishing and likes are off in this preview.
-								</span>
-							</div>
-						) : (
-							<CommunityProfile key={account?.actor} />
-						)}
+						<CommunityProfile key={account?.actor} />
 						<span className="text-sm text-muted-foreground" aria-live="polite">
 							{data && `${data.total} ${data.total === 1 ? "team" : "teams"}`}
 						</span>
@@ -136,6 +133,11 @@ export const CommunityLoadoutsPage = () => {
 							}
 						/>
 					</div>
+				) : !filtered ? (
+					<CollectionEmptyState
+						title="No shared teams yet"
+						description="Publish a team from Loadouts or Loadout Snapshots to share it here."
+					/>
 				) : (
 					<CollectionEmptyState
 						title={

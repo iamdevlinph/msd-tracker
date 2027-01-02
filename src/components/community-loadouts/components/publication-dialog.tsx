@@ -75,7 +75,6 @@ export const PublicationDialog = ({
 			headerTitle={<>Shared by {item.display_name}</>}
 			headerDescription={
 				<>
-					{item.sample && "Sample team · "}
 					First published {new Date(item.created_at).toLocaleDateString()} ·
 					Updated {new Date(item.updated_at).toLocaleString()}
 					{build.sharing.description && (

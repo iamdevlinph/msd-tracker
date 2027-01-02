@@ -10,11 +10,6 @@ import {
 import { DEFAULT_SHARING } from "../utils/sharing-options";
 import { handleCommunity } from "./handler.server";
 
-vi.mock("./pr-46-samples.server", () => ({
-	samples: [],
-	sampleFeed: () => ({ sample: true, items: [], total: 0 }),
-}));
-
 vi.mock("@/data/characters/CHARACTERS_DATA", () => ({
 	CHARACTERS_DATA: {
 		11: { id: 11, name: "Indigo", element_id: 1 },
@@ -35,7 +30,7 @@ vi.mock("@/data/artifacts/ARTIFACTS_DATA", () => ({
 }));
 
 let db: DatabaseSync;
-const origin = "https://test.example";
+const origin = "https://msd-tracker.debu.games";
 const env = {
 	COMMUNITY_DB: {
 		prepare: (sql: string) => {
@@ -146,28 +141,19 @@ afterEach(() => {
 });
 
 describe("Community API using the D1 migration", () => {
-	it("limits public examples to the unbound feature preview", async () => {
-		const preview =
-			"https://feature-community-loadouts-msd-tracker.iamdevlinph.workers.dev";
-		const read = (host: string, bindings: Partial<typeof env> = {}) =>
-			handleCommunity(
-				new Request(`${host}/api/community`, {
-					method: "POST",
-					headers: { origin: host, "Content-Type": "application/json" },
-					body: JSON.stringify({ action: "feed", filters: DEFAULT_FILTERS }),
-				}),
-				bindings,
-			);
-		vi.stubEnv("COMMUNITY_PR_46", "");
-		expect((await read(preview)).status).toBe(204);
-		vi.stubEnv("COMMUNITY_PR_46", "true");
-		expect(await (await read(preview)).json()).toMatchObject({ sample: true });
-		expect((await read("https://msd-tracker.debu.games")).status).toBe(204);
-		expect(await (await read(preview, env)).json()).toEqual({
-			total: 0,
-			items: [],
-		});
-		expect(fetch).not.toHaveBeenCalled();
+	it("keeps production D1 unavailable on preview URLs of a bound version", async () => {
+		vi.stubEnv("DEV", false);
+		const preview = "https://preview-msd-tracker.example.workers.dev";
+		const read = await handleCommunity(
+			new Request(`${preview}/api/community`, {
+				method: "POST",
+				headers: { origin: preview, "Content-Type": "application/json" },
+				body: JSON.stringify({ action: "feed", filters: DEFAULT_FILTERS }),
+			}),
+			env,
+		);
+		expect(read.status).toBe(204);
+		expect(await feed()).toEqual({ total: 0, items: [] });
 	});
 
 	it("reports disabled reads and rejects writes without a database or a Google request", async () => {
@@ -176,6 +162,13 @@ describe("Community API using the D1 migration", () => {
 		expect(
 			(await unbound({ action: "feed", filters: DEFAULT_FILTERS })).status,
 		).toBe(204);
+		const view = await unbound({
+			action: "view",
+			kind: "snapshot",
+			id: "missing",
+		});
+		expect(view.status).toBe(204);
+		expect(await view.text()).toBe("");
 		expect((await unbound(publish("viewer"))).status).toBe(503);
 		expect(fetch).not.toHaveBeenCalled();
 	});

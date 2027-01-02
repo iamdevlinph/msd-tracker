@@ -12,25 +12,29 @@ import { createAppBuildId } from "./scripts/app-build-id";
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 
 const config = defineConfig(({ command, mode }) => {
+	const productionBuild =
+		command === "build" && process.env.WORKERS_CI_BRANCH === "main";
+	const databaseId = productionBuild ? process.env.COMMUNITY_D1_ID : undefined;
+	if (productionBuild && !databaseId) {
+		throw new Error(
+			"The production Community Loadouts database is not configured.",
+		);
+	}
 	const { version } = JSON.parse(
 		readFileSync(new URL("./package.json", import.meta.url), "utf8"),
 	) as { version?: string };
 	if (!version || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
 		throw new Error("package.json must contain a stable semantic version.");
 	}
-	const pr46Samples =
-		process.env.WORKERS_CI_BRANCH === "feature/community-loadouts";
 	const buildId =
 		command === "build"
 			? createAppBuildId(projectRoot, {
 					...loadEnv(mode, projectRoot, "VITE_"),
 					APP_BUILD_MODE: mode,
-					...(pr46Samples && { COMMUNITY_PR_46: "true" }),
 				})
 			: "development";
 	return {
 		define: {
-			"import.meta.env.COMMUNITY_PR_46": JSON.stringify(pr46Samples),
 			__APP_BUILD_ID__: JSON.stringify(buildId),
 			__APP_VERSION__: JSON.stringify(version),
 		},
@@ -38,6 +42,17 @@ const config = defineConfig(({ command, mode }) => {
 		plugins: [
 			devtools(),
 			cloudflare({
+				config: databaseId
+					? {
+							d1_databases: [
+								{
+									binding: "COMMUNITY_DB",
+									database_name: "msd-tracker-community-production",
+									database_id: databaseId,
+								},
+							],
+						}
+					: undefined,
 				viteEnvironment: {
 					name: "ssr",
 					//  childEnvironments: ["rsc"]

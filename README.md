@@ -31,7 +31,9 @@ Never commit `.env.local` or expose `GOOGLE_CLIENT_SECRET` to the browser.
 
 ### Community Loadouts
 
-Run `pnpm exec wrangler d1 migrations apply COMMUNITY_DB --env local --local` before starting `pnpm dev`. The dev server uses the `local` environment in `wrangler.jsonc`. The all-zero D1 placeholder only runs locally and is excluded from the uploaded Worker. Before a release, configure a dedicated D1 database for the target environment and apply its migrations separately. Building this branch does not provision or migrate a live database.
+Run `pnpm exec wrangler d1 migrations apply COMMUNITY_DB --env local --local` before starting `pnpm dev`. The dev server uses a local D1 binding with no remote ID.
+
+Production uses a separate D1 database named `msd-tracker-community-production`. Apply the migrations in `migrations/` before release. Set its database ID as the non-public Workers Builds variable `COMMUNITY_D1_ID`. Only builds from `main` attach the production binding. The build stops if the ID is missing. PR builds omit the binding and deployed preview URLs cannot use the production API.
 
 A Worker without `COMMUNITY_DB` shows that sharing is off. You can still use the private loadout and snapshot editors and explore the community filters.
 

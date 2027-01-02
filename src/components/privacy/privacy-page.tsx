@@ -8,7 +8,7 @@ export const PrivacyPage = () => (
 	<article className="mx-auto max-w-3xl">
 		<PageTitle
 			title="Privacy Policy"
-			description="Last updated January 2, 2027"
+			description="Last updated January 3, 2027"
 		/>
 		<Card>
 			<CardContent className="space-y-6 text-sm leading-6 text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-2 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground [&_p+p]:mt-3">

@@ -32,7 +32,7 @@ export const LikeButton = ({ item }: { item: Publication }) => {
 				"relative z-10 tabular-nums",
 				liked && "text-rose-600 dark:text-rose-400",
 			)}
-			disabled={item.sample || community?.isPending || community?.isLoading}
+			disabled={community?.isPending || community?.isLoading}
 			onClick={() =>
 				void community?.write({ action: "like", id: item.id, liked: !liked })
 			}

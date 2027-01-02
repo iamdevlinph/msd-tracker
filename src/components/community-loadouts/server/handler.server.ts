@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/seo";
 import {
 	COMMUNITY_DISABLED_STATUS,
 	requestSchema,
@@ -35,8 +36,8 @@ export async function handleCommunity(request: Request, env: unknown) {
 	const respond = (value: unknown, status = 200) =>
 		Response.json(value, { status, headers });
 	if (request.method !== "POST") return respond(null, 405);
-	if (request.headers.get("origin") !== new URL(request.url).origin)
-		return respond(null, 403);
+	const { origin } = new URL(request.url);
+	if (request.headers.get("origin") !== origin) return respond(null, 403);
 	if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
 		return respond(null, 415);
 	const parsed = requestSchema.safeParse(
@@ -45,29 +46,10 @@ export async function handleCommunity(request: Request, env: unknown) {
 	if (!parsed.success) return respond(null, 400);
 	const db = (env as { COMMUNITY_DB?: CommunityDatabase })?.COMMUNITY_DB;
 	const command = parsed.data;
-	if (!db) {
+	// A deployed version can also have a workers.dev preview URL.
+	if (!db || (!import.meta.env.DEV && origin !== SITE_URL)) {
 		// Never acknowledge a write when storage is unavailable.
 		if ("actor" in command) return respond(null, 503);
-		// PR #46 only. The branch alias and immutable commit links can read
-		// samples. Never serve them from a production origin or a bound Worker.
-		if (
-			import.meta.env.COMMUNITY_PR_46 &&
-			command.action !== "account" &&
-			/^(feature-community-loadouts|[a-f0-9]{8})-msd-tracker\.iamdevlinph\.workers\.dev$/.test(
-				new URL(request.url).hostname,
-			)
-		) {
-			const { samples, sampleFeed } = await import("./pr-46-samples.server");
-			if (command.action === "feed") {
-				if (command.filters.mine || command.filters.liked)
-					return respond(null, 401);
-				return respond(sampleFeed(command.filters));
-			}
-			const item = samples.find(
-				(p) => p.id === command.id && p.kind === command.kind,
-			);
-			return respond(item ?? null, item ? 200 : 404);
-		}
 		return new Response(null, { status: COMMUNITY_DISABLED_STATUS, headers });
 	}
 	try {
