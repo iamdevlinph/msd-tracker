@@ -78,35 +78,50 @@ export const UnpublishButton = ({
 					Unpublish
 				</Button>
 			</AlertDialogTrigger>
-			<AlertDialogContent size="sm">
-				<AlertDialogHeader>
-					<AlertDialogTitle>Unpublish {item.kind}?</AlertDialogTitle>
-					<AlertDialogDescription>
-						This removes “{item.build.title}” and its likes from Community
-						Loadouts. The link will stop working. Your personal copy stays
-						private.
-					</AlertDialogDescription>
-				</AlertDialogHeader>
-				<AlertDialogFooter>
-					<AlertDialogCancel>Cancel</AlertDialogCancel>
-					<AlertDialogAction
-						variant="destructive"
-						onClick={async () => {
-							const removed = await community?.write({
-								action: "unpublish",
-								id: item.id,
-								revision: item.revision,
-							});
-							if (removed) {
-								toast.success("Publication removed");
-								onRemoved?.();
-							}
-						}}
-					>
-						Unpublish
-					</AlertDialogAction>
-				</AlertDialogFooter>
-			</AlertDialogContent>
+			<UnpublishConfirmation item={item} onRemoved={onRemoved} />
 		</AlertDialog>
+	);
+};
+
+export const UnpublishConfirmation = ({
+	item,
+	onRemoved,
+	onCloseAutoFocus,
+}: {
+	item: OwnedPublication;
+	onRemoved?: () => void;
+	onCloseAutoFocus?: (event: Event) => void;
+}) => {
+	const community = useCommunity();
+	return (
+		<AlertDialogContent size="sm" onCloseAutoFocus={onCloseAutoFocus}>
+			<AlertDialogHeader>
+				<AlertDialogTitle>Unpublish {item.kind}?</AlertDialogTitle>
+				<AlertDialogDescription>
+					This removes “{item.build.title}” and its likes from Community
+					Loadouts. The link will stop working. Your personal copy stays
+					private.
+				</AlertDialogDescription>
+			</AlertDialogHeader>
+			<AlertDialogFooter>
+				<AlertDialogCancel>Cancel</AlertDialogCancel>
+				<AlertDialogAction
+					variant="destructive"
+					onClick={async () => {
+						const removed = await community?.write({
+							action: "unpublish",
+							id: item.id,
+							revision: item.revision,
+						});
+						if (removed) {
+							toast.success("Publication removed");
+							onRemoved?.();
+						}
+					}}
+				>
+					Unpublish
+				</AlertDialogAction>
+			</AlertDialogFooter>
+		</AlertDialogContent>
 	);
 };

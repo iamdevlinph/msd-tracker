@@ -3,6 +3,7 @@ import { createContext, useContext } from "react";
 import toast from "react-hot-toast";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
+import { useAppStore } from "@/stores/app-store";
 import {
 	COMMUNITY_API,
 	COMMUNITY_DISABLED_STATUS,
@@ -13,6 +14,7 @@ import {
 	publicationUrl,
 } from "../utils/community-contract";
 import { sourceKey, type TeamSource } from "../utils/public-build";
+import { sameSharingVisibility } from "../utils/sharing-options";
 
 export const COMMUNITY_QUERY = "community-loadouts";
 export class CommunityDisabledError extends Error {}
@@ -53,6 +55,32 @@ export async function communityRequest<T>(
 type WithoutActor<T> = T extends CommunityWrite ? Omit<T, "actor"> : never;
 type Command = WithoutActor<CommunityWrite>;
 type WriteResult = { ok: true; id?: string; kind?: PublicationKind };
+
+function rememberSharingVisibility(
+	command: Extract<Command, { action: "publish" }>,
+	account: CommunityAccount,
+) {
+	const { previous, build } = command;
+	// Saving run details alone must not reset the defaults for future shares.
+	if (previous) {
+		const original = account.publications.find(
+			(item) => item.id === previous.id,
+		);
+		if (
+			!original ||
+			sameSharingVisibility(original.build.sharing, build.sharing)
+		)
+			return;
+	}
+	try {
+		useAppStore.getState().setLoadoutSharingVisibility(build.sharing);
+	} catch {
+		toast.error(
+			"Published, but this browser could not save your sharing preferences.",
+		);
+	}
+}
+
 export function useCommunitySession() {
 	const client = useQueryClient();
 	const ga = useGoogleAnalytics();
@@ -80,6 +108,9 @@ export function useCommunitySession() {
 				...command,
 				actor: account.data.actor,
 			});
+			if (command.action === "publish" && result.id) {
+				rememberSharingVisibility(command, account.data);
+			}
 			ga.event(ANALYTICS_EVENTS.COMMUNITY_WRITE_SUCCESS, event);
 			return result;
 		} catch (error) {

@@ -113,6 +113,19 @@ function publishSnapshot(input = snapshot) {
 		updated_at: 2,
 	});
 }
+async function openMenu() {
+	const trigger = await screen.findByRole("button", {
+		name: /Sharing options for/,
+	});
+	trigger.focus();
+	fireEvent.keyDown(trigger, { key: "ArrowDown" });
+	return screen.findByRole("menu");
+}
+async function selectSharingAction(name: string) {
+	const menu = await openMenu();
+	fireEvent.click(within(menu).getByRole("menuitem", { name }));
+}
+
 function renderSignedIn(child: ReactNode) {
 	const client = new QueryClient();
 	return render(
@@ -136,6 +149,7 @@ beforeEach(() => {
 		configurable: true,
 	});
 	useAppStore.setState({
+		loadoutSharingVisibility: { stats: true, equipment: true, sanctum: true },
 		charactersOwned: {
 			10: owned(10, 6),
 			11: owned(11),
@@ -191,12 +205,14 @@ describe("Personal and public builds", () => {
 		fireEvent.click(
 			await screen.findByRole("button", { name: "Retry sharing" }),
 		);
-		await screen.findByRole("button", { name: "Share" });
+		await screen.findByRole("button", {
+			name: /Sharing options for First clear, Private/,
+		});
 	});
 
 	it("requires confirmation on first Share, publishes only visible frozen data, and then copies the link", async () => {
 		renderSignedIn(<PublicationControls source={source} />);
-		fireEvent.click(await screen.findByRole("button", { name: "Share" }));
+		await selectSharingAction("Publish and copy link");
 		expect(writes).toHaveLength(0);
 		expect(copy).not.toHaveBeenCalled();
 		fireEvent.change(screen.getByLabelText("Public description"), {
@@ -236,6 +252,118 @@ describe("Personal and public builds", () => {
 			/private|First clear|My rotation|Blue Star/,
 		);
 	});
+	it("reuses confirmed checkboxes across new loadouts and snapshots without copying descriptions", async () => {
+		const team = renderSignedIn(<PublicationControls source={{ loadout }} />);
+		await selectSharingAction("Publish");
+		fireEvent.change(screen.getByLabelText("Public description"), {
+			target: { value: "This team only" },
+		});
+		fireEvent.click(screen.getByRole("checkbox", { name: "Pinned stats" }));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Sanctum levels" }));
+		fireEvent.click(screen.getByRole("button", { name: "Publish loadout" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+		expect(useAppStore.getState().loadoutSharingVisibility).toEqual({
+			stats: false,
+			equipment: true,
+			sanctum: false,
+		});
+		team.unmount();
+		const first = renderSignedIn(<PublicationControls source={source} />);
+		await selectSharingAction("Publish");
+		expect(screen.getByLabelText("Public description")).toHaveProperty(
+			"value",
+			"",
+		);
+		expect(
+			screen.getByRole("checkbox", { name: "Pinned stats", checked: false }),
+		).toBeTruthy();
+		expect(
+			screen.getByRole("checkbox", { name: "Equipment", checked: true }),
+		).toBeTruthy();
+		expect(
+			screen.getByRole("checkbox", { name: "Sanctum levels", checked: false }),
+		).toBeTruthy();
+		fireEvent.click(screen.getByRole("checkbox", { name: "Equipment" }));
+		fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+		expect(writes).toHaveLength(1);
+		expect(useAppStore.getState().loadoutSharingVisibility.equipment).toBe(
+			true,
+		);
+		first.unmount();
+		publishSnapshot();
+		renderSignedIn(<PublicationControls source={source} />);
+		await selectSharingAction("Sharing settings");
+		expect(
+			screen.getByRole("checkbox", { name: "Pinned stats", checked: true }),
+		).toBeTruthy();
+		expect(
+			screen.getByRole("checkbox", { name: "Sanctum levels", checked: true }),
+		).toBeTruthy();
+		fireEvent.click(screen.getByRole("checkbox", { name: "Equipment" }));
+		failed = true;
+		fireEvent.click(
+			screen.getByRole("button", { name: "Update public snapshot" }),
+		);
+		await waitFor(() => expect(error).toHaveBeenCalled());
+		expect(useAppStore.getState().loadoutSharingVisibility).toEqual({
+			stats: false,
+			equipment: true,
+			sanctum: false,
+		});
+	});
+
+	it("keeps public actions in the menu and requires confirmation before unpublishing", async () => {
+		publishSnapshot();
+		renderSignedIn(<PublicationControls source={source} />);
+		const trigger = await screen.findByRole("button", {
+			name: "Sharing options for First clear, Published",
+		});
+		expect(screen.queryByText("Unpublish")).toBeNull();
+		const menu = await openMenu();
+		expect(within(menu).getByText("Updates on save")).toBeTruthy();
+		expect(
+			within(menu)
+				.getByRole("menuitem", { name: "View published" })
+				.getAttribute("href"),
+		).toContain("?snapshotId=shared");
+		fireEvent.click(within(menu).getByRole("menuitem", { name: "Unpublish" }));
+		expect(writes).toHaveLength(0);
+		const confirm = await screen.findByRole("alertdialog");
+		fireEvent.click(within(confirm).getByRole("button", { name: "Cancel" }));
+		await waitFor(() => expect(document.activeElement).toBe(trigger));
+		expect(writes).toHaveLength(0);
+		await selectSharingAction("Unpublish");
+		fireEvent.click(screen.getByRole("button", { name: "Unpublish" }));
+		await waitFor(() =>
+			expect(writes).toMatchObject([
+				{ action: "unpublish", id: "shared", revision: 3 },
+			]),
+		);
+	});
+
+	it("finishes publishing and copying the link even when local storage is full", async () => {
+		renderSignedIn(<PublicationControls source={source} />);
+		await selectSharingAction("Publish and copy link");
+		fireEvent.click(screen.getByRole("checkbox", { name: "Equipment" }));
+		const storage = vi
+			.spyOn(Storage.prototype, "setItem")
+			.mockImplementationOnce(() => {
+				throw new DOMException("Quota exceeded", "QuotaExceededError");
+			});
+		try {
+			fireEvent.click(
+				screen.getByRole("button", { name: "Publish and copy link" }),
+			);
+			await waitFor(() => expect(copy).toHaveBeenCalledOnce());
+			expect(error).toHaveBeenCalledWith(
+				expect.stringContaining("could not save your sharing preferences"),
+			);
+			expect(screen.queryByRole("dialog")).toBeNull();
+		} finally {
+			storage.mockRestore();
+		}
+	});
+
 	it("copies the published loadout URL without exposing pending private edits", async () => {
 		account.publications = [
 			{
@@ -251,8 +379,14 @@ describe("Personal and public builds", () => {
 			},
 		];
 		renderSignedIn(<PublicationControls source={{ loadout }} />);
-		await screen.findByText("Unpublished changes");
-		fireEvent.click(screen.getByRole("button", { name: "Share" }));
+		const menu = await openMenu();
+		expect(within(menu).getByText("Unpublished changes")).toBeTruthy();
+		expect(
+			within(menu).getByRole("menuitem", { name: "Publish changes" }),
+		).toBeTruthy();
+		fireEvent.click(
+			within(menu).getByRole("menuitem", { name: "Copy public link" }),
+		);
 		expect(copy).toHaveBeenCalledWith(
 			expect.stringContaining("?loadoutId=stable"),
 		);
@@ -260,6 +394,13 @@ describe("Personal and public builds", () => {
 	});
 	it("updates an already published snapshot on Save without recapturing live inventory", async () => {
 		publishSnapshot();
+		useAppStore.setState({
+			loadoutSharingVisibility: {
+				stats: false,
+				equipment: false,
+				sanctum: false,
+			},
+		});
 		const onSubmit = vi.fn();
 		renderSignedIn(
 			<LoadoutSnapshotDialog
@@ -285,6 +426,11 @@ describe("Personal and public builds", () => {
 				build: { ...snapshotBuild(), title: "Better title" },
 			},
 		]);
+		expect(useAppStore.getState().loadoutSharingVisibility).toEqual({
+			stats: false,
+			equipment: false,
+			sanctum: false,
+		});
 	});
 	it("publishes the explicit replacement build and preserves the existing run", async () => {
 		publishSnapshot();
@@ -341,6 +487,11 @@ describe("Personal and public builds", () => {
 		if (command.action !== "publish") throw Error("Expected publish");
 		expect(command.previous).toEqual({ id: "shared", revision: 3 });
 		expect(command.build.sharing.description).toBe("Rotate skills");
+		expect(useAppStore.getState().loadoutSharingVisibility).toEqual({
+			stats: false,
+			equipment: true,
+			sanctum: true,
+		});
 		expect(command.build.team[0]).not.toHaveProperty("stats");
 	});
 

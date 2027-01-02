@@ -1,5 +1,11 @@
 import { nanoid } from "nanoid";
 import type { StateCreator } from "zustand";
+import {
+	DEFAULT_SHARING_VISIBILITY,
+	normalizeSharingVisibility,
+	type SharingVisibility,
+	sameSharingVisibility,
+} from "@/components/community-loadouts/utils/sharing-options";
 import type { CharId } from "@/data/characters/CHARACTERS_DATA";
 import type { EquipmentId } from "@/data/equipment/EQUIPMENT_DATA";
 import type { StoreState } from "@/stores/app-store";
@@ -150,6 +156,8 @@ export type LoadoutsSlice = {
 	loadouts: Record<string, LoadoutOwned>;
 	loadoutCardPreferences: LoadoutCardPreferences;
 	loadoutPreviewPreferences: LoadoutPreviewPreferences;
+	loadoutSharingVisibility: SharingVisibility;
+	setLoadoutSharingVisibility: (visibility: SharingVisibility) => void;
 	showEquipmentSetNames: boolean;
 
 	setLoadout: (loadout: Omit<LoadoutOwned, "id">, id?: string) => void;
@@ -226,6 +234,7 @@ export const createLoadoutsSlice: StateCreator<
 	loadouts: {},
 	loadoutCardPreferences: DEFAULT_LOADOUT_CARD_PREFERENCES,
 	loadoutPreviewPreferences: DEFAULT_LOADOUT_PREVIEW_PREFERENCES,
+	loadoutSharingVisibility: DEFAULT_SHARING_VISIBILITY,
 	showEquipmentSetNames: false,
 
 	setLoadout: (loadout, id) =>
@@ -287,6 +296,17 @@ export const createLoadoutsSlice: StateCreator<
 				return state;
 			return {
 				loadoutPreviewPreferences: next,
+				backupUpdatedAt: nextBackupUpdatedAt(state.backupUpdatedAt),
+			};
+		}),
+
+	setLoadoutSharingVisibility: (visibility) =>
+		set((state) => {
+			const next = normalizeSharingVisibility(visibility);
+			if (sameSharingVisibility(state.loadoutSharingVisibility, next))
+				return state;
+			return {
+				loadoutSharingVisibility: next,
 				backupUpdatedAt: nextBackupUpdatedAt(state.backupUpdatedAt),
 			};
 		}),

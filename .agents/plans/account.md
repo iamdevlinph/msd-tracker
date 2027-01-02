@@ -5,6 +5,7 @@ Read this plan for account, authentication, Google Drive backup, sync, conflict,
 ## Account
 
 - [x] Reuse the server-verified Google session for Community Loadouts. Store a separate display name and private account key. Community publications and likes stay in D1, independent of Drive sync, restores and progress resets.
+- [x] Include only the three loadout sharing visibility preferences in local settings and Drive backups. Older copies default to including all three. Publication descriptions, ownership and links stay outside the backup.
 - [x] Require the same Google grant for Drive and publication ownership. Reject an incomplete sign-in before replacing the session.
 - [x] Link the privacy policy beside Google Drive sign-in and explain the tracker’s private app folder, local storage, backup removal and the separate analytics choice.
 - [x] Serialize Google Drive uploads with latest-state-wins queuing, bounded retry, recoverable failure status, monotonic local revisions, unload protection, and generation-safe conflict handling.

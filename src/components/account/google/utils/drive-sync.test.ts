@@ -78,6 +78,7 @@ describe("Drive Monsterling backups", () => {
 			loadoutSnapshots: {},
 			accountProgression: { conquest: {}, elemental_sanctum: {} },
 			loadoutCardPreferences: { showArtifactsAndEquipment: true },
+			loadoutSharingVisibility: { stats: true, equipment: true, sanctum: true },
 			checklistTasks: {},
 			checklistCompletions: {},
 			checklistPermanentNotes: {},
@@ -616,6 +617,11 @@ describe("Drive Monsterling backups", () => {
 		expect(downloaded?.loadoutCardPreferences).toEqual({
 			showArtifactsAndEquipment: true,
 		});
+		expect(downloaded?.loadoutSharingVisibility).toEqual({
+			stats: true,
+			equipment: true,
+			sanctum: true,
+		});
 		expect(downloaded?.loadoutPreviewPreferences).toEqual({
 			hideEquipment: true,
 			hideStatValues: true,
@@ -932,6 +938,12 @@ describe("Drive Monsterling backups", () => {
 					},
 				},
 			},
+			loadoutSharingVisibility: {
+				stats: false,
+				equipment: true,
+				sanctum: false,
+				description: "Not transferable",
+			},
 			loadoutPreviewPreferences: {
 				hideEquipment: false,
 				hideStatValues: false,
@@ -998,6 +1010,11 @@ describe("Drive Monsterling backups", () => {
 			score: 12345678,
 		});
 		expect(useAppStore.getState().backupUpdatedAt).toBe(20);
+		expect(useAppStore.getState().loadoutSharingVisibility).toEqual({
+			stats: false,
+			equipment: true,
+			sanctum: false,
+		});
 		expect(useAppStore.getState().loadoutPreviewPreferences).toEqual({
 			hideEquipment: false,
 			hideStatValues: false,
@@ -1061,6 +1078,11 @@ describe("Drive Monsterling backups", () => {
 	}, 12000);
 
 	it("reports the upload lifecycle when keeping local conflict data", async () => {
+		useAppStore.getState().setLoadoutSharingVisibility({
+			stats: false,
+			equipment: false,
+			sanctum: true,
+		});
 		const slot = emptyLoadoutCharacterSlot();
 		useAppStore.setState({
 			loadouts: {
@@ -1100,6 +1122,11 @@ describe("Drive Monsterling backups", () => {
 		await initSync();
 		await resolveSyncConflict("local");
 		const uploaded = JSON.parse(String(driveFetch.mock.calls[2]?.[1]?.body));
+		expect(uploaded.loadoutSharingVisibility).toEqual({
+			stats: false,
+			equipment: false,
+			sanctum: true,
+		});
 		expect(uploaded.navigationPreferences.showMonsterlingCatalog).toBe(false);
 		expect(uploaded.accountProgression.conquest).toEqual({
 			38: { difficulty: "raging", level: 5 },

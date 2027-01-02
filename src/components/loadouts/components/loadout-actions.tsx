@@ -72,7 +72,7 @@ export const LoadoutActions = ({
 				className,
 			)}
 		>
-			{onPreview && (
+			{onPreview && itemType === "team loadout" && (
 				<button
 					type="button"
 					className="min-w-4 flex-1 cursor-pointer self-stretch rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring @max-[17rem]/card-header:hidden"

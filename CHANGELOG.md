@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0 — 2027-01-03
+
+- Open the ⋯ menu beside a loadout or snapshot’s sharing status to publish, copy its public link, change visibility or unpublish. The menu also works in the preview header and keeps cards compact on phones.
+- New shares start with your last confirmed choices for pinned stats, equipment and Sanctum levels. These preferences sync with Google Drive. Each publication keeps its own settings and description.
+
 ## 1.8.0 — 2027-01-03
 
 - Browse Community Loadouts without signing in. Sign in with Google to publish a team or snapshot, choose what to show, like builds and manage shared links.

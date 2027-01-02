@@ -67,11 +67,16 @@ export const LoadoutCard = ({
 				aria-label={`Preview ${loadout.name} loadout card`}
 				className="absolute inset-0 z-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 			/>
-			<CardHeader className="pointer-events-none relative z-10 gap-2 px-3">
+			<CardHeader className="pointer-events-none relative z-10 min-w-0 grid-cols-1 gap-2 px-3">
 				<div>
-					<CardTitle className="text-base leading-tight">
-						{loadout.name}
-					</CardTitle>
+					<div className="@container/sharing flex min-w-0 items-center justify-between gap-2">
+						<CardTitle className="min-w-0 text-base leading-tight wrap-anywhere">
+							{loadout.name}
+						</CardTitle>
+						{!renderData && (
+							<PublicationControls source={{ loadout }} disabled={disabled} />
+						)}
+					</div>
 					{metadata}
 				</div>
 				<LoadoutActions
@@ -111,11 +116,6 @@ export const LoadoutCard = ({
 					/>
 				))}
 			</CardContent>
-			{!renderData && (
-				<div className="px-3">
-					<PublicationControls source={{ loadout }} disabled={disabled} />
-				</div>
-			)}
 		</Card>
 	);
 };
