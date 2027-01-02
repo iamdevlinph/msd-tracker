@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CollectionEmptyState } from "@/components/shared/collection-empty-state";
+import { CollectionPagination } from "@/components/shared/collection-pagination";
 import { PageTitle } from "@/components/shared/page-title";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/stores/app-store";
@@ -22,7 +22,7 @@ import {
 	COMMUNITY_PATH,
 	type CommunityPage,
 	DEFAULT_FILTERS,
-	PAGE_SIZE,
+	PAGE_SIZES,
 } from "./utils/community-contract";
 
 const route = getRouteApi(COMMUNITY_PATH);
@@ -46,26 +46,23 @@ export const CommunityLoadoutsPage = () => {
 		liked: !!account && filters.liked,
 		mine: !!account && filters.mine,
 	};
-	const { data, error, isPending, refetch } = useQuery({
-		...communityQueryOptions,
-		queryKey: [
-			COMMUNITY_QUERY,
-			"feed",
-			requestFilters,
-			requestFilters.mine || requestFilters.liked ? account?.actor : null,
-		],
-		queryFn: ({ signal }) =>
-			communityRequest<CommunityPage>(
-				{ action: "feed", filters: requestFilters },
-				signal,
-			),
-	});
+	const actor =
+		requestFilters.mine || requestFilters.liked ? account?.actor : null;
+	const { data, error, isPending, isPlaceholderData, refetch } =
+		useQuery<CommunityPage>({
+			...communityQueryOptions,
+			queryKey: [COMMUNITY_QUERY, "feed", actor, requestFilters],
+			placeholderData: (previous, previousQuery) =>
+				previousQuery?.queryKey[2] === actor ? previous : undefined,
+			queryFn: ({ signal }) =>
+				communityRequest({ action: "feed", filters: requestFilters }, signal),
+		});
 	const sharingDisabled = error instanceof CommunityDisabledError;
-	const pages = Math.max(1, Math.ceil((data?.total ?? 0) / PAGE_SIZE));
+	const pages = Math.max(1, Math.ceil((data?.total ?? 0) / filters.page_size));
 	useEffect(() => {
-		if (data && filters.page > pages)
+		if (data && !isPlaceholderData && filters.page > pages)
 			setFilters((f) => ({ ...f, page: pages }));
-	}, [data, pages, filters.page]);
+	}, [data, isPlaceholderData, pages, filters.page]);
 	return (
 		<div className="min-w-0">
 			<PageTitle
@@ -73,7 +70,7 @@ export const CommunityLoadoutsPage = () => {
 				aside={<PreviewSettingsDialog />}
 				description="Explore shared builds and snapshots from other players."
 			/>
-			<div className="grid min-w-0 gap-5">
+			<div className="@container grid min-w-0 gap-5">
 				{!sharingDisabled && (
 					<div className="flex flex-wrap items-center justify-between gap-2">
 						{data?.sample ? (
@@ -114,10 +111,27 @@ export const CommunityLoadoutsPage = () => {
 				) : isPending ? (
 					<output>Loading shared teams…</output>
 				) : data?.items.length ? (
-					<div className="grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3">
-						{data.items.map((item) => (
-							<PublicationCard key={item.id} item={item} />
-						))}
+					<div className="grid min-w-0 gap-2">
+						<div
+							aria-busy={isPlaceholderData}
+							className="grid min-w-0 grid-cols-1 gap-3 aria-busy:opacity-60 @xl:grid-cols-2 @4xl:grid-cols-3 @min-[75rem]:grid-cols-4 @min-[112rem]:grid-cols-6"
+						>
+							{data.items.map((item) => (
+								<PublicationCard key={item.id} item={item} />
+							))}
+						</div>
+						<CollectionPagination
+							label="Community pagination"
+							pageSizeLabel="Teams per page"
+							pageSizeOptions={PAGE_SIZES}
+							page={Math.min(filters.page, pages)}
+							pageCount={pages}
+							pageSize={filters.page_size}
+							onPageChange={(page) => setFilters((f) => ({ ...f, page }))}
+							onPageSizeChange={(pageSize) =>
+								setFilters((f) => ({ ...f, page_size: pageSize, page: 1 }))
+							}
+						/>
 					</div>
 				) : (
 					<CollectionEmptyState
@@ -128,32 +142,6 @@ export const CommunityLoadoutsPage = () => {
 						}
 						description="Try a different team or clear the filters."
 					/>
-				)}
-				{!sharingDisabled && pages > 1 && (
-					<nav
-						aria-label="Community pages"
-						className="flex flex-wrap items-center justify-center gap-3"
-					>
-						<Button
-							variant="outline"
-							disabled={filters.page <= 1}
-							onClick={() => setFilters((f) => ({ ...f, page: f.page - 1 }))}
-						>
-							<ChevronLeftIcon />
-							Previous
-						</Button>
-						<span className="text-sm">
-							Page {filters.page} of {pages}
-						</span>
-						<Button
-							variant="outline"
-							disabled={filters.page >= pages}
-							onClick={() => setFilters((f) => ({ ...f, page: f.page + 1 }))}
-						>
-							Next
-							<ChevronRightIcon />
-						</Button>
-					</nav>
 				)}
 			</div>
 			{id && !sharingDisabled && (

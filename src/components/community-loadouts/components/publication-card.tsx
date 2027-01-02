@@ -24,9 +24,10 @@ export const PublicationCard = ({ item }: { item: Publication }) => {
 		<article className="relative grid min-w-0 gap-3 rounded-lg border bg-card p-4 shadow-xs hover:border-primary focus-within:border-primary">
 			<div className="flex min-w-0 items-start justify-between gap-2">
 				<div className="min-w-0">
-					<h2 className="font-semibold wrap-anywhere">
+					<h2 className="truncate font-semibold">
 						<Link
 							to={COMMUNITY_PATH}
+							title={build.title}
 							search={publicationSearch(item)}
 							resetScroll={false}
 							onClick={() =>
@@ -37,7 +38,7 @@ export const PublicationCard = ({ item }: { item: Publication }) => {
 							{build.title}
 						</Link>
 					</h2>
-					<div className="mt-1 text-xs wrap-anywhere text-muted-foreground">
+					<div className="mt-1 truncate text-xs text-muted-foreground">
 						{item.display_name}
 						{mine ? " (you)" : ""} ·{" "}
 						{new Date(item.updated_at).toLocaleDateString()}
@@ -52,7 +53,7 @@ export const PublicationCard = ({ item }: { item: Publication }) => {
 				{build.run ? (
 					<LoadoutSnapshotTagBadge tag={build.run.tag} />
 				) : (
-					<span className="rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary">
+					<span className="rounded-full border border-transparent bg-primary/10 px-2 py-0.5 font-medium text-primary">
 						Loadout
 					</span>
 				)}

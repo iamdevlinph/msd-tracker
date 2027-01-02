@@ -302,7 +302,9 @@ export const CommunityFilters = ({
 					<Button
 						variant="ghost"
 						size="sm"
-						onClick={() => onChange(DEFAULT_FILTERS)}
+						onClick={() =>
+							onChange({ ...DEFAULT_FILTERS, page_size: f.page_size })
+						}
 					>
 						<XIcon />
 						Clear filters

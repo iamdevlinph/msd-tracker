@@ -3,15 +3,14 @@ import { characterDisplayName } from "@/components/characters/utils/character-ut
 import { LOADOUT_SNAPSHOT_TAG_LABELS } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
 import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
 import { normalizeSearchText } from "@/lib/search";
-import {
-	type CommunityAccount,
-	type CommunityFilters,
-	type CommunityPage,
-	type CommunityWrite,
-	type OwnedPublication,
-	PAGE_SIZE,
-	type Publication,
-	type PublicationKind,
+import type {
+	CommunityAccount,
+	CommunityFilters,
+	CommunityPage,
+	CommunityWrite,
+	OwnedPublication,
+	Publication,
+	PublicationKind,
 } from "../utils/community-contract";
 
 // Only the prepared statement subset used by this feature is needed here.
@@ -96,7 +95,7 @@ export async function feed(
 	const page = await db
 		.prepare(`SELECT ${COLUMNS},count(*) OVER() AS total ${from}
  ORDER BY ${ORDER[f.sort]},p.created_at DESC,p.id LIMIT ? OFFSET ?`)
-		.bind(...values, PAGE_SIZE, (f.page - 1) * PAGE_SIZE)
+		.bind(...values, f.page_size, (f.page - 1) * f.page_size)
 		.all<Row & { total: number }>();
 	let total = page.results[0]?.total ?? 0;
 	if (!total && f.page > 1)

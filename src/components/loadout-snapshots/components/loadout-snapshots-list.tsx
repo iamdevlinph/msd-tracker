@@ -6,7 +6,6 @@ import { PublicationControls } from "@/components/community-loadouts/components/
 import { LoadoutSnapshotDialog } from "@/components/loadout-snapshots/components/create-loadout-snapshot-dialog";
 import { LoadoutSnapshotFilter } from "@/components/loadout-snapshots/components/loadout-snapshot-filter";
 import { LoadoutSnapshotMetadata } from "@/components/loadout-snapshots/components/loadout-snapshot-metadata";
-import { LoadoutSnapshotPagination } from "@/components/loadout-snapshots/components/loadout-snapshot-pagination";
 import {
 	LOADOUT_SNAPSHOT_SORTS,
 	type LoadoutSnapshotSort,
@@ -23,9 +22,12 @@ import { LoadoutPreviewSurface } from "@/components/loadouts/components/loadout-
 import type { LoadoutRenderData } from "@/components/loadouts/components/loadout-render-data";
 import { LOADOUT_ACTION_SOURCES } from "@/components/loadouts/loadout-constants";
 import { CollectionEmptyState } from "@/components/shared/collection-empty-state";
+import { CollectionPagination } from "@/components/shared/collection-pagination";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { useAppStore } from "@/stores/app-store";
 import type { LoadoutSnapshot } from "@/stores/loadout-snapshots-slice";
+
+const PAGE_SIZES = [10, 20, 50];
 
 const snapshotLoadout = (snapshot: LoadoutSnapshot) => ({
 	...snapshot.loadout,
@@ -66,7 +68,7 @@ export const LoadoutSnapshotsList = () => {
 		LOADOUT_SNAPSHOT_SORTS.CREATED_DESC,
 	);
 	const [page, setPage] = useState(1);
-	const [pageSize, setPageSize] = useState(10);
+	const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
 	const [previewId, setPreviewId] = useState<string | null>(null);
 	const [exportId, setExportId] = useState<string | null>(null);
 	const [editId, setEditId] = useState<string | null>(null);
@@ -208,7 +210,10 @@ export const LoadoutSnapshotsList = () => {
 							</div>
 						</div>
 					))}
-					<LoadoutSnapshotPagination
+					<CollectionPagination
+						label="Snapshot pagination"
+						pageSizeLabel="Rows per page"
+						pageSizeOptions={PAGE_SIZES}
 						page={safePage}
 						pageCount={pageCount}
 						pageSize={pageSize}

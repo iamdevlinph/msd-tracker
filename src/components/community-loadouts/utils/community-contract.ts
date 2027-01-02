@@ -10,7 +10,7 @@ export const COMMUNITY_PATH = "/community-loadouts";
 // An unbound Worker has no community content. A bound database with no
 // publications still returns a regular 200 response with an empty page.
 export const COMMUNITY_DISABLED_STATUS = 204;
-export const PAGE_SIZE = 6;
+export const PAGE_SIZES = [12, 24, 48];
 export const NAME_LIMIT = 24;
 export const idSchema = z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/);
 const kindSchema = z.enum(["loadout", "snapshot"]);
@@ -55,6 +55,10 @@ const filtersSchema = z.object({
 	mine: z.boolean(),
 	sort: z.enum(["likes", "newest", "updated", "time", "score"]),
 	page: z.int().min(1).max(100000),
+	page_size: z
+		.int()
+		.refine((size) => PAGE_SIZES.includes(size))
+		.default(PAGE_SIZES[0]),
 });
 export type CommunityFilters = z.infer<typeof filtersSchema>;
 export const DEFAULT_FILTERS: CommunityFilters = {
@@ -69,6 +73,7 @@ export const DEFAULT_FILTERS: CommunityFilters = {
 	mine: false,
 	sort: "likes",
 	page: 1,
+	page_size: PAGE_SIZES[0],
 };
 const version = z.object({ id: idSchema, revision: z.int().positive() });
 export const requestSchema = z.discriminatedUnion("action", [

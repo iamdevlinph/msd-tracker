@@ -5,11 +5,10 @@ import { ARTIFACTS_DATA } from "@/data/artifacts/ARTIFACTS_DATA";
 import { CHARACTERS_DATA } from "@/data/characters/CHARACTERS_DATA";
 import { matchesSearchText } from "@/lib/search";
 import { DEFAULT_PINNED_STAT_IDS } from "@/stores/loadouts-slice";
-import {
-	type CommunityFilters,
-	type CommunityPage,
-	PAGE_SIZE,
-	type Publication,
+import type {
+	CommunityFilters,
+	CommunityPage,
+	Publication,
 } from "../utils/community-contract";
 import { type PublicBuild, publicBuildSchema } from "../utils/public-build";
 
@@ -238,6 +237,131 @@ export const samples = [
 		"Trying a shorter rotation with Bonnie and two damage dealers.",
 		{ tag: "others", details: null },
 	),
+	example(
+		"ash",
+		"Ashen Ridge",
+		"Ash",
+		45,
+		23,
+		[6, 16, 28],
+		"Open with Flare and save a switch for the second wave.",
+		{
+			tag: "elemental_sanctum",
+			details: { element_id: 2, level: 33, clear_time: "01:08.64" },
+		},
+	),
+	example(
+		"penny",
+		"Penny quick swap",
+		"Nova",
+		42,
+		11,
+		[8, 29, 14],
+		"Alternate Penny and Rue between Reina’s attacks.",
+	),
+	example(
+		"evergreen",
+		"Earth endurance",
+		"Terra",
+		35,
+		55,
+		[5, 17, 24],
+		"Keep Francis ready for the last wave.",
+		{ tag: "rift", details: { level: 38, clear_time: "01:33.09" } },
+	),
+	example(
+		"chloe",
+		"Chloe opener",
+		"Grove",
+		32,
+		27,
+		[27, 9, 19],
+		"Switch to Sangun after the first group is clear.",
+	),
+	example(
+		"frost",
+		"Frost break",
+		"Mist",
+		26,
+		72,
+		[12, 18, 26],
+		"Save Sera’s ultimate for the final phase.",
+		{ tag: "others", details: null },
+	),
+	example(
+		"night",
+		"Rift night run",
+		"Koru",
+		24,
+		46,
+		[21, 1, 2],
+		"Swap to Angel for the last wave.",
+		{ tag: "rift", details: { level: 36, clear_time: "02:01.40" } },
+	),
+	example(
+		"spark",
+		"Lightning corridor",
+		"Nova",
+		21,
+		7,
+		[2, 23, 13],
+		"Start with Benjamin and switch to Mabel.",
+		{
+			tag: "elemental_sanctum",
+			details: { element_id: 4, level: 31, clear_time: "00:56.72" },
+		},
+	),
+	example(
+		"duo",
+		"Bonnie and Sera",
+		"Mist",
+		17,
+		61,
+		[15, 18, 11],
+		"Try Bonnie’s opener before switching to Sera.",
+	),
+	example(
+		"rally",
+		"Gabi rally",
+		"Terra",
+		15,
+		42,
+		[11, 5, 21],
+		"Save Gabi’s ultimate until the boss appears.",
+		{
+			tag: "elemental_sanctum",
+			details: { element_id: 1, level: 34, clear_time: "01:20.38" },
+		},
+	),
+	example(
+		"summer",
+		"Fire relay",
+		"Ash",
+		10,
+		19,
+		[20, 25, 3],
+		"Use Vivian before switching back to Mina.",
+		{ tag: "rift", details: { level: 39, clear_time: "01:11.90" } },
+	),
+	example(
+		"tailwind",
+		"Tailwind",
+		"Grove",
+		6,
+		32,
+		[9, 27, 15],
+		"Jiwon leads the first rotation.",
+	),
+	example(
+		"practice",
+		"First clear practice",
+		"SkyDiver",
+		3,
+		13,
+		[19, 5, 6],
+		"Try the rotation without spending the first ultimate.",
+		{ tag: "others", details: null },
+	),
 ];
 
 function clearTime({ build }: Publication) {
@@ -291,10 +415,10 @@ export function sampleFeed(f: CommunityFilters): CommunityPage {
 			b.created_at - a.created_at ||
 			a.id.localeCompare(b.id),
 	);
-	const start = (f.page - 1) * PAGE_SIZE;
+	const start = (f.page - 1) * f.page_size;
 	return {
 		sample: true,
-		items: filtered.slice(start, start + PAGE_SIZE),
+		items: filtered.slice(start, start + f.page_size),
 		total: filtered.length,
 	};
 }

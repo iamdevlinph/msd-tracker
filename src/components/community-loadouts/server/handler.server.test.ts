@@ -298,6 +298,28 @@ describe("Community API using the D1 migration", () => {
 			),
 		).toEqual(["00:09.30", "01:10.00", "00:00.00"]);
 	});
+	it("paginates without gaps and rejects unsupported page sizes", async () => {
+		const { actor } = await account("owner");
+		for (let i = 0; i < 13; i++) {
+			await request({ ...publish(actor), source_id: String(i) }, "owner");
+		}
+		const first = await feed();
+		const last = await feed({ page: 2 });
+		expect(first.items).toHaveLength(12);
+		expect(last.items).toHaveLength(1);
+		expect(last.total).toBe(13);
+		const combined = await feed({ page_size: 24 });
+		expect(combined.items).toEqual([...first.items, ...last.items]);
+		expect(
+			(
+				await send({
+					action: "feed",
+					filters: { ...DEFAULT_FILTERS, page_size: 999 },
+				})
+			).status,
+		).toBe(400);
+	});
+
 	it("rejects invalid teams, hidden data, oversized and malformed requests before authentication", async () => {
 		const command = publish("actor");
 		for (const data of [

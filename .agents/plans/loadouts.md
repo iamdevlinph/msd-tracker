@@ -52,6 +52,7 @@ Read this plan for Loadouts, portable code sharing, snapshots, previews, exports
 ## Community Loadouts
 
 - [x] Browse shared builds without signing in. Support title, character and player searches, all visible character portraits in alphabetical order, any or all matches, team elements, owned roster, category, ranking and pagination. Open read-only links with `loadoutId` or `snapshotId`.
+- [x] Use the snapshot pagination controls for Community Loadouts. Offer 12, 24 or 48 teams per page so full pages fill every grid row. Keep results in place while fetching the next page.
 - [x] Reuse the loadout preview dialog for shared teams and snapshots. The page gear edits the same defaults as Settings. In-dialog changes last only for that preview and respect the author’s visibility choices.
 - [x] Use the Google session for ownership, display names and likes. Keep D1 data separate from progress, backups and persisted query caches. Only send the public projection of a selected team. Exclude private notes, inventory instance IDs, hidden values and unrelated progress.
 - [x] Confirm the first publication. Copy an existing link without publishing private edits. Publish regular loadout changes explicitly. Update public snapshots on Save from their frozen build, including deliberate team corrections. Preserve the public link, likes and first publication date. Notes-only changes remain private.

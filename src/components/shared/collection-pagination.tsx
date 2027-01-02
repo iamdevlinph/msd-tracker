@@ -4,6 +4,7 @@ import {
 	ChevronsLeftIcon,
 	ChevronsRightIcon,
 } from "lucide-react";
+import { useId } from "react";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import {
@@ -14,9 +15,10 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 
-const PAGE_SIZE_OPTIONS = [10, 20, 50] as const;
-
-type LoadoutSnapshotPaginationProps = {
+type CollectionPaginationProps = {
+	label: string;
+	pageSizeLabel: string;
+	pageSizeOptions: readonly number[];
 	page: number;
 	pageCount: number;
 	pageSize: number;
@@ -24,13 +26,17 @@ type LoadoutSnapshotPaginationProps = {
 	onPageSizeChange: (pageSize: number) => void;
 };
 
-export const LoadoutSnapshotPagination = ({
+export const CollectionPagination = ({
+	label,
+	pageSizeLabel,
+	pageSizeOptions,
 	page,
 	pageCount,
 	pageSize,
 	onPageChange,
 	onPageSizeChange,
-}: LoadoutSnapshotPaginationProps) => {
+}: CollectionPaginationProps) => {
+	const pageSizeId = useId();
 	const isFirstPage = page === 1;
 	const isLastPage = page === pageCount;
 
@@ -38,22 +44,18 @@ export const LoadoutSnapshotPagination = ({
 		<div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
 			<label
 				className="flex items-center gap-2 text-sm text-muted-foreground"
-				htmlFor="snapshot-page-size"
+				htmlFor={pageSizeId}
 			>
-				<span>Rows per page</span>
+				<span>{pageSizeLabel}</span>
 				<Select
 					value={pageSize.toString()}
 					onValueChange={(value) => onPageSizeChange(Number(value))}
 				>
-					<SelectTrigger
-						id="snapshot-page-size"
-						aria-label="Rows per page"
-						size="sm"
-					>
+					<SelectTrigger id={pageSizeId} aria-label={pageSizeLabel} size="sm">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
-						{PAGE_SIZE_OPTIONS.map((option) => (
+						{pageSizeOptions.map((option) => (
 							<SelectItem key={option} value={option.toString()}>
 								{option}
 							</SelectItem>
@@ -64,7 +66,7 @@ export const LoadoutSnapshotPagination = ({
 			<div aria-live="polite" className="text-sm text-muted-foreground">
 				Page {page} of {pageCount}
 			</div>
-			<ButtonGroup aria-label="Snapshot pagination" className="ml-auto">
+			<ButtonGroup aria-label={label} className="ml-auto">
 				<Button
 					type="button"
 					variant="outline"
