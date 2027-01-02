@@ -1,5 +1,6 @@
 import type { ChecklistTask } from "@/components/checklist/utils/checklist-task";
 import {
+	CHECKLIST_AVAILABILITY,
 	CHECKLIST_KINDS,
 	CHECKLIST_MODES,
 	CHECKLIST_RECURRENCES,
@@ -48,17 +49,29 @@ const getInterval = (recurrence: ChecklistRecurrence, intervalDays = 1) => {
 	return DAY;
 };
 
-export const isWeekendChecklistDefinition = (
+const getWeeklyAvailability = (definition: ChecklistDefinition) =>
+	definition.mode !== CHECKLIST_MODES.AFTER_COMPLETION &&
+	(definition.recurrence === CHECKLIST_RECURRENCES.DAILY ||
+		definition.recurrence === CHECKLIST_RECURRENCES.WEEKLY)
+		? definition.weeklyAvailability
+		: undefined;
+
+const matchesWeeklyAvailability = (
 	definition: ChecklistDefinition,
+	preset: NonNullable<ChecklistDefinition["weeklyAvailability"]>,
 ) => {
-	const window = definition.weeklyAvailability;
+	const window = getWeeklyAvailability(definition);
 	return (
-		(definition.recurrence === CHECKLIST_RECURRENCES.DAILY ||
-			definition.recurrence === CHECKLIST_RECURRENCES.WEEKLY) &&
-		window?.startOffsetDays === 5 &&
-		window.durationDays === 2
+		window?.startOffsetDays === preset.startOffsetDays &&
+		window.durationDays === preset.durationDays
 	);
 };
+
+export const isWeekdayChecklistDefinition = (definition: ChecklistDefinition) =>
+	matchesWeeklyAvailability(definition, CHECKLIST_AVAILABILITY.WEEKDAYS);
+
+export const isWeekendChecklistDefinition = (definition: ChecklistDefinition) =>
+	matchesWeeklyAvailability(definition, CHECKLIST_AVAILABILITY.WEEKEND);
 
 const getUtcMidnight = (timestamp: number) => {
 	const date = new Date(timestamp);
@@ -154,15 +167,10 @@ export function getOccurrence(
 		nextResetAt = recurrenceStart + (cycle + 1) * interval;
 	}
 
-	const window = definition.weeklyAvailability;
+	const window = getWeeklyAvailability(definition);
 	let availability: ChecklistOccurrence["availability"];
-	if (
-		window &&
-		(recurrence === CHECKLIST_RECURRENCES.DAILY ||
-			recurrence === CHECKLIST_RECURRENCES.WEEKLY) &&
-		definition.mode !== CHECKLIST_MODES.AFTER_COMPLETION
-	) {
-		const cycleStart = getUtcWeekStart(Math.max(now, start));
+	if (window && now >= start) {
+		const cycleStart = getUtcWeekStart(now);
 		const opensAt = cycleStart + window.startOffsetDays * DAY;
 		const closesAt = opensAt + window.durationDays * DAY;
 		availability = {

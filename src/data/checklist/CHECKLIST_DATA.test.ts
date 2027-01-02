@@ -54,7 +54,7 @@ describe("CHECKLIST_DATA", () => {
 		expect(legendaryConquest).not.toHaveProperty("noticeUrl");
 	});
 
-	it("defines Elemental Sanctum weekend availability and daily resets", () => {
+	it("splits Elemental Sanctum into weekdays and weekends with daily resets", () => {
 		const permanentById = Object.fromEntries(
 			PERMANENT_EVENTS.map((event) => [event.id, event]),
 		);
@@ -75,6 +75,7 @@ describe("CHECKLIST_DATA", () => {
 			id: "elemental-sanctum-daily-bonus",
 			title: "Elemental Sanctum Daily Bonus",
 			...sharedSchedule,
+			weeklyAvailability: { startOffsetDays: 0, durationDays: 5 },
 			recurrence: CHECKLIST_RECURRENCES.DAILY,
 		});
 	});

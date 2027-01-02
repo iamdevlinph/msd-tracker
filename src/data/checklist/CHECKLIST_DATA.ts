@@ -39,6 +39,12 @@ export const CHECKLIST_MODE_VALUES = [
 	CHECKLIST_MODES.AFTER_COMPLETION,
 ] as const;
 
+/** Monday-based UTC windows for fixed daily or weekly resets. */
+export const CHECKLIST_AVAILABILITY = {
+	WEEKDAYS: { startOffsetDays: 0, durationDays: 5 },
+	WEEKEND: { startOffsetDays: 5, durationDays: 2 },
+} as const;
+
 export type ChecklistDefinition = {
 	id: string;
 	title: string;
@@ -96,7 +102,7 @@ export const PERMANENT_EVENTS: ChecklistDefinition[] = [
 		noticeUrl: "https://forum.netmarble.com/stardive_gl/view/8/635",
 		kind: CHECKLIST_KINDS.PERMANENT,
 		startAt: "2026-09-30T03:30:00.000Z",
-		weeklyAvailability: { startOffsetDays: 5, durationDays: 2 },
+		weeklyAvailability: CHECKLIST_AVAILABILITY.WEEKEND,
 		recurrence: CHECKLIST_RECURRENCES.DAILY,
 	},
 	{
@@ -112,6 +118,7 @@ export const PERMANENT_EVENTS: ChecklistDefinition[] = [
 		noticeUrl: "https://forum.netmarble.com/stardive_gl/view/8/635",
 		kind: CHECKLIST_KINDS.PERMANENT,
 		startAt: "2026-09-30T03:30:00.000Z",
+		weeklyAvailability: CHECKLIST_AVAILABILITY.WEEKDAYS,
 		recurrence: CHECKLIST_RECURRENCES.DAILY,
 	},
 	{
