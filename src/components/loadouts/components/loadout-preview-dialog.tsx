@@ -31,6 +31,10 @@ type LoadoutPreviewDialogProps = {
 	onNotes?: () => void;
 	onCreateSnapshot?: () => void;
 	renderData?: LoadoutRenderData;
+	headerTitle?: ReactNode;
+	headerDescription?: ReactNode;
+	canShowEquipment?: boolean;
+	canShowStatValues?: boolean;
 	metadata?: ReactNode;
 	metadataWithNotes?: ReactNode;
 	headerSupplement?: ReactNode;
@@ -52,6 +56,10 @@ export const LoadoutPreviewDialog = ({
 	onNotes,
 	onCreateSnapshot,
 	renderData,
+	headerTitle,
+	headerDescription,
+	canShowEquipment = true,
+	canShowStatValues = true,
 	metadata,
 	metadataWithNotes,
 	headerSupplement,
@@ -62,8 +70,10 @@ export const LoadoutPreviewDialog = ({
 }: LoadoutPreviewDialogProps) => {
 	const surfaceRef = useRef<HTMLDivElement>(null);
 	const [compactMonsterlings, setCompactMonsterlings] = useState(true);
-	const [hideEquipment, setHideEquipment] = useState(true);
-	const [hideStatValues, setHideStatValues] = useState(true);
+	const [preferHiddenEquipment, setHideEquipment] = useState(true);
+	const [preferHiddenStats, setHideStatValues] = useState(true);
+	const hideEquipment = !canShowEquipment || preferHiddenEquipment;
+	const hideStatValues = !canShowStatValues || preferHiddenStats;
 	const [showNotes, setShowNotes] = useState(false);
 	const ga = useGoogleAnalytics();
 	const imageActions = useLoadoutImageActions(
@@ -102,7 +112,7 @@ export const LoadoutPreviewDialog = ({
 		>
 			<DialogContent
 				className={cn(
-					"grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-none gap-0 overflow-hidden p-0",
+					"grid grid-cols-1 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-none gap-0 overflow-hidden p-0",
 					headerSupplement
 						? "grid-rows-[auto_auto_auto_minmax(0,1fr)]"
 						: "grid-rows-[auto_auto_minmax(0,1fr)]",
@@ -117,24 +127,31 @@ export const LoadoutPreviewDialog = ({
 								: "sm:max-w-[calc(100%-2rem)] 2xl:max-w-[1640px]",
 				)}
 			>
-				<DialogHeader className="border-b p-4 pr-14">
+				<DialogHeader className="min-w-0 border-b p-4 pr-14 wrap-anywhere [contain:inline-size]">
 					<div>
-						<DialogTitle>{loadout?.name ?? "Loadout preview"}</DialogTitle>
+						<DialogTitle>
+							{headerTitle ?? loadout?.name ?? "Loadout preview"}
+						</DialogTitle>
 						{showMetadataInHeader && metadata}
 					</div>
 					<DialogDescription>
-						Share-ready character, Monsterling, artifact, and equipment
-						overview.
+						{headerDescription ??
+							"Share-ready character, Monsterling, artifact, and equipment overview."}
 					</DialogDescription>
 				</DialogHeader>
 				{headerSupplement}
 				<div className="flex flex-wrap items-center justify-between gap-3 border-b p-3">
 					<div className="flex flex-wrap items-center gap-3">
-						<Label htmlFor="hide-equipment" className="cursor-pointer">
+						<Label
+							htmlFor="hide-equipment"
+							className="cursor-pointer"
+							title={canShowEquipment ? undefined : "Equipment was not shared"}
+						>
 							<Checkbox
 								id="hide-equipment"
 								aria-label="Hide equipment"
 								checked={hideEquipment}
+								disabled={!canShowEquipment}
 								onCheckedChange={(checked) => {
 									const shouldHideEquipment = checked === true;
 									ga.event(ANALYTICS_EVENTS.LOADOUT_PREVIEW_EQUIPMENT_TOGGLE, {
@@ -146,11 +163,18 @@ export const LoadoutPreviewDialog = ({
 							/>
 							Hide equipment
 						</Label>
-						<Label htmlFor="hide-stat-values" className="cursor-pointer">
+						<Label
+							htmlFor="hide-stat-values"
+							className="cursor-pointer"
+							title={
+								canShowStatValues ? undefined : "Stat values were not shared"
+							}
+						>
 							<Checkbox
 								id="hide-stat-values"
 								aria-label="Hide stat values"
 								checked={hideStatValues}
+								disabled={!canShowStatValues}
 								onCheckedChange={(checked) => {
 									const shouldHideStatValues = checked === true;
 									ga.event(
@@ -193,30 +217,36 @@ export const LoadoutPreviewDialog = ({
 							</Label>
 						)}
 					</div>
-					{loadout && (
-						<LoadoutActions
-							loadoutName={loadout.name}
-							onEdit={onEdit}
-							onDuplicate={onDuplicate}
-							onCopy={() =>
-								void imageActions.copy(
-									loadout.name,
-									surfaceRef.current,
-									compactMonsterlings,
-									hideEquipment,
-								)
-							}
-							onDelete={onDelete}
-							onNotes={onNotes}
-							hasNotes={target === "loadout" && Boolean(loadout.notes?.trim())}
-							onCreateSnapshot={onCreateSnapshot}
-							activeImageAction={imageActions.activeAction}
-							itemType={target === "snapshot" ? "loadout snapshot" : undefined}
-						/>
-					)}
-					{sharingActions}
+					<div className="flex min-w-0 flex-wrap items-center gap-2">
+						{loadout && (
+							<LoadoutActions
+								loadoutName={loadout.name}
+								onEdit={onEdit}
+								onDuplicate={onDuplicate}
+								onCopy={() =>
+									void imageActions.copy(
+										loadout.name,
+										surfaceRef.current,
+										compactMonsterlings,
+										hideEquipment,
+									)
+								}
+								onDelete={onDelete}
+								onNotes={onNotes}
+								hasNotes={
+									target === "loadout" && Boolean(loadout.notes?.trim())
+								}
+								onCreateSnapshot={onCreateSnapshot}
+								activeImageAction={imageActions.activeAction}
+								itemType={
+									target === "snapshot" ? "loadout snapshot" : undefined
+								}
+							/>
+						)}
+						{sharingActions}
+					</div>
 				</div>
-				<div className="min-h-0 overflow-auto bg-muted/30 p-4">
+				<div className="min-h-0 min-w-0 overflow-auto bg-muted/30 p-4">
 					{loadout && (
 						<LoadoutPreviewSurface
 							ref={surfaceRef}

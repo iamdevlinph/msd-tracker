@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/stores/app-store";
 import { CommunityFilters } from "./components/community-filters";
 import { CommunityProfile } from "./components/community-profile";
+import { PreviewSettingsDialog } from "./components/preview-settings-dialog";
 import { PublicationCard } from "./components/publication-card";
 import { PublicationDialog } from "./components/publication-dialog";
 import {
@@ -69,6 +70,7 @@ export const CommunityLoadoutsPage = () => {
 		<div className="min-w-0">
 			<PageTitle
 				title="Community Loadouts"
+				aside={<PreviewSettingsDialog />}
 				description="Explore shared builds and snapshots from other players."
 			/>
 			<div className="grid min-w-0 gap-5">

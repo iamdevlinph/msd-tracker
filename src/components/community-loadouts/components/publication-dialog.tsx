@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { LoadoutSnapshotMetadata } from "@/components/loadout-snapshots/components/loadout-snapshot-metadata";
-import { LoadoutPreviewSurface } from "@/components/loadouts/components/loadout-preview-surface";
+import { LoadoutPreviewDialog } from "@/components/loadouts/components/loadout-preview-dialog";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -40,62 +40,64 @@ export const PublicationDialog = ({
 		queryFn: ({ signal }) =>
 			communityRequest<Publication>({ action: "view", kind, id }, signal),
 	});
-	const build = item?.build;
+	const handleOpenChange = (open: boolean) => {
+		if (!open) onClose();
+	};
+	if (!item || error) {
+		return (
+			<Dialog open onOpenChange={handleOpenChange}>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Community Loadouts</DialogTitle>
+						<DialogDescription>
+							{error?.message ?? "Loading team…"}
+						</DialogDescription>
+					</DialogHeader>
+					{error && (
+						<Button variant="outline" onClick={() => void refetch()}>
+							Retry
+						</Button>
+					)}
+				</DialogContent>
+			</Dialog>
+		);
+	}
+	const { build } = item;
 	return (
-		<Dialog
-			open
-			onOpenChange={(next) => {
-				if (!next) onClose();
-			}}
-		>
-			<DialogContent className="max-h-[calc(100dvh-2rem)] min-w-0 grid-cols-1 overflow-y-auto p-4 sm:max-w-[min(76rem,96vw)]">
-				<DialogHeader className="pr-8 text-left">
-					<DialogTitle className="wrap-anywhere">
-						{build?.title ?? "Community Loadouts"}
-					</DialogTitle>
-					<DialogDescription className="wrap-anywhere">
-						{item?.sample && "Sample team · "}
-						{item
-							? `${item.display_name} · First published ${new Date(item.created_at).toLocaleDateString()} · Updated ${new Date(item.updated_at).toLocaleString()}`
-							: error
-								? error.message
-								: "Loading team…"}
-					</DialogDescription>
-				</DialogHeader>
-				{error ? (
-					<Button variant="outline" onClick={() => void refetch()}>
-						Retry
-					</Button>
-				) : (
-					item &&
-					build && (
-						<>
-							<div className="flex flex-wrap items-center gap-2">
-								<LikeButton item={item} />
-								<CopyPublicLink item={item} />
-								{own && <UnpublishButton item={own} onRemoved={onClose} />}
-							</div>
-							{build.sharing.description && (
-								<p className="whitespace-pre-wrap text-sm wrap-anywhere">
-									{build.sharing.description}
-								</p>
-							)}
-							{build.run && (
-								<LoadoutSnapshotMetadata {...build.run} showNotes={false} />
-							)}
-							<div className="min-w-0 overflow-auto rounded-lg border">
-								<LoadoutPreviewSurface
-									{...previewBuild(build, id)}
-									compactMonsterlings
-									hideEquipment={!build.sharing.equipment}
-									hideStatValues={!build.sharing.stats}
-									typeLabel={build.run ? "Loadout Snapshot" : "Team Loadout"}
-								/>
-							</div>
-						</>
-					)
-				)}
-			</DialogContent>
-		</Dialog>
+		<LoadoutPreviewDialog
+			key={item.id}
+			{...previewBuild(build, item.id)}
+			onOpenChange={handleOpenChange}
+			target={item.kind}
+			typeLabel={build.run ? "Loadout Snapshot" : "Team Loadout"}
+			canShowEquipment={build.sharing.equipment}
+			canShowStatValues={build.sharing.stats}
+			headerTitle={<>Shared by {item.display_name}</>}
+			headerDescription={
+				<>
+					{item.sample && "Sample team · "}
+					First published {new Date(item.created_at).toLocaleDateString()} ·
+					Updated {new Date(item.updated_at).toLocaleString()}
+					{build.sharing.description && (
+						<span className="mt-2 block max-h-[15dvh] overflow-auto whitespace-pre-wrap text-foreground">
+							{build.sharing.description}
+						</span>
+					)}
+				</>
+			}
+			metadata={
+				build.run && (
+					<LoadoutSnapshotMetadata {...build.run} showNotes={false} />
+				)
+			}
+			showMetadataInHeader={false}
+			sharingActions={
+				<>
+					<LikeButton item={item} />
+					<CopyPublicLink item={item} />
+					{own && <UnpublishButton item={own} onRemoved={onClose} />}
+				</>
+			}
+		/>
 	);
 };
