@@ -10,6 +10,11 @@ import {
 import { DEFAULT_SHARING } from "../utils/sharing-options";
 import { handleCommunity } from "./handler.server";
 
+vi.mock("./pr-46-samples.server", () => ({
+	samples: [],
+	sampleFeed: () => ({ sample: true, items: [], total: 0 }),
+}));
+
 vi.mock("@/data/characters/CHARACTERS_DATA", () => ({
 	CHARACTERS_DATA: {
 		11: { id: 11, name: "Indigo", element_id: 1 },
@@ -135,11 +140,36 @@ beforeEach(() => {
 });
 afterEach(() => {
 	db.close();
+	vi.unstubAllEnvs();
 	vi.unstubAllGlobals();
 	vi.restoreAllMocks();
 });
 
 describe("Community API using the D1 migration", () => {
+	it("limits public examples to the unbound feature preview", async () => {
+		const preview =
+			"https://feature-community-loadouts-msd-tracker.iamdevlinph.workers.dev";
+		const read = (host: string, bindings: Partial<typeof env> = {}) =>
+			handleCommunity(
+				new Request(`${host}/api/community`, {
+					method: "POST",
+					headers: { origin: host, "Content-Type": "application/json" },
+					body: JSON.stringify({ action: "feed", filters: DEFAULT_FILTERS }),
+				}),
+				bindings,
+			);
+		vi.stubEnv("COMMUNITY_PR_46", "");
+		expect((await read(preview)).status).toBe(204);
+		vi.stubEnv("COMMUNITY_PR_46", "true");
+		expect(await (await read(preview)).json()).toMatchObject({ sample: true });
+		expect((await read("https://msd-tracker.debu.games")).status).toBe(204);
+		expect(await (await read(preview, env)).json()).toEqual({
+			total: 0,
+			items: [],
+		});
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
 	it("reports disabled reads and rejects writes without a database or a Google request", async () => {
 		const unbound = (command: unknown) => send(command, "viewer", origin, {});
 		expect((await unbound({ action: "account" })).status).toBe(204);

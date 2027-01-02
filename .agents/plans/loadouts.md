@@ -56,6 +56,7 @@ Read this plan for Loadouts, portable code sharing, snapshots, previews, exports
 - [x] Confirm the first publication. Copy an existing link without publishing private edits. Publish regular loadout changes explicitly. Update public snapshots on Save from their frozen build, including deliberate team corrections. Preserve the public link, likes and first publication date. Notes-only changes remain private.
 - [x] Allow owners to unpublish through Mine even after deleting their local copy. Check revisions and ownership on every update or removal.
 - [x] Keep the placeholder D1 binding in local development only. On a deployment without a database, show that sharing is off and keep private editing available.
+- [ ] Remove the temporary read-only sample teams for PR #46 before merging. They are restricted to Cloudflare preview URLs for `feature/community-loadouts`.
 - [ ] Configure a live D1 binding, apply migrations and verify the Google session in the target environment before release.
 
 ## Loadout Code Sharing: Deferred

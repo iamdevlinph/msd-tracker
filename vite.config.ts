@@ -18,15 +18,19 @@ const config = defineConfig(({ command, mode }) => {
 	if (!version || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
 		throw new Error("package.json must contain a stable semantic version.");
 	}
+	const pr46Samples =
+		process.env.WORKERS_CI_BRANCH === "feature/community-loadouts";
 	const buildId =
 		command === "build"
 			? createAppBuildId(projectRoot, {
 					...loadEnv(mode, projectRoot, "VITE_"),
 					APP_BUILD_MODE: mode,
+					...(pr46Samples && { COMMUNITY_PR_46: "true" }),
 				})
 			: "development";
 	return {
 		define: {
+			"import.meta.env.COMMUNITY_PR_46": JSON.stringify(pr46Samples),
 			__APP_BUILD_ID__: JSON.stringify(buildId),
 			__APP_VERSION__: JSON.stringify(version),
 		},

@@ -29,8 +29,7 @@ export const CommunityLoadoutsPage = () => {
 	const { loadoutId, snapshotId } = route.useSearch();
 	const navigate = route.useNavigate();
 	const id = loadoutId ?? snapshotId;
-	const community = useCommunity();
-	const account = community?.account;
+	const account = useCommunity()?.account;
 	const roster = useAppStore((s) => s.charactersOwned);
 	const ownedIds = Object.keys(roster).map(Number);
 	const [filters, setFilters] = useState(DEFAULT_FILTERS);
@@ -48,7 +47,6 @@ export const CommunityLoadoutsPage = () => {
 	};
 	const { data, error, isPending, refetch } = useQuery({
 		...communityQueryOptions,
-		enabled: communityQueryOptions.enabled && !community?.sharingDisabled,
 		queryKey: [
 			COMMUNITY_QUERY,
 			"feed",
@@ -61,8 +59,7 @@ export const CommunityLoadoutsPage = () => {
 				signal,
 			),
 	});
-	const sharingDisabled =
-		community?.sharingDisabled || error instanceof CommunityDisabledError;
+	const sharingDisabled = error instanceof CommunityDisabledError;
 	const pages = Math.max(1, Math.ceil((data?.total ?? 0) / PAGE_SIZE));
 	useEffect(() => {
 		if (data && filters.page > pages)
@@ -77,7 +74,16 @@ export const CommunityLoadoutsPage = () => {
 			<div className="grid min-w-0 gap-5">
 				{!sharingDisabled && (
 					<div className="flex flex-wrap items-center justify-between gap-2">
-						<CommunityProfile key={account?.actor} />
+						{data?.sample ? (
+							<div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+								<span className="rounded-full bg-primary/10 px-2 py-1 font-medium text-primary">
+									Sample teams
+								</span>
+								Publishing and likes are off in this preview.
+							</div>
+						) : (
+							<CommunityProfile key={account?.actor} />
+						)}
 						<span className="text-sm text-muted-foreground" aria-live="polite">
 							{data && `${data.total} ${data.total === 1 ? "team" : "teams"}`}
 						</span>

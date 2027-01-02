@@ -54,6 +54,7 @@ export const PublicationDialog = ({
 						{build?.title ?? "Community Loadouts"}
 					</DialogTitle>
 					<DialogDescription className="wrap-anywhere">
+						{item?.sample && "Sample team · "}
 						{item
 							? `${item.display_name} · First published ${new Date(item.created_at).toLocaleDateString()} · Updated ${new Date(item.updated_at).toLocaleString()}`
 							: error

@@ -102,6 +102,7 @@ export const requestSchema = z.discriminatedUnion("action", [
 export type CommunityRequest = z.output<typeof requestSchema>;
 export type CommunityWrite = Extract<CommunityRequest, { actor: string }>;
 export type Publication = {
+	sample?: true;
 	id: string;
 	kind: PublicationKind;
 	display_name: string;
@@ -120,4 +121,8 @@ export type CommunityAccount = {
 	liked: string[];
 	publications: OwnedPublication[];
 };
-export type CommunityPage = { items: Publication[]; total: number };
+export type CommunityPage = {
+	items: Publication[];
+	total: number;
+	sample?: true;
+};

@@ -48,6 +48,26 @@ export async function handleCommunity(request: Request, env: unknown) {
 	if (!db) {
 		// Never acknowledge a write when storage is unavailable.
 		if ("actor" in command) return respond(null, 503);
+		// PR #46 only. The branch alias and immutable commit links can read
+		// samples. Never serve them from a production origin or a bound Worker.
+		if (
+			import.meta.env.COMMUNITY_PR_46 &&
+			command.action !== "account" &&
+			/^(feature-community-loadouts|[a-f0-9]{8})-msd-tracker\.iamdevlinph\.workers\.dev$/.test(
+				new URL(request.url).hostname,
+			)
+		) {
+			const { samples, sampleFeed } = await import("./pr-46-samples.server");
+			if (command.action === "feed") {
+				if (command.filters.mine || command.filters.liked)
+					return respond(null, 401);
+				return respond(sampleFeed(command.filters));
+			}
+			const item = samples.find(
+				(p) => p.id === command.id && p.kind === command.kind,
+			);
+			return respond(item ?? null, item ? 200 : 404);
+		}
 		return new Response(null, { status: COMMUNITY_DISABLED_STATUS, headers });
 	}
 	try {

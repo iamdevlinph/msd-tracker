@@ -33,7 +33,8 @@ export const CommunityProfile = () => {
 		mode: "onChange",
 		defaultValues: { display_name: "" },
 	});
-	if (!community || community.isLoading) return null;
+	if (!community || community.isLoading || community.sharingDisabled)
+		return null;
 	if (community.hasError)
 		return (
 			<Button variant="outline" onClick={() => void community.retry()}>
