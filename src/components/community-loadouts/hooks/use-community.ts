@@ -113,6 +113,12 @@ export function useCommunitySession() {
 		write,
 		copyLink,
 		isPending: mutation.isPending,
+		pendingSnapshotId:
+			mutation.isPending &&
+			mutation.variables.action === "publish" &&
+			mutation.variables.build.run
+				? mutation.variables.source_id
+				: undefined,
 	};
 }
 export const CommunityContext = createContext<ReturnType<

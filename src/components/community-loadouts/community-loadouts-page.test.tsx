@@ -77,3 +77,35 @@ it("keeps the community grid and pager mounted during a page change and resets t
 	expect(screen.getAllByRole("article")).toHaveLength(13);
 	expect(screen.getByText("Page 1 of 1")).toBeTruthy();
 });
+
+it("limits clear-time sorting to the appropriate snapshot categories", async () => {
+	Element.prototype.scrollIntoView = vi.fn();
+	const requests: CommunityFilters[] = [];
+	vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+		requests.push(JSON.parse(String(init.body)).filters);
+		return Response.json({ items: [], total: 0, sample: true });
+	});
+	render(
+		<QueryClientProvider client={new QueryClient()}>
+			<CommunityLoadoutsPage />
+		</QueryClientProvider>,
+	);
+	await screen.findByText("Sample teams");
+	fireEvent.click(screen.getByRole("button", { name: "Rift" }));
+	const select = screen.getByRole("combobox", { name: "Sort publications" });
+	fireEvent.keyDown(select, { key: "ArrowDown" });
+	fireEvent.click(screen.getByRole("option", { name: "Fastest clear" }));
+	expect(requests.at(-1)).toMatchObject({
+		kind: "snapshot",
+		tag: "rift",
+		sort: "time",
+	});
+	fireEvent.click(screen.getByRole("button", { name: "Loadouts" }));
+	expect(requests.at(-1)).toMatchObject({
+		kind: "loadout",
+		tag: null,
+		sort: "likes",
+	});
+	fireEvent.keyDown(select, { key: "ArrowDown" });
+	expect(screen.queryByRole("option", { name: "Fastest clear" })).toBeNull();
+});

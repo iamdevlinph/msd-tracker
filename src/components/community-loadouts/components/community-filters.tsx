@@ -12,11 +12,13 @@ import {
 	characterDisplayName,
 	isCharacterVisible,
 } from "@/components/characters/utils/character-utils";
+import { LoadoutSnapshotTagFilter } from "@/components/loadout-snapshots/components/loadout-snapshot-tag-filter";
 import {
 	LOADOUT_SNAPSHOT_ELEMENTS,
-	LOADOUT_SNAPSHOT_TAG_LABELS,
 	LOADOUT_SNAPSHOT_TAGS,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
+import { LOADOUT_SNAPSHOT_ALL_TAGS } from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
+import { SortSelect } from "@/components/shared/sort-select";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import {
@@ -191,8 +193,10 @@ export const CharacterFilter = ({
 		</div>
 	);
 };
-const selectStyle =
-	"h-9 max-w-full rounded-md border bg-background px-2 text-sm";
+const SORT_OPTIONS = (Object.keys(SORTS) as Filters["sort"][]).map((value) => ({
+	value,
+	label: SORTS[value],
+}));
 export const CommunityFilters = ({
 	filters: f,
 	onChange,
@@ -229,58 +233,53 @@ export const CommunityFilters = ({
 					))}
 				</FilterButtonGroup>
 				<ButtonGroup aria-label="Sort publications">
-					<select
-						aria-label="Sort publications"
-						className={selectStyle}
+					<SortSelect
+						ariaLabel="Sort publications"
 						value={f.sort}
-						onChange={(e) =>
-							onChange({ sort: e.target.value as Filters["sort"] })
+						options={SORT_OPTIONS.filter(({ value }) =>
+							value === "time" ? isTime : value === "score" ? isScore : true,
+						)}
+						onValueChange={(sort) => onChange({ sort })}
+					/>
+				</ButtonGroup>
+				<ButtonGroup aria-label="Reset filters">
+					<Button
+						type="button"
+						variant="secondary"
+						size="icon"
+						title="Clear filters"
+						aria-label="Clear filters"
+						onClick={() =>
+							onChange({ ...DEFAULT_FILTERS, page_size: f.page_size })
 						}
 					>
-						{Object.entries(SORTS)
-							.filter(([sort]) =>
-								sort === "time" ? isTime : sort === "score" ? isScore : true,
-							)
-							.map(([sort, label]) => (
-								<option key={sort} value={sort}>
-									{label}
-								</option>
-							))}
-					</select>
+						<XIcon />
+					</Button>
 				</ButtonGroup>
 			</div>
 			<div className="flex flex-wrap items-center gap-2">
 				{f.kind !== "loadout" && (
-					<select
-						className={selectStyle}
-						aria-label="Content category"
-						value={f.tag ?? ""}
-						onChange={(e) =>
+					<LoadoutSnapshotTagFilter
+						tag={f.tag ?? LOADOUT_SNAPSHOT_ALL_TAGS}
+						onChange={(tag) =>
 							onChange({
-								tag: (e.target.value || null) as Filters["tag"],
-								kind: e.target.value ? "snapshot" : f.kind,
+								tag: tag === LOADOUT_SNAPSHOT_ALL_TAGS ? null : tag,
+								kind: tag === LOADOUT_SNAPSHOT_ALL_TAGS ? f.kind : "snapshot",
 								sort: commonSort,
 							})
 						}
-					>
-						<option value="">All content</option>
-						{Object.entries(LOADOUT_SNAPSHOT_TAG_LABELS).map(([tag, label]) => (
-							<option key={tag} value={tag}>
-								{label}
-							</option>
-						))}
-					</select>
-				)}
-				<label className="flex items-center gap-2 text-sm">
-					<input
-						type="checkbox"
-						checked={f.owned !== null}
-						onChange={(e) =>
-							onChange({ owned: e.target.checked ? ownedIds : null })
-						}
 					/>
-					Only characters I own
-				</label>
+				)}
+				<FilterButtonGroup aria-label="Team ownership">
+					<FilterToggleButton
+						isSelected={f.owned !== null}
+						onClick={() =>
+							onChange({ owned: f.owned === null ? ownedIds : null })
+						}
+					>
+						Only characters I own
+					</FilterToggleButton>
+				</FilterButtonGroup>
 				{signedIn && (
 					<FilterButtonGroup aria-label="Personal filters">
 						<FilterToggleButton
@@ -298,18 +297,6 @@ export const CommunityFilters = ({
 						</FilterToggleButton>
 					</FilterButtonGroup>
 				)}
-				<ButtonGroup aria-label="Reset filters">
-					<Button
-						variant="ghost"
-						size="sm"
-						onClick={() =>
-							onChange({ ...DEFAULT_FILTERS, page_size: f.page_size })
-						}
-					>
-						<XIcon />
-						Clear filters
-					</Button>
-				</ButtonGroup>
 			</div>
 			<CharacterFilter filters={f} onChange={onChange} />
 		</div>

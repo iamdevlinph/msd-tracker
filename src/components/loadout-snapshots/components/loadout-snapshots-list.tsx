@@ -289,7 +289,7 @@ export const LoadoutSnapshotsList = () => {
 						toast.success("Snapshot loadout updated");
 					}
 					ga.event(ANALYTICS_EVENTS.LOADOUT_SNAPSHOT_UPDATE);
-					setEditId(null);
+					setEditId((id) => (id === editing.id ? null : id));
 				}}
 			/>
 

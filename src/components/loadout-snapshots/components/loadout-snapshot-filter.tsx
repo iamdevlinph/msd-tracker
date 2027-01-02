@@ -6,17 +6,12 @@ import {
 	LOADOUT_SNAPSHOT_ELEMENT_OPTIONS,
 	LOADOUT_SNAPSHOT_LEGENDARY_MONSTERLING_IDS,
 	LOADOUT_SNAPSHOT_SORTS,
-	LOADOUT_SNAPSHOT_TAG_LABELS,
 	LOADOUT_SNAPSHOT_TAGS,
 	type LoadoutSnapshotConquestBossId,
 	type LoadoutSnapshotLegendaryMonsterlingId,
 	type LoadoutSnapshotSort,
 } from "@/components/loadout-snapshots/utils/loadout-snapshot-domain-values";
-import {
-	LOADOUT_SNAPSHOT_ALL_TAGS,
-	type LoadoutSnapshotFilters,
-	type LoadoutSnapshotFilterTag,
-} from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
+import type { LoadoutSnapshotFilters } from "@/components/loadout-snapshots/utils/loadout-snapshot-filter";
 import { SortSelect } from "@/components/shared/sort-select";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
@@ -35,6 +30,7 @@ import {
 import { ELEMENTS_DATA } from "@/data/elements/ELEMENTS_DATA";
 import { MONSTERLINGS_DATA } from "@/data/monsterlings/MONSTERLINGS_DATA";
 import { useAppStore } from "@/stores/app-store";
+import { LoadoutSnapshotTagFilter } from "./loadout-snapshot-tag-filter";
 import { SnapshotProgressionDialog } from "./snapshot-progression-dialog";
 
 const SORT_OPTIONS: { label: string; value: LoadoutSnapshotSort }[] = [
@@ -42,17 +38,6 @@ const SORT_OPTIONS: { label: string; value: LoadoutSnapshotSort }[] = [
 	{ label: "Name: Z–A", value: LOADOUT_SNAPSHOT_SORTS.NAME_DESC },
 	{ label: "Created: Oldest", value: LOADOUT_SNAPSHOT_SORTS.CREATED_ASC },
 	{ label: "Created: Newest", value: LOADOUT_SNAPSHOT_SORTS.CREATED_DESC },
-];
-
-const TAG_OPTIONS: {
-	label: string;
-	value: LoadoutSnapshotFilterTag;
-}[] = [
-	{ label: "All tags", value: LOADOUT_SNAPSHOT_ALL_TAGS },
-	...Object.values(LOADOUT_SNAPSHOT_TAGS).map((value) => ({
-		label: LOADOUT_SNAPSHOT_TAG_LABELS[value],
-		value,
-	})),
 ];
 
 const ALL_LEGENDARY_MONSTERLINGS = "all" as const;
@@ -102,27 +87,19 @@ export const LoadoutSnapshotFilter = ({
 				onValueChange={(search) => onFiltersChange({ ...filters, search })}
 			/>
 			<div className="flex flex-wrap gap-2">
-				<FilterButtonGroup aria-label="Filter loadout snapshots by tag">
-					{TAG_OPTIONS.map(({ label, value }) => (
-						<FilterToggleButton
-							key={value}
-							isSelected={tag === value}
-							type="button"
-							onClick={() =>
-								onFiltersChange({
-									...filters,
-									tag: value,
-									selectedElementIds: [],
-									selectedBossIds: [],
-									selectedMonsterlingId: null,
-									difficulty: null,
-								})
-							}
-						>
-							{label}
-						</FilterToggleButton>
-					))}
-				</FilterButtonGroup>
+				<LoadoutSnapshotTagFilter
+					tag={tag}
+					onChange={(value) =>
+						onFiltersChange({
+							...filters,
+							tag: value,
+							selectedElementIds: [],
+							selectedBossIds: [],
+							selectedMonsterlingId: null,
+							difficulty: null,
+						})
+					}
+				/>
 				{isLegendaryConquest && (
 					<Select
 						value={

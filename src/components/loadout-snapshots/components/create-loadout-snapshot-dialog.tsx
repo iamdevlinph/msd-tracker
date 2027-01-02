@@ -3,6 +3,7 @@ import { ClipboardListIcon, UsersIcon } from "lucide-react";
 import { type FormEvent, useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { SharingFields } from "@/components/community-loadouts/components/sharing-fields";
+import { useCommunity } from "@/components/community-loadouts/hooks/use-community";
 import { useSnapshotPublication } from "@/components/community-loadouts/hooks/use-snapshot-publication";
 import {
 	LOADOUT_SNAPSHOT_TAGS,
@@ -56,26 +57,39 @@ type SnapshotDialogProps = {
 
 const EDIT_TABS = { DETAILS: "details", LOADOUT: "loadout" } as const;
 
-export const LoadoutSnapshotDialog = (props: SnapshotDialogProps) => (
-	<Dialog
-		open={!!(props.loadout || props.snapshot)}
-		onOpenChange={props.onOpenChange}
-	>
-		<DialogContent
-			onEscapeKeyDown={preventSearchInputDismissOnEscape}
-			className="max-h-[calc(100dvh-2rem)] min-w-0 grid-cols-1 overflow-y-auto p-4 text-foreground sm:max-w-md sm:p-6"
+export const LoadoutSnapshotDialog = (props: SnapshotDialogProps) => {
+	const pendingId = useCommunity()?.pendingSnapshotId;
+	const isSaving = !!props.snapshot && pendingId === props.snapshot.id;
+	return (
+		<Dialog
+			open={!!(props.loadout || props.snapshot)}
+			onOpenChange={(open) => {
+				if (!isSaving) props.onOpenChange(open);
+			}}
 		>
-			<SnapshotForm key={props.snapshot?.id ?? props.loadout?.id} {...props} />
-		</DialogContent>
-	</Dialog>
-);
+			<DialogContent
+				aria-busy={isSaving}
+				showCloseButton={!isSaving}
+				onEscapeKeyDown={preventSearchInputDismissOnEscape}
+				className="max-h-[calc(100dvh-2rem)] min-w-0 grid-cols-1 overflow-y-auto p-4 text-foreground sm:max-w-md sm:p-6"
+			>
+				<SnapshotForm
+					key={props.snapshot?.id ?? props.loadout?.id}
+					{...props}
+					isSaving={isSaving}
+				/>
+			</DialogContent>
+		</Dialog>
+	);
+};
 
 const SnapshotForm = ({
 	loadout,
 	snapshot = null,
 	onOpenChange,
 	onSubmit,
-}: SnapshotDialogProps) => {
+	isSaving,
+}: SnapshotDialogProps & { isSaving: boolean }) => {
 	const formId = useId();
 	const { community, item, busy, save, sharingChanged, control } =
 		useSnapshotPublication(snapshot, onSubmit);
@@ -99,32 +113,35 @@ const SnapshotForm = ({
 		tag === LOADOUT_SNAPSHOT_TAGS.CONQUEST ||
 		tag === LOADOUT_SNAPSHOT_TAGS.ELEMENTAL_SANCTUM;
 	const { isDirty, dirtyFields } = form.formState;
-	const onlyNotes =
-		!!dirtyFields.notes &&
-		!sharingChanged &&
-		!selectedId &&
-		Object.keys(dirtyFields).length === 1;
 	const hasRunChanges = Object.keys(dirtyFields).some(
 		(field) => field !== "name" && field !== "notes",
 	);
+	const notesOrSharingOnly =
+		!selectedId &&
+		!dirtyFields.name &&
+		!hasRunChanges &&
+		(!!dirtyFields.notes || sharingChanged);
+	const onlyNotes = notesOrSharingOnly && !sharingChanged;
 	const buildOnly = !!snapshot && !!selectedId && !isDirty;
 	const isValid =
 		!missing &&
 		(buildOnly ||
-			(!!snapshot && onlyNotes) ||
+			(!!snapshot && notesOrSharingOnly) ||
 			((!snapshot || isDirty || sharingChanged) &&
 				snapshotFormSchema.safeParse(watchedValues).success));
 	const submit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		if (!isValid || busy) return;
-		if (snapshot && onlyNotes) {
+		if (snapshot && notesOrSharingOnly) {
 			// Older clears may have no run data. Form defaults are not recorded results.
-			onSubmit({
+			const unchangedRun = {
 				name: snapshot.name,
 				tag: snapshot.tag,
 				notes: form.getValues("notes"),
 				details: snapshot.details ?? null,
-			});
+			};
+			if (onlyNotes) onSubmit(unchangedRun);
+			else void save(unchangedRun);
 			return;
 		}
 		if (buildOnly && selectedId) {
@@ -192,7 +209,11 @@ const SnapshotForm = ({
 			</DialogHeader>
 
 			{snapshot ? (
-				<Tabs defaultValue={EDIT_TABS.DETAILS} className="min-w-0 gap-4">
+				<Tabs
+					inert={isSaving}
+					defaultValue={EDIT_TABS.DETAILS}
+					className="min-w-0 gap-4"
+				>
 					<TabsList aria-label="Edit snapshot" className="w-full">
 						<TabsTrigger value={EDIT_TABS.DETAILS}>
 							<ClipboardListIcon aria-hidden="true" />
@@ -261,18 +282,21 @@ const SnapshotForm = ({
 				<Button
 					type="button"
 					variant="outline"
+					disabled={isSaving}
 					onClick={() => onOpenChange(false)}
 				>
 					Cancel
 				</Button>
 				<Button type="submit" form={formId} disabled={!isValid || busy}>
-					{item
-						? onlyNotes
-							? "Save private notes"
-							: "Save & update public snapshot"
-						: snapshot
-							? "Save changes"
-							: "Create snapshot"}
+					{isSaving
+						? "Saving…"
+						: item
+							? onlyNotes
+								? "Save private notes"
+								: "Save & update public snapshot"
+							: snapshot
+								? "Save changes"
+								: "Create snapshot"}
 				</Button>
 			</DialogFooter>
 		</>

@@ -88,9 +88,9 @@ const snapshot: LoadoutSnapshot = {
 	elemental_sanctum: { 1: 19, 3: 42 },
 };
 const source = { loadout, snapshot };
-const snapshotBuild = () => {
+const snapshotBuild = (input = snapshot) => {
 	const result = makePublicBuild(
-		source,
+		{ loadout: input.loadout, snapshot: input },
 		useAppStore.getState(),
 		DEFAULT_SHARING,
 	);
@@ -100,13 +100,13 @@ const snapshotBuild = () => {
 const writes: CommunityWrite[] = [];
 let account: CommunityAccount;
 let failed = false;
-function publishSnapshot() {
+function publishSnapshot(input = snapshot) {
 	account.publications.push({
 		id: "shared",
 		kind: "snapshot",
-		source_id: snapshot.id,
+		source_id: input.id,
 		display_name: account.display_name,
-		build: snapshotBuild(),
+		build: snapshotBuild(input),
 		revision: 3,
 		likes: 5,
 		created_at: 1,
@@ -344,6 +344,80 @@ describe("Personal and public builds", () => {
 		expect(command.build.team[0]).not.toHaveProperty("stats");
 	});
 
+	it("keeps the editor on the saving snapshot until its public update finishes", async () => {
+		publishSnapshot();
+		const onSubmit = vi.fn();
+		const onOpenChange = vi.fn();
+		renderSignedIn(
+			<LoadoutSnapshotDialog
+				snapshot={snapshot}
+				loadout={null}
+				onOpenChange={onOpenChange}
+				onSubmit={onSubmit}
+			/>,
+		);
+		const save = await screen.findByRole("button", {
+			name: "Save & update public snapshot",
+		});
+		let finish!: (response: Response) => void;
+		vi.mocked(fetch).mockReturnValueOnce(
+			new Promise<Response>((resolve) => {
+				finish = resolve;
+			}),
+		);
+		fireEvent.change(screen.getByLabelText("Name"), {
+			target: { value: "New title" },
+		});
+		fireEvent.click(save);
+		await screen.findByRole("button", { name: "Saving…" });
+		fireEvent.keyDown(document, { key: "Escape" });
+		fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+		expect(onOpenChange).not.toHaveBeenCalled();
+		expect(onSubmit).not.toHaveBeenCalled();
+		expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+		finish(Response.json({ ok: true, id: "shared", kind: "snapshot" }));
+		await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+		expect(onSubmit).toHaveBeenCalledWith(
+			expect.objectContaining({ name: "New title" }),
+		);
+	});
+
+	it("lets owners hide stats on older Conquest snapshots without supplying a missing boss", async () => {
+		const legacy: LoadoutSnapshot = {
+			...snapshot,
+			tag: "conquest",
+			details: { difficulty: "normal", level: 4, clear_time: "01:24.12" },
+		};
+		useAppStore.setState({ loadoutSnapshots: { [legacy.id]: legacy } });
+		publishSnapshot(legacy);
+		const onSubmit = vi.fn();
+		renderSignedIn(
+			<LoadoutSnapshotDialog
+				snapshot={legacy}
+				loadout={null}
+				onOpenChange={vi.fn()}
+				onSubmit={onSubmit}
+			/>,
+		);
+		const save = await screen.findByRole("button", {
+			name: "Save & update public snapshot",
+		});
+		fireEvent.click(screen.getByText("Public sharing settings"));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Pinned stats" }));
+		fireEvent.click(save);
+		await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+		expect(writes[0]).toMatchObject({
+			action: "publish",
+			build: {
+				sharing: { stats: false },
+				run: { tag: "conquest", details: legacy.details },
+			},
+		});
+		expect(onSubmit).toHaveBeenCalledWith(
+			expect.objectContaining({ details: legacy.details }),
+		);
+	});
+
 	it("never posts private note edits or updates the published timestamp for them", async () => {
 		publishSnapshot();
 		const onSubmit = vi.fn();
@@ -371,8 +445,7 @@ describe("Personal and public builds", () => {
 	it("preserves missing run data on private note edits to a published legacy Rift", async () => {
 		const legacy: LoadoutSnapshot = { ...snapshot, tag: "rift", details: null };
 		useAppStore.setState({ loadoutSnapshots: { [legacy.id]: legacy } });
-		publishSnapshot();
-		account.publications[0].build.run = { tag: "rift", details: null };
+		publishSnapshot(legacy);
 		const onSubmit = vi.fn();
 		renderSignedIn(
 			<LoadoutSnapshotDialog
